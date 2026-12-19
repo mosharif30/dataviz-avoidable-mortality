@@ -28,7 +28,7 @@ import sys
 import tempfile
 import traceback
 
-FORMAT_VERSION = 4  # bump to force every session file to be regenerated
+FORMAT_VERSION = 5  # bump to force every session file to be regenerated
 MAX_TOOL_INPUT_CHARS = 3000
 MAX_TOOL_OUTPUT_CHARS = 3000
 ERROR_LOG = os.path.join(tempfile.gettempdir(), "claude-ai-usage-hook.log")
@@ -109,16 +109,28 @@ def short_id(session_id):
     return re.sub(r"[^\w-]", "", session_id)[:8] or "unknown"
 
 
+QUOTE_INDENT = "   "  # 3 spaces: the most CommonMark allows before a fence
+
+
 def fence(text, lang=""):
-    """Fenced code block that cannot be broken by backticks inside the text."""
+    """Fenced code block for quoted text (tool inputs and outputs).
+
+    - The fence is one backtick longer than the longest run of backticks in the
+      text (and at least three), so backticks inside cannot close it early.
+    - The fence and every line of the text are indented by 3 spaces. CommonMark
+      removes that indentation when rendering, so the block looks the same, but
+      no quoted line starts at column 0: a quoted "## Prompt 1 (...)" line cannot
+      be mistaken for a real heading, even by a plain `grep '^## Prompt'`.
+    """
     longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
     marks = "`" * max(3, longest + 1)
-    return "%s%s\n%s\n%s" % (marks, lang, text.rstrip("\n"), marks)
+    body = "\n".join(QUOTE_INDENT + line if line else "" for line in text.rstrip("\n").split("\n"))
+    return "%s%s%s\n%s\n%s%s" % (QUOTE_INDENT, marks, lang, body, QUOTE_INDENT, marks)
 
 
 _PROMPT_HEADING = re.compile(r"## Prompt (\d+) \(")
-_FENCE_OPEN = re.compile(r"(`{3,})")
-_FENCE_CLOSE = re.compile(r"(`{3,})\s*")
+_FENCE_OPEN = re.compile(r" {0,3}(`{3,})")
+_FENCE_CLOSE = re.compile(r" {0,3}(`{3,})\s*")
 
 
 def prompt_heading_numbers(markdown):
