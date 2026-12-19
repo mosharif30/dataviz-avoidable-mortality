@@ -22,6 +22,7 @@ Links and license will be added after the feasibility study.
 | `notebooks/` | Jupyter notebooks for exploration |
 | `docs/` | Project documentation and the decision log (`decisions.md`, `decisions_detail.md`) |
 | `report/` | Final report and figures |
+| `exercises/` | Course exercises (e.g. Exercise 1, the personal statement) |
 | `tests/` | Automated tests (pytest) |
 | `logs/` | Run logs from scripts |
 | `ai-usage/` | Automatic logs of AI (Claude Code) sessions |
