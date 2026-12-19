@@ -1,0 +1,9 @@
+# Decisions
+
+One line per decision. Full entries (reason, rejected options) are in [decisions_detail.md](decisions_detail.md).
+
+| ID | Date | Decision | Status |
+|----|------|----------|--------|
+| D1 | 2026-12-19 | The repo is public on GitHub (mosharif30/dataviz-avoidable-mortality), so the professor can open the link. | Final |
+| D2 | 2026-12-19 | `data/raw` and `data/clean` are committed to the repo, because the course rules require access to the raw data. | Conditional: final after the Eurostat license is confirmed (feasibility stage) |
+| D3 | 2026-12-19 | Conversations are logged automatically with Claude Code hooks, copied from the Air Milan repo and tested in this repo. | Final |
