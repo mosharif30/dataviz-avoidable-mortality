@@ -1,0 +1,149 @@
+==============================================================================
+hlth_cd_apr.json: Treatable and preventable mortality of residents by cause and sex
+  updated: 2026-03-17T23:00:00+0100; DOI: https://doi.org/10.2908/HLTH_CD_APR
+
+  -- Structure (dimension: number of codes: codes) --
+    freq: 1: A
+    mortalit: 3: TOTAL PRVT TRT
+    sex: 1: T
+    icd10: 1: TOTAL
+    unit: 1: RT
+    geo: 28: EU27_2020 BE BG CZ DK DE EE IE EL ES FR HR IT CY LV LT LU HU MT NL AT PL PT RO SI SK FI SE
+    time: 13: 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
+
+  -- Counts --
+    countries: 27 (plus aggregates: ['EU27_2020'])
+    years: 13 (2011-2023)
+    indicator/unit combinations (mortalit/unit): ['PRVT/RT', 'TOTAL/RT', 'TRT/RT']
+    cells in the grid: 1092; with a value: 1092; empty: 0
+
+  -- Empty cells by country (only those with at least one) --
+    none
+
+  -- Empty cells by year (only those with at least one) --
+    none
+
+  -- Empty cells by indicator/unit --
+    PRVT/RT: 0
+    TOTAL/RT: 0
+    TRT/RT: 0
+
+  -- Coverage of 2023: countries/aggregates with no value --
+    PRVT/RT: 0 missing
+    TOTAL/RT: 0 missing
+    TRT/RT: 0 missing
+
+  -- Flags: where each flag appears (combination: country years) --
+    no flags
+
+  -- Minimum and maximum over the 27 countries (value, country, year) --
+    PRVT/RT: min 89.7 (CY 2023), max 459.97 (BG 2021)
+    TOTAL/RT: min 152.63 (CY 2023), max 694.8 (RO 2021)
+    TRT/RT: min 51.71 (LU 2023), max 254.72 (RO 2021)
+
+  -- Duplicate rows (same country, year, indicator and unit) --
+    rows with a value: 1092; distinct keys: 1092; duplicated keys: 0
+
+  -- Logic check: TRT + PRVT = TOTAL (same country, year, sex, unit) --
+    country-years compared: 364; not comparable (a value missing): 0
+    exactly equal: 268; differ by at most 0.01 (rounding): 96; differ by more: 0
+    largest absolute difference: 0.01
+    differences seen: {-0.01: 46, 0.0: 268, 0.01: 50}
+
+  -- 5 random complete rows (seed 20261219) --
+    {'freq': 'A', 'mortalit': 'PRVT', 'sex': 'T', 'icd10': 'TOTAL', 'unit': 'RT', 'geo': 'FI', 'time': '2015', 'value': 163.26, 'flag': ''}
+    {'freq': 'A', 'mortalit': 'TRT', 'sex': 'T', 'icd10': 'TOTAL', 'unit': 'RT', 'geo': 'SE', 'time': '2011', 'value': 77.46, 'flag': ''}
+    {'freq': 'A', 'mortalit': 'TRT', 'sex': 'T', 'icd10': 'TOTAL', 'unit': 'RT', 'geo': 'SI', 'time': '2017', 'value': 78.17, 'flag': ''}
+    {'freq': 'A', 'mortalit': 'PRVT', 'sex': 'T', 'icd10': 'TOTAL', 'unit': 'RT', 'geo': 'PT', 'time': '2011', 'value': 149.25, 'flag': ''}
+    {'freq': 'A', 'mortalit': 'TOTAL', 'sex': 'T', 'icd10': 'TOTAL', 'unit': 'RT', 'geo': 'SI', 'time': '2019', 'value': 245.36, 'flag': ''}
+==============================================================================
+hlth_sha11_hf.json: Health care expenditure by financing scheme
+  updated: 2026-11-04T23:00:00+0100; DOI: https://doi.org/10.2908/HLTH_SHA11_HF
+
+  -- Structure (dimension: number of codes: codes) --
+    freq: 1: A
+    unit: 2: PPS_HAB PC_CHE
+    icha11_hf: 2: TOT_HF HF3
+    geo: 28: EU27_2020 BE BG CZ DK DE EE IE EL ES FR HR IT CY LV LT LU HU MT NL AT PL PT RO SI SK FI SE
+    time: 14: 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+
+  -- Counts --
+    countries: 27 (plus aggregates: ['EU27_2020'])
+    years: 14 (2011-2024)
+    indicator/unit combinations (icha11_hf/unit): ['HF3/PC_CHE', 'HF3/PPS_HAB', 'TOT_HF/PC_CHE', 'TOT_HF/PPS_HAB']
+    cells in the grid: 1568; with a value: 1498; empty: 70
+
+  -- Empty cells by country (only those with at least one) --
+    EU27_2020: 12, EL: 2, HR: 8, IT: 4, LV: 8, MT: 12, PL: 8, SI: 12, SK: 4
+
+  -- Empty cells by year (only those with at least one) --
+    2011: 34, 2012: 24, 2013: 12
+
+  -- Empty cells by indicator/unit --
+    HF3/PC_CHE: 18  (EU27_2020 2011,2012,2013; EL 2011; HR 2011,2012; IT 2011; LV 2011,2012; MT 2011,2012,2013; PL 2011,2012; SI 2011,2012,2013; SK 2011)
+    HF3/PPS_HAB: 17  (EU27_2020 2011,2012,2013; HR 2011,2012; IT 2011; LV 2011,2012; MT 2011,2012,2013; PL 2011,2012; SI 2011,2012,2013; SK 2011)
+    TOT_HF/PC_CHE: 18  (EU27_2020 2011,2012,2013; EL 2011; HR 2011,2012; IT 2011; LV 2011,2012; MT 2011,2012,2013; PL 2011,2012; SI 2011,2012,2013; SK 2011)
+    TOT_HF/PPS_HAB: 17  (EU27_2020 2011,2012,2013; HR 2011,2012; IT 2011; LV 2011,2012; MT 2011,2012,2013; PL 2011,2012; SI 2011,2012,2013; SK 2011)
+
+  -- Coverage of 2023: countries/aggregates with no value --
+    HF3/PC_CHE: 0 missing
+    HF3/PPS_HAB: 0 missing
+    TOT_HF/PC_CHE: 0 missing
+    TOT_HF/PPS_HAB: 0 missing
+
+  -- Flags: where each flag appears (combination: country years) --
+    'b' (break in time series): 18 cells (0 of them empty)
+      HF3/PC_CHE: BG 2013
+      HF3/PC_CHE: CY 2015
+      HF3/PC_CHE: LU 2012,2019
+      HF3/PC_CHE: NL 2021
+      HF3/PC_CHE: SK 2015
+      HF3/PPS_HAB: BG 2013
+      HF3/PPS_HAB: CY 2015
+      HF3/PPS_HAB: LU 2012,2019
+      HF3/PPS_HAB: NL 2021
+      HF3/PPS_HAB: SK 2015
+      TOT_HF/PC_CHE: FI 2015
+      TOT_HF/PC_CHE: LU 2012
+      TOT_HF/PC_CHE: NL 2021
+      TOT_HF/PPS_HAB: FI 2015
+      TOT_HF/PPS_HAB: LU 2012
+      TOT_HF/PPS_HAB: NL 2021
+    'd' (definition differs (see metadata)): 42 cells (0 of them empty)
+      HF3/PC_CHE: AT 2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024
+      HF3/PC_CHE: CY 2011,2012,2013,2014,2022,2023,2024
+      HF3/PPS_HAB: AT 2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024
+      HF3/PPS_HAB: CY 2011,2012,2013,2014,2022,2023,2024
+    'p' (provisional): 44 cells (0 of them empty)
+      HF3/PC_CHE: ES 2022
+      HF3/PC_CHE: FI 2021,2022,2023,2024
+      HF3/PC_CHE: HR 2022
+      HF3/PC_CHE: MT 2020,2021,2023,2024
+      HF3/PC_CHE: PL 2020,2021
+      HF3/PPS_HAB: ES 2022
+      HF3/PPS_HAB: FI 2021,2022,2023,2024
+      HF3/PPS_HAB: HR 2022
+      HF3/PPS_HAB: MT 2020,2021,2023,2024
+      HF3/PPS_HAB: PL 2020,2021
+      TOT_HF/PC_CHE: FI 2021,2022,2023,2024
+      TOT_HF/PC_CHE: MT 2020,2021,2023,2024
+      TOT_HF/PC_CHE: PL 2020,2021
+      TOT_HF/PPS_HAB: FI 2021,2022,2023,2024
+      TOT_HF/PPS_HAB: MT 2020,2021,2023,2024
+      TOT_HF/PPS_HAB: PL 2020,2021
+
+  -- Minimum and maximum over the 27 countries (value, country, year) --
+    HF3/PC_CHE: min 8.39 (LU 2020), max 47.74 (BG 2012)
+    HF3/PPS_HAB: min 89.71 (HR 2013), max 1111.27 (MT 2023)
+    TOT_HF/PC_CHE: min 100.0 (BE 2011), max 100.0 (BE 2011)
+    TOT_HF/PPS_HAB: min 633.04 (RO 2011), max 5790.77 (DE 2024)
+
+  -- Duplicate rows (same country, year, indicator and unit) --
+    rows with a value: 1498; distinct keys: 1498; duplicated keys: 0
+
+  -- 5 random complete rows (seed 20261219) --
+    {'freq': 'A', 'unit': 'PC_CHE', 'icha11_hf': 'HF3', 'geo': 'EE', 'time': '2013', 'value': 23.61, 'flag': ''}
+    {'freq': 'A', 'unit': 'PPS_HAB', 'icha11_hf': 'HF3', 'geo': 'SI', 'time': '2022', 'value': 368.55, 'flag': ''}
+    {'freq': 'A', 'unit': 'PC_CHE', 'icha11_hf': 'HF3', 'geo': 'EE', 'time': '2022', 'value': 23.14, 'flag': ''}
+    {'freq': 'A', 'unit': 'PC_CHE', 'icha11_hf': 'HF3', 'geo': 'SI', 'time': '2023', 'value': 12.35, 'flag': ''}
+    {'freq': 'A', 'unit': 'PC_CHE', 'icha11_hf': 'TOT_HF', 'geo': 'SI', 'time': '2021', 'value': 100.0, 'flag': ''}

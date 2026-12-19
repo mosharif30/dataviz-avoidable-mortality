@@ -49,3 +49,15 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Indented code blocks (4 spaces, no fence): also grep-safe, but they lose the language tag and do not follow the fence rule.
   - Escaping or prefixing heading-like lines inside quoted text: this changes what the reader sees, so the log would no longer show the exact tool output.
   - Fixing only the counting script: the files themselves would stay easy to misread.
+
+## D5: Empty values are not filled with estimates
+
+- **Date:** 2026-12-19
+- **Decision:** Empty cells in the Eurostat data stay empty in `data/clean`. They are not filled with estimates (no interpolation, no carrying values forward or back, no value computed from another unit). They are counted in the cleaning report (`exercises/04-cleaning-report.md`). Each chart or calculation uses only the country-years that have a value and says how many it used.
+- **Reason:**
+  - The project rule is that no number may be made up; a filled value would look like Eurostat data but is not.
+  - The inspection (`src/inspect_raw.py`) shows the gaps are small and in early years only: `hlth_cd_apr` has 0 empty cells of 1,092; `hlth_sha11_hf` has 70 empty of 1,568, all in 2011–2013. From 2014 on, both datasets are complete for all 27 countries.
+- **Rejected options:**
+  - Linear interpolation, or carrying the nearest year's value: invents values, and the gaps are at the start of the series, so there is no earlier year to interpolate from.
+  - Computing a missing PC_CHE value from PPS_HAB (for example EL 2011): needs extra data and assumptions, and would mix published and computed values.
+  - Dropping every country that has any empty cell: would remove 8 countries (EL, HR, IT, LV, MT, PL, SI, SK) from all years, although they are complete from 2014 on.

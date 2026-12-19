@@ -8,3 +8,4 @@ One line per decision. Full entries (reason, rejected options) are in [decisions
 | D2 | 2026-12-19 | `data/raw` and `data/clean` are committed to the repo, because the course rules require access to the raw data; the Eurostat copyright notice allows reuse with the source acknowledged. | Final (licence confirmed 2026-12-19) |
 | D3 | 2026-12-19 | Conversations are logged automatically with Claude Code hooks, copied from the Air Milan repo and tested in this repo. | Final |
 | D4 | 2026-12-19 | Quoted tool inputs and outputs in the session logs (already in fences longer than any backtick run inside) are now also indented by 3 spaces, so `grep '^## Prompt'` does not count quoted headings as prompts. | Final |
+| D5 | 2026-12-19 | Empty values are not filled with estimates: they stay empty, are counted in the cleaning report, and each calculation uses only cells with a value. | Final |
