@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ai_usage_log.py\" prompt >/dev/null 2>&1 || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/ai_usage_log.py\" prompt >/dev/null 2>&1 || py -3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ai_usage_log.py\" prompt >/dev/null 2>&1 || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ai_usage_log.py\" stop >/dev/null 2>&1 || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/ai_usage_log.py\" stop >/dev/null 2>&1 || py -3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ai_usage_log.py\" stop >/dev/null 2>&1 || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
