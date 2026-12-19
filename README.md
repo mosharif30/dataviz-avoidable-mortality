@@ -29,6 +29,8 @@ Links and license will be added after the feasibility study.
 
 ## How to reproduce
 
+The project was built with Python 3.13.9.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
