@@ -8,6 +8,8 @@ For each file listed in data/raw/MANIFEST.csv it prints:
 - where each flag appears (country, year, indicator/unit)
 - minimum and maximum of each indicator/unit combination over the 27 countries
 - duplicate rows (same country, year, indicator and unit more than once)
+- zero values per indicator/unit combination (a zero may be an empty value)
+- labels and codes of every dimension, with unusual ones marked
 - hlth_cd_apr only: is TRT + PRVT equal to TOTAL?
 - 5 random complete rows (fixed seed), to compare with the Eurostat website
 
@@ -34,6 +36,13 @@ CHECK_YEAR = "2023"
 # Rounding tolerance for TRT + PRVT = TOTAL: values have 2 decimals, so the sum of
 # two rounded values can differ from the rounded total by up to 0.01.
 SUM_TOLERANCE = 0.0101
+
+# ISO 3166-1 alpha-2 codes of the 27 EU countries, to compare with Eurostat's geo codes.
+ISO_EU27 = {"AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU",
+            "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"}
+# A label is marked as unusual if it holds extra explanation: brackets, a dash,
+# a comma or a colon, or is longer than this.
+LONG_LABEL = 30
 
 # Dimensions that identify the indicator/unit combination in each dataset.
 COMBO_DIMS = {"hlth_cd_apr": ["mortalit", "unit"], "hlth_sha11_hf": ["icha11_hf", "unit"]}
@@ -157,6 +166,35 @@ def inspect(path):
     keys = Counter(tuple(c[d] for d in j["id"]) for c in cells if c["value"] is not None)
     dup = {k: n for k, n in keys.items() if n > 1}
     print(f"    rows with a value: {sum(keys.values())}; distinct keys: {len(keys)}; duplicated keys: {len(dup)}")
+
+    section("Types (one value per cell?)")
+    value_types = Counter(type(c["value"]).__name__ for c in cells if c["value"] is not None)
+    flag_types = Counter(type(c["flag"]).__name__ for c in cells)
+    time_types = Counter(type(t).__name__ for t in years)
+    print(f"    value types: {dict(value_types)}; flag types: {dict(flag_types)}; time code types: {dict(time_types)}")
+    print(f"    values that are not a single number: "
+          f"{sum(not isinstance(c['value'], (int, float)) for c in cells if c['value'] is not None)}")
+
+    section("Zero values per indicator/unit (a zero may be an empty value)")
+    for k in sorted({combo(c, dims) for c in cells}):
+        zeros = [c for c in cells if combo(c, dims) == k and c["value"] == 0]
+        print(f"    {k}: {len(zeros)}" + (": " + ", ".join(f"{c['geo']} {c['time']}" for c in zeros) if zeros else ""))
+
+    section("Labels and codes (unusual ones marked with *)")
+    for dim in j["id"]:
+        labels = j["dimension"][dim]["category"].get("label", {})
+        marked = []
+        for code in ordered_codes(j, dim):
+            label = labels.get(code, "")
+            reasons = []
+            if re.search(r"[()\[\],:]| - |\u2013", label) or len(label) > LONG_LABEL:
+                reasons.append("label with extra explanation or long")
+            if dim == "geo" and is_country(code) and code not in ISO_EU27:
+                reasons.append("not an ISO 3166-1 code")
+            marked.append(f"{'*' if reasons else ''}{code}={label!r}" + (f" [{'; '.join(reasons)}]" if reasons else ""))
+        print(f"    {dim} ({j['dimension'][dim]['label']}): " + ", ".join(marked))
+    iso_missing = sorted(ISO_EU27 - set(countries))
+    print(f"    ISO codes of EU27 countries not used as geo codes: {iso_missing or 'none'}")
 
     if dataset == "hlth_cd_apr":
         section("Logic check: TRT + PRVT = TOTAL (same country, year, sex, unit)")

@@ -44,6 +44,25 @@ hlth_cd_apr.json: Treatable and preventable mortality of residents by cause and 
   -- Duplicate rows (same country, year, indicator and unit) --
     rows with a value: 1092; distinct keys: 1092; duplicated keys: 0
 
+  -- Types (one value per cell?) --
+    value types: {'float': 1073, 'int': 19}; flag types: {'str': 1092}; time code types: {'str': 13}
+    values that are not a single number: 0
+
+  -- Zero values per indicator/unit (a zero may be an empty value) --
+    PRVT/RT: 0
+    TOTAL/RT: 0
+    TRT/RT: 0
+
+  -- Labels and codes (unusual ones marked with *) --
+    freq (Time frequency): A='Annual'
+    mortalit (Type of mortality): TOTAL='Total', PRVT='Preventable mortality', TRT='Treatable mortality'
+    sex (Sex): T='Total'
+    icd10 (International Statistical Classification of Diseases and Related Health Problems (ICD-10)): TOTAL='Total'
+    unit (Unit of measure): RT='Rate'
+    geo (Geopolitical entity (reporting)): *EU27_2020='European Union - 27 countries (from 2020)' [label with extra explanation or long], BE='Belgium', BG='Bulgaria', CZ='Czechia', DK='Denmark', DE='Germany', EE='Estonia', IE='Ireland', *EL='Greece' [not an ISO 3166-1 code], ES='Spain', FR='France', HR='Croatia', IT='Italy', CY='Cyprus', LV='Latvia', LT='Lithuania', LU='Luxembourg', HU='Hungary', MT='Malta', NL='Netherlands', AT='Austria', PL='Poland', PT='Portugal', RO='Romania', SI='Slovenia', SK='Slovakia', FI='Finland', SE='Sweden'
+    time (Time): 2011='2011', 2012='2012', 2013='2013', 2014='2014', 2015='2015', 2016='2016', 2017='2017', 2018='2018', 2019='2019', 2020='2020', 2021='2021', 2022='2022', 2023='2023'
+    ISO codes of EU27 countries not used as geo codes: ['GR']
+
   -- Logic check: TRT + PRVT = TOTAL (same country, year, sex, unit) --
     country-years compared: 364; not comparable (a value missing): 0
     exactly equal: 268; differ by at most 0.01 (rounding): 96; differ by more: 0
@@ -140,6 +159,24 @@ hlth_sha11_hf.json: Health care expenditure by financing scheme
 
   -- Duplicate rows (same country, year, indicator and unit) --
     rows with a value: 1498; distinct keys: 1498; duplicated keys: 0
+
+  -- Types (one value per cell?) --
+    value types: {'float': 1498}; flag types: {'str': 1568}; time code types: {'str': 14}
+    values that are not a single number: 0
+
+  -- Zero values per indicator/unit (a zero may be an empty value) --
+    HF3/PC_CHE: 0
+    HF3/PPS_HAB: 0
+    TOT_HF/PC_CHE: 0
+    TOT_HF/PPS_HAB: 0
+
+  -- Labels and codes (unusual ones marked with *) --
+    freq (Time frequency): A='Annual'
+    unit (Unit of measure): *PPS_HAB='Purchasing power standard (PPS) per inhabitant' [label with extra explanation or long], *PC_CHE='Percentual share of total current health expenditure (CHE)' [label with extra explanation or long]
+    icha11_hf (Classification of health care financing schemes - SHA 2011): TOT_HF='All financing schemes', *HF3='Household out-of-pocket payment' [label with extra explanation or long]
+    geo (Geopolitical entity (reporting)): *EU27_2020='European Union - 27 countries (from 2020)' [label with extra explanation or long], BE='Belgium', BG='Bulgaria', CZ='Czechia', DK='Denmark', DE='Germany', EE='Estonia', IE='Ireland', *EL='Greece' [not an ISO 3166-1 code], ES='Spain', FR='France', HR='Croatia', IT='Italy', CY='Cyprus', LV='Latvia', LT='Lithuania', LU='Luxembourg', HU='Hungary', MT='Malta', NL='Netherlands', AT='Austria', PL='Poland', PT='Portugal', RO='Romania', SI='Slovenia', SK='Slovakia', FI='Finland', SE='Sweden'
+    time (Time): 2011='2011', 2012='2012', 2013='2013', 2014='2014', 2015='2015', 2016='2016', 2017='2017', 2018='2018', 2019='2019', 2020='2020', 2021='2021', 2022='2022', 2023='2023', 2024='2024'
+    ISO codes of EU27 countries not used as geo codes: ['GR']
 
   -- 5 random complete rows (seed 20261219) --
     {'freq': 'A', 'unit': 'PC_CHE', 'icha11_hf': 'HF3', 'geo': 'EE', 'time': '2013', 'value': 23.61, 'flag': ''}
