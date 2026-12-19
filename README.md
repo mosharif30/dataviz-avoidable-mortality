@@ -5,12 +5,12 @@ It explores preventable and treatable mortality across European Union countries 
 
 ## Data sources
 
-Two Eurostat datasets:
+Two Eurostat datasets, downloaded with `src/download_eurostat.py` on 2026-12-19 (details in `data/raw/MANIFEST.csv`):
 
-- `hlth_cd_apr`
-- `hlth_sha11_hf`
+- `hlth_cd_apr`: Treatable and preventable mortality of residents by cause and sex. Source: https://doi.org/10.2908/HLTH_CD_APR, accessed 2026-12-19.
+- `hlth_sha11_hf`: Health care expenditure by financing scheme. Source: https://doi.org/10.2908/HLTH_SHA11_HF, accessed 2026-12-19.
 
-Links and license will be added after the feasibility study.
+**License:** [Eurostat copyright notice and free re-use of data](https://ec.europa.eu/eurostat/help/copyright-notice). Reuse of Eurostat statistical data is authorised provided the source is acknowledged. The files in `data/raw` are the API responses unchanged. The files in `data/clean` are modified by this project (filtered and reshaped); Eurostat is not responsible for them.
 
 ## Folder structure
 

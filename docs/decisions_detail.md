@@ -11,12 +11,17 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Private repository with the professor added as a collaborator: depends on the professor's GitHub account and an invitation being accepted.
   - Sending a zip archive: no version history, and the course needs a link that stays current.
 
-## D2: Commit raw and clean data (conditional)
+## D2: Commit raw and clean data
 
-- **Date:** 2026-12-19
-- **Decision:** `data/raw` and `data/clean` are committed to the repository.
-- **Status:** Conditional. It becomes final only after the Eurostat data license has been confirmed in the feasibility stage and recorded in `decisions.md`. Until then, data files are not committed.
-- **Reason:** The course rules require access to the raw data.
+- **Date:** 2026-12-19 (proposed as conditional); finalised 2026-12-19, after the licence check in the data collection stage.
+- **Decision:** `data/raw` and `data/clean` are committed to the repository. `data/raw` holds the API responses unchanged, with `data/raw/MANIFEST.csv` (request URL, download time, dataset update date, size, SHA256, licence). Both datasets are cited by DOI and access date, and `data/clean` is described as modified by this project, with a note that Eurostat is not responsible for the modified data.
+- **Status:** Final.
+- **Reason:**
+  - The course rules require access to the raw data.
+  - The licence allows it. The Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice) says: "Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged." When data is modified, this must be stated, and a disclaimer that Eurostat is not responsible must be included.
+  - The page names a Creative Commons licence only for the website's editorial content: "The copyright for the editorial content of this website, which is owned by the EU, is licensed under the Creative Commons Attribution 4.0 International licence." So the licence recorded for the data is the Eurostat reuse notice, not CC BY 4.0.
+  - The files are small (18,020 and 25,305 bytes).
+- **Assumption:** The project is non-commercial, so the exceptions for commercial reuse (for example data on non-EU, non-EFTA, non-candidate countries) do not apply. In any case, the downloaded files only contain the 27 EU countries and EU27_2020.
 - **Rejected options:**
   - Keeping data out of the repo and giving only a download script: the raw data would not be directly accessible, and Eurostat may revise the datasets, so a later download might not match the analysis.
   - Hosting the data elsewhere (cloud drive, release asset): a second place to maintain, and links can break.
