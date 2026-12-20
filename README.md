@@ -52,8 +52,27 @@ python src/build_accessibility_report.py                       # builds exercise
 python src/trace_number.py | tee logs/trace_number_output.txt               # one chart number followed back to data/raw (report, section 4)
 python src/third_party_licences.py | tee logs/third_party_licences.txt      # versions and licences of libraries and font (report, section 3)
 python src/fill_report_content.py | tee logs/fill_report_content_output.txt # Appendix A and the list of open places in docs/report_content.md
+python src/build_report.py | tee logs/build_report_output.txt   # slides and draft PDF -> report/project_work_draft.pptx/.pdf (needs the course template, see below)
+python src/check_report.py --links | tee logs/check_report_output.txt   # the template's final checklist, checked on the PDF
 python -m pytest tests/
 ```
+
+### Report (slides and PDF)
+
+`src/build_report.py` fills the course template with the text of `docs/report_content.md`. It needs:
+
+- the course template `template-project-work-2026-27 (1).pptx`, given to students by the Data Visualization course 2026/27. It is not in this repository; the script reads it from `~/Downloads` (another path: `--template PATH`);
+- LibreOffice (`soffice`) for the PDF, made as a tagged PDF so that the alternative texts of the charts stay in it;
+- the font Inter, as in the template; without it the script uses DejaVu Sans (check with `fc-list :family=Inter`).
+
+The public copy (`report/project_work_draft.pptx` and `.pdf`) has no Student ID and no e-mail. The copy to upload is made on your own computer, and goes to `report/private/`, which git ignores:
+
+```bash
+STUDENT_ID=... STUDENT_EMAIL=... python src/build_report.py --private
+python src/check_report.py report/private/project_work.pdf
+```
+
+Open places stay on the slides after a red "DRAFT:" label; their list is at the end of `docs/report_content.md`.
 
 ## AI usage
 

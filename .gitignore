@@ -17,3 +17,6 @@ Thumbs.db
 desktop.ini
 *~
 *.swp
+
+# Upload copy of the report with Student ID and e-mail (made by src/build_report.py --private)
+report/private/

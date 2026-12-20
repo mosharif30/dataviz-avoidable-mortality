@@ -1,0 +1,14 @@
+font: DejaVu Sans (Inter is not installed: DejaVu Sans used)
+  Cover                          1 slide
+  1 · Research questions         2 slides
+  2 · About the data             3 slides
+  3 · Sources and licences       2 slides
+  4 · Methodology                3 slides
+  5 · Findings                   4 slides
+  6 · Visualisations and story   4 slides
+  7 · Answer and limits          2 slides
+  8 · Exercises                  1 slide
+  9 · Licence of this work       1 slide
+  A · Generative AI Usage        7 slides
+slides: 30 -> report/project_work_draft.pptx
+pdf -> report/project_work_draft.pdf
