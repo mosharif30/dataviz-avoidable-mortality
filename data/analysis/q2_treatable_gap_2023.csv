@@ -1,0 +1,6 @@
+measure,geo,geo_name,value
+highest,RO,Romania,199.7
+lowest,LU,Luxembourg,51.71
+difference_highest_minus_lowest,,,147.99
+ratio_highest_to_lowest,,,3.8619
+eu27_2020,EU27_2020,EU-27,86.81

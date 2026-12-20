@@ -1,0 +1,228 @@
+======================================================================
+MERGE: country-year table, 2014-2023, key geo + year
+======================================================================
+Mortality side rows (27 countries):   270
+Expenditure side rows (27 countries): 270
+Matched rows:                         270
+Rows with label differences between the two sides: 0
+
+Rows that did not match:
+(none)
+Countries: 27, years: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+
+Empty values per column in the merged table:
+          column  empty
+             geo      0
+            iso2      0
+        geo_name      0
+            year      0
+          period      0
+  treatable_rate      0
+preventable_rate      0
+       oop_share      0
+  oop_share_flag    243
+         che_pps      0
+    che_pps_flag    260
+
+Flags in the merged table (count of each flag per column):
+        column flag  count
+oop_share_flag    d     13
+oop_share_flag    p     10
+oop_share_flag    b      4
+  che_pps_flag    p      8
+  che_pps_flag    b      2
+-> wrote data/analysis/merged_country_year.csv (270 rows)
+
+EU27_2020 side: mortality rows 10, expenditure rows 10, matched 10
+
+EU27_2020 rows that did not match:
+(none)
+-> wrote data/analysis/eu27_2020_year.csv (10 rows)
+
+Rows in 2023: 27
+
+======================================================================
+Q2 (2023): ranking of the 27 countries by treatable_rate (rank 1 = highest)
+======================================================================
+
+Ranking:
+ rank geo iso2    geo_name  treatable_rate  difference_from_eu27
+    1  RO   RO     Romania          199.70                112.89
+    2  LV   LV      Latvia          189.45                102.64
+    3  BG   BG    Bulgaria          185.28                 98.47
+    4  HU   HU     Hungary          172.31                 85.50
+    5  LT   LT   Lithuania          163.31                 76.50
+    6  SK   SK    Slovakia          161.14                 74.33
+    7  PL   PL      Poland          132.71                 45.90
+    8  HR   HR     Croatia          126.14                 39.33
+    9  EE   EE     Estonia          115.79                 28.98
+   10  CZ   CZ     Czechia          107.19                 20.38
+   11  EL   GR      Greece           84.11                 -2.70
+   12  DE   DE     Germany           83.32                 -3.49
+   13  MT   MT       Malta           74.33                -12.48
+   14  PT   PT    Portugal           74.24                -12.57
+   15  AT   AT     Austria           68.46                -18.35
+   16  FI   FI     Finland           68.18                -18.63
+   17  IE   IE     Ireland           67.62                -19.19
+   18  SI   SI    Slovenia           66.98                -19.83
+   19  DK   DK     Denmark           66.11                -20.70
+   20  CY   CY      Cyprus           62.94                -23.87
+   21  IT   IT       Italy           61.85                -24.96
+   22  ES   ES       Spain           60.18                -26.63
+   23  NL   NL Netherlands           59.97                -26.84
+   24  BE   BE     Belgium           58.83                -27.98
+   25  FR   FR      France           58.76                -28.05
+   26  SE   SE      Sweden           58.37                -28.44
+   27  LU   LU  Luxembourg           51.71                -35.10
+
+Gap:
+                        measure       geo   geo_name  value
+                        highest        RO    Romania 199.70
+                         lowest        LU Luxembourg  51.71
+difference_highest_minus_lowest                      147.99
+        ratio_highest_to_lowest                        3.86
+                      eu27_2020 EU27_2020      EU-27  86.81
+-> wrote data/analysis/q2_treatable_ranking_2023.csv (27 rows)
+-> wrote data/analysis/q2_treatable_gap_2023.csv (5 rows)
+
+======================================================================
+Q1 (2023): Spearman correlation, oop_share vs treatable_rate
+======================================================================
+
+Data:
+geo iso2    geo_name  oop_share oop_share_flag  treatable_rate  excluded_without_at_cy
+ AT   AT     Austria      16.79              d           68.46                    True
+ BE   BE     Belgium      22.08            NaN           58.83                   False
+ BG   BG    Bulgaria      35.50            NaN          185.28                   False
+ CY   CY      Cyprus      17.44              d           62.94                    True
+ CZ   CZ     Czechia      14.60            NaN          107.19                   False
+ DE   DE     Germany      11.32            NaN           83.32                   False
+ DK   DK     Denmark      14.46            NaN           66.11                   False
+ EE   EE     Estonia      22.10            NaN          115.79                   False
+ EL   GR      Greece      34.30            NaN           84.11                   False
+ ES   ES       Spain      20.86            NaN           60.18                   False
+ FI   FI     Finland      14.30              p           68.18                   False
+ FR   FR      France      10.21            NaN           58.76                   False
+ HR   HR     Croatia       9.49            NaN          126.14                   False
+ HU   HU     Hungary      23.10            NaN          172.31                   False
+ IE   IE     Ireland      11.10            NaN           67.62                   False
+ IT   IT       Italy      23.70            NaN           61.85                   False
+ LT   LT   Lithuania      31.02            NaN          163.31                   False
+ LU   LU  Luxembourg       8.77            NaN           51.71                   False
+ LV   LV      Latvia      35.45            NaN          189.45                   False
+ MT   MT       Malta      30.93              p           74.33                   False
+ NL   NL Netherlands      12.20            NaN           59.97                   False
+ PL   PL      Poland      15.85            NaN          132.71                   False
+ PT   PT    Portugal      29.37            NaN           74.24                   False
+ RO   RO     Romania      22.96            NaN          199.70                   False
+ SE   SE      Sweden      12.69            NaN           58.37                   False
+ SI   SI    Slovenia      12.35            NaN           66.98                   False
+ SK   SK    Slovakia      20.15            NaN          161.14                   False
+all 27 countries:  n = 27, Spearman rho = 0.540
+without AT and CY: n = 25, Spearman rho = 0.557
+-> wrote data/analysis/q1_oop_vs_treatable_2023.csv (27 rows)
+-> wrote data/analysis/q1_spearman_2023.csv (2 rows)
+
+======================================================================
+Q3 (2023): Spearman correlation, che_pps vs treatable_rate
+======================================================================
+
+Data:
+geo iso2    geo_name  che_pps che_pps_flag  treatable_rate
+ AT   AT     Austria  4989.61          NaN           68.46
+ BE   BE     Belgium  4635.41          NaN           58.83
+ BG   BG    Bulgaria  2073.77          NaN          185.28
+ CY   CY      Cyprus  2792.88          NaN           62.94
+ CZ   CZ     Czechia  2965.76          NaN          107.19
+ DE   DE     Germany  5380.74          NaN           83.32
+ DK   DK     Denmark  4265.19          NaN           66.11
+ EE   EE     Estonia  2150.60          NaN          115.79
+ EL   GR      Greece  2186.83          NaN           84.11
+ ES   ES       Spain  3164.64          NaN           60.18
+ FI   FI     Finland  3952.60            p           68.18
+ FR   FR      France  4318.63          NaN           58.76
+ HR   HR     Croatia  1988.95          NaN          126.14
+ HU   HU     Hungary  1905.77          NaN          172.31
+ IE   IE     Ireland  4420.24          NaN           67.62
+ IT   IT       Italy  3082.39          NaN           61.85
+ LT   LT   Lithuania  2382.07          NaN          163.31
+ LU   LU  Luxembourg  4662.95          NaN           51.71
+ LV   LV      Latvia  1956.83          NaN          189.45
+ MT   MT       Malta  3593.37            p           74.33
+ NL   NL Netherlands  4913.02          NaN           59.97
+ PL   PL      Poland  2236.98          NaN          132.71
+ PT   PT    Portugal  3016.91          NaN           74.24
+ RO   RO     Romania  1738.21          NaN          199.70
+ SE   SE      Sweden  4613.83          NaN           58.37
+ SI   SI    Slovenia  3135.22          NaN           66.98
+ SK   SK    Slovakia  2100.04          NaN          161.14
+all 27 countries: n = 27, Spearman rho = -0.791
+-> wrote data/analysis/q3_che_vs_treatable_2023.csv (27 rows)
+-> wrote data/analysis/q3_spearman_2023.csv (1 rows)
+
+======================================================================
+Q4: EU27_2020 treatable_rate 2011-2023, and countries 2019 vs 2023
+======================================================================
+
+EU27_2020 treatable_rate by year:
+ year     period  treatable_rate
+ 2011  pre_covid          103.39
+ 2012  pre_covid          101.73
+ 2013  pre_covid           98.65
+ 2014  pre_covid           94.83
+ 2015  pre_covid           95.85
+ 2016  pre_covid           93.16
+ 2017  pre_covid           92.09
+ 2018  pre_covid           91.30
+ 2019  pre_covid           89.16
+ 2020      covid           91.71
+ 2021      covid           93.27
+ 2022      covid           89.70
+ 2023 post_covid           86.81
+
+Changes:
+                  comparison  from_year  from_value  to_year  to_value  difference  percent_change
+                2011 to 2019       2011      103.39     2019     89.16      -14.23          -13.76
+2019 to highest of 2020-2022       2019       89.16     2021     93.27        4.11            4.61
+                2019 to 2023       2019       89.16     2023     86.81       -2.35           -2.64
+
+Countries, 2019 vs 2023:
+geo iso2    geo_name  treatable_2019  treatable_2023  difference direction_2023_vs_2019
+ AT   AT     Austria           73.16           68.46       -4.70                  lower
+ BE   BE     Belgium           65.17           58.83       -6.34                  lower
+ BG   BG    Bulgaria          188.99          185.28       -3.71                  lower
+ CY   CY      Cyprus           77.09           62.94      -14.15                  lower
+ CZ   CZ     Czechia          120.31          107.19      -13.12                  lower
+ DE   DE     Germany           81.75           83.32        1.57                 higher
+ DK   DK     Denmark           66.16           66.11       -0.05                  lower
+ EE   EE     Estonia          129.41          115.79      -13.62                  lower
+ EL   GR      Greece           93.05           84.11       -8.94                  lower
+ ES   ES       Spain           62.58           60.18       -2.40                  lower
+ FI   FI     Finland           69.09           68.18       -0.91                  lower
+ FR   FR      France           60.31           58.76       -1.55                  lower
+ HR   HR     Croatia          128.28          126.14       -2.14                  lower
+ HU   HU     Hungary          173.23          172.31       -0.92                  lower
+ IE   IE     Ireland           71.03           67.62       -3.41                  lower
+ IT   IT       Italy           63.71           61.85       -1.86                  lower
+ LT   LT   Lithuania          181.03          163.31      -17.72                  lower
+ LU   LU  Luxembourg           63.64           51.71      -11.93                  lower
+ LV   LV      Latvia          188.59          189.45        0.86                 higher
+ MT   MT       Malta           84.99           74.33      -10.66                  lower
+ NL   NL Netherlands           61.35           59.97       -1.38                  lower
+ PL   PL      Poland          133.71          132.71       -1.00                  lower
+ PT   PT    Portugal           79.06           74.24       -4.82                  lower
+ RO   RO     Romania          208.64          199.70       -8.94                  lower
+ SE   SE      Sweden           60.19           58.37       -1.82                  lower
+ SI   SI    Slovenia           71.98           66.98       -5.00                  lower
+ SK   SK    Slovakia          163.56          161.14       -2.42                  lower
+
+Number of countries by direction (2023 vs 2019):
+direction_2023_vs_2019  count
+                 lower     25
+                higher      2
+                 equal      0
+               missing      0
+-> wrote data/analysis/q4_eu27_treatable_2011_2023.csv (13 rows)
+-> wrote data/analysis/q4_eu27_treatable_changes.csv (3 rows)
+-> wrote data/analysis/q4_countries_treatable_2019_vs_2023.csv (27 rows)
+-> wrote data/analysis/q4_countries_direction_counts.csv (4 rows)

@@ -18,6 +18,7 @@ Two Eurostat datasets, downloaded with `src/download_eurostat.py` on 2026-12-19 
 |--------|----------|
 | `data/raw/` | Raw data as downloaded; written only by scripts, never edited by hand |
 | `data/clean/` | Cleaned data produced by scripts from `data/raw/` |
+| `data/analysis/` | Merged country-year table and the tables for Q1–Q4, produced by `src/analysis.py` (results in `docs/analysis_results.md`) |
 | `src/` | Python scripts for downloading, cleaning and plotting |
 | `notebooks/` | Jupyter notebooks for exploration |
 | `docs/` | Project documentation and the decision log (`decisions.md`, `decisions_detail.md`) |
@@ -37,6 +38,7 @@ python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python src/clean.py | tee logs/clean_output.txt   # clean data/raw -> data/clean (Exercise 4)
+python src/analysis.py | tee logs/analysis_output.txt   # merge data/clean and compute Q1-Q4 -> data/analysis
 python -m pytest tests/
 ```
 

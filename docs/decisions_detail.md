@@ -84,3 +84,21 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Rejected options:**
   - COVID years 2020–2021 (the earlier assumption): replaced by the rule above.
   - No column, years chosen in each chart: different charts could use different years.
+
+## D8: Analysis table: 27 countries, 2014–2023, EU27_2020 in a separate file
+
+- **Date:** 2026-12-20
+- **Decision:** `src/analysis.py` merges the two clean datasets into one country-year table (`data/analysis/merged_country_year.csv`) with key `geo` + `year`, the 27 countries and the years 2014–2023. EU27_2020 goes to a separate file (`data/analysis/eu27_2020_year.csv`) for comparison. Q1–Q3 use 2023. Q4 reads the EU27_2020 series for 2011–2023 from the clean mortality file, because the merged table starts in 2014. In the Q2 ranking, rank 1 is the highest rate. The outputs in `data/analysis` are committed, under the same licence as in D2, because the charts are drawn from them.
+- **Reason:** The years and countries were set by the student's analysis prompt. From 2014 every country has a value in every expenditure series (cleaning report), and the mortality data ends in 2023. With the aggregate in its own file, it cannot enter a correlation between countries by mistake.
+- **Rejected options:**
+  - 2011–2023 in the merged table: 2011–2013 have empty expenditure cells.
+  - EU27_2020 as rows of the merged table: it would have to be filtered out of every country-level calculation.
+
+## D9: Spearman's rho computed with pandas, without scipy
+
+- **Date:** 2026-12-20
+- **Decision:** Spearman's rho is computed as the Pearson correlation of the average ranks (`Series.rank()` then `.corr()`), only on pairs where both values exist, and reported with n. No p-values are reported.
+- **Reason:** scipy is not installed (checked in the project's virtual environment), and this is the usual definition of Spearman's rho, including ties. `tests/test_analysis.py` checks it on small cases with known answers (1, −1 and 0.5). The prompt asked for rho and n only.
+- **Rejected options:**
+  - Adding scipy to `requirements.txt`: a large dependency for one function.
+  - Reporting p-values: not asked for. With n = 27, they would add a claim of significance to a descriptive result.

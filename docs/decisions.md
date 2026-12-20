@@ -11,3 +11,5 @@ One line per decision. Full entries (reason, rejected options) are in [decisions
 | D5 | 2026-12-19 | Empty values are not filled with estimates: they stay empty, are counted in the cleaning report, and each calculation uses only cells with a value. | Final |
 | D6 | 2026-12-20 | The constant series TOT_HF/PC_CHE (always 100) is kept and marked in a `constant_series` column instead of being dropped, so only identical duplicates are ever deleted. | Final |
 | D7 | 2026-12-20 | A `period` column splits the years: `pre_covid` 2011–2019, `covid` 2020–2022, `post_covid` 2023 and later. | Final |
+| D8 | 2026-12-20 | The analysis table merges the 27 countries for 2014–2023 on `geo` + `year`; EU27_2020 is kept in a separate file; `data/analysis` is committed. | Final |
+| D9 | 2026-12-20 | Spearman's rho is computed with pandas (Pearson on average ranks), reported with n and without p-values; scipy is not added. | Final |
