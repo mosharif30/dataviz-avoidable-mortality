@@ -21,7 +21,7 @@ Two Eurostat datasets, downloaded with `src/download_eurostat.py` on 2026-12-19 
 | `data/analysis/` | Merged country-year table and the tables for Q1–Q4, produced by `src/analysis.py` (results in `docs/analysis_results.md`) |
 | `src/` | Python scripts for downloading, cleaning and plotting |
 | `notebooks/` | Jupyter notebooks for exploration |
-| `docs/` | Project documentation and the decision log (`decisions.md`, `decisions_detail.md`) |
+| `docs/` | Project documentation, the decision log (`decisions.md`, `decisions_detail.md`) and the text of the report (`report_content.md`) |
 | `report/` | Final report and figures (`report/figures/tests/`: test charts; `report/figures/final/`: the chosen chart for each question, copied from `tests/`, and their alternative texts in `alt_texts.md`; `report/figures/data/`: the data of each chart) |
 | `exercises/` | Course exercises (e.g. Exercise 1, the personal statement) |
 | `tests/` | Automated tests (pytest) |
@@ -48,6 +48,10 @@ cp report/figures/tests/chart4_matplotlib_axis80.png report/figures/final/chart4
 python src/contrast.py | tee logs/contrast_output.txt         # WCAG contrast of the colour pairs (Exercise 11)
 python src/colourblind.py | tee logs/colourblind_output.txt   # colour-blind simulations and checks -> exercises/11-accessibility
 python src/alt_texts.py | tee logs/alt_texts_output.txt       # alternative texts -> report/figures/final/alt_texts.md
+python src/build_accessibility_report.py                       # builds exercises/11-accessibility-report.md from the results
+python src/trace_number.py | tee logs/trace_number_output.txt               # one chart number followed back to data/raw (report, section 4)
+python src/third_party_licences.py | tee logs/third_party_licences.txt      # versions and licences of libraries and font (report, section 3)
+python src/fill_report_content.py | tee logs/fill_report_content_output.txt # Appendix A and the list of open places in docs/report_content.md
 python -m pytest tests/
 ```
 

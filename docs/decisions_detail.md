@@ -159,3 +159,11 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - A darker grey for the bars or the band: numbers above.
   - Vermillion instead of orange for the triangles: 3.87:1 on white, but only 1.34:1 against the blue circles, and vermillion already means "highest" in chart 1.
   - Checking contrast by eye only: the student adds a manual check with a contrast checker in the report.
+
+## D12: Licence of this work: CC BY 4.0
+
+- **Date:** 2026-12-20
+- **Decision:** The project work (the PDF, the charts and the text) is licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Student's choice, stated on the cover and in section 9 of the report (`docs/report_content.md`).
+- **Reason:** Both datasets are under the Eurostat copyright notice. It authorises reuse "provided the source is acknowledged", and asks that modified data be stated as modified, with a disclaimer that Eurostat is not responsible (D2). CC BY 4.0 also requires attribution. The acknowledgement is kept in three places: the source line under every chart names Eurostat and the dataset codes, section 3 cites both datasets by DOI and access date, and the README carries the modified-data statement. No source needed a written permission.
+- **Rejected options:** [TO WRITE BY STUDENT: the other Creative Commons licences you considered, if any, and why you did not choose them.]
+

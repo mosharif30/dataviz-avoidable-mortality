@@ -15,3 +15,4 @@ One line per decision. Full entries (reason, rejected options) are in [decisions
 | D9 | 2026-12-20 | Spearman's rho is computed with pandas (Pearson on average ranks), reported with n and without p-values; scipy is not added. | Final |
 | D10 | 2026-12-20 | Charts follow the paper sketches (values and codes on every bar and point, title ratio 3.9, non-causal titles, labels placed automatically). Final in `report/figures/final/`: chart 1 matplotlib, charts 2–3 Altair, chart 4 matplotlib with the y axis from 80. | Final |
 | D11 | 2026-12-20 | Accessibility is checked with code (WCAG contrast, colour-blind simulations, alternative texts from the data). The orange triangles get a dark outline; five low-contrast pairs with a second, non-colour cue are kept on purpose. | Final |
+| D12 | 2026-12-20 | The project work is licensed under CC BY 4.0; the Eurostat source acknowledgement is kept under every chart, in section 3 and in the README. | Final |

@@ -1,0 +1,14 @@
+Trace: treatable mortality (TRT, unit RT), RO, 2023; chart 1 (report/figures/final/chart1.png)
+
+1. report/figures/data/chart1_data.csv (the data drawn in chart 1)
+   geo=RO rank=1 treatable_rate=199.7 value_label=199.7 highlight=highest
+2. data/analysis/q2_treatable_ranking_2023.csv (written by src/analysis.py)
+   rank=1 geo=RO treatable_rate=199.7 difference_from_eu27=112.89
+3. data/analysis/merged_country_year.csv (merge of the two clean files on geo + year)
+   geo=RO year=2023 treatable_rate=199.7 oop_share=22.96 che_pps=1738.21
+4. data/clean/hlth_cd_apr_clean.csv (written by src/clean.py)
+   mortalit=TRT unit=RT geo=RO year=2023 value_raw=199.7 value=199.7 flag=(none)
+5. data/raw/hlth_cd_apr.json (the Eurostat API response, unchanged; see data/raw/MANIFEST.csv)
+   JSON-stat cell index 1039 of 1092 cells (counting from 0): value=199.7; dimensions freq=A (index 0 of 1, counting from 0); mortalit=TRT (index 2 of 3, counting from 0); sex=T (index 0 of 1, counting from 0); icd10=TOTAL (index 0 of 1, counting from 0); unit=RT (index 0 of 1, counting from 0); geo=RO (index 23 of 28, counting from 0); time=2023 (index 12 of 13, counting from 0)
+
+   Downloaded 2026-12-19T20:25:27Z from the Eurostat API; dataset last updated 2026-03-17T23:00:00+0100; sha256 e74d7adbfef6e9617d3c39b073be7492ed0114c8e43866b0ce294ea34e0200e6

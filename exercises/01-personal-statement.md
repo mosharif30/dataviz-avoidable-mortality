@@ -15,6 +15,8 @@
 | Claude Code (model Claude Opus 5.5, `claude-opus-5-5`) | Visualize | Writing the code of the charts | TO FILL: level from the Learning Agreement |
 | Claude Opus 5.5 on claude.ai | All phases | Translating my prompts from Persian into English | TO FILL: level from the Learning Agreement |
 
+Plan changed on 2026-12-20: AI also used in the Present phase, declared in Appendix A.
+
 I do not plan to use AI in the Present phase. If my plan changes, I declare what I really do in the appendix of my project work.
 
 ## 3. How I will keep track of my conversations
