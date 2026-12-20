@@ -1,7 +1,8 @@
-"""Tests for the AI-usage logging hook (.claude/hooks/ai_usage_log.py): prompt numbering."""
+"""Tests for the AI-usage logging hook (.claude/hooks/ai_usage_log.py): prompt numbering and redaction."""
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -107,3 +108,48 @@ def test_quoted_prompt_headings_are_not_read_as_prompts(tmp_path):
     # The quoted text is still in the file, inside a fence longer than its ``` runs.
     assert "   ## Prompt 7 (2026-12-19 21:00:00 +0100)" in md
     assert "   ````\n   <!-- ai-usage-log v4 -->" in md
+
+
+# --------------------------------------------------------------------------- #
+# Home folder redaction
+# --------------------------------------------------------------------------- #
+def encoded(path):
+    """Folder name Claude Code makes from a path: every non-alphanumeric char -> '-'."""
+    return "".join(c if c.isascii() and c.isalnum() else "-" for c in path)
+
+
+def sample_with_home(home):
+    return (
+        "cd %s/projects/repo && ls\n"
+        "transcript: %s/.claude/projects/%s/abc.jsonl\n"
+        "folders: %s-projects-repo and %s\n"
+        "end of path: %s"
+    ) % (home, home, encoded(home), encoded(home), encoded(home), home)
+
+
+def test_redact_removes_system_home_in_both_forms():
+    home = os.path.expanduser("~").rstrip("/\\")
+    out = hook.redact(sample_with_home(home))
+    assert home not in out
+    assert encoded(home) not in out
+    assert "~/projects/repo" in out
+    assert "~/.claude/projects/-home-[user]/abc.jsonl" in out or os.name == "nt"
+    assert "-home-[user]-projects-repo" in out
+
+
+def test_redact_removes_given_home_in_both_forms():
+    home = "/home/sample.user"
+    pats = hook.home_patterns(home)
+    out = hook.redact(sample_with_home(home), pats)
+    assert home not in out
+    assert encoded(home) not in out  # "-home-sample-user"
+    assert out.count("~") == 3
+    assert out.count("-home-[user]") == 3
+
+
+def test_redact_keeps_longer_names_and_ignores_root_home():
+    pats = hook.home_patterns("/home/sample")
+    assert hook.redact("/home/sample2/x -home-sample2-x", pats) == "/home/sample2/x -home-sample2-x"
+    assert hook.redact("/home/sample/x", pats) == "~/x"
+    assert hook.home_patterns("/") == []
+    assert hook.home_patterns("") == []

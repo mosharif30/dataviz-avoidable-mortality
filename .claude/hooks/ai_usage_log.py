@@ -28,7 +28,7 @@ import sys
 import tempfile
 import traceback
 
-FORMAT_VERSION = 5  # bump to force every session file to be regenerated
+FORMAT_VERSION = 6  # bump to force every session file to be regenerated
 MAX_TOOL_INPUT_CHARS = 3000
 MAX_TOOL_OUTPUT_CHARS = 3000
 ERROR_LOG = os.path.join(tempfile.gettempdir(), "claude-ai-usage-hook.log")
@@ -50,10 +50,48 @@ _SECRET_ASSIGNMENT = re.compile(
     r"(?!\[redacted\])([^\s\"',;)}\]]+)"
 )
 _BEARER = re.compile(r"(?i)(\bbearer\s+)(?!\[redacted\])[A-Za-z0-9._~+/=-]{8,}")
+HOME_REPLACEMENT = "~"
+ENCODED_HOME_REPLACEMENT = "-home-[user]"
 
 
-def redact(text):
-    """Replace emails and plain-text passwords/secrets with [redacted]."""
+def home_patterns(home):
+    """(pattern, replacement) pairs that hide a home folder such as /home/<user>.
+
+    Two forms are covered:
+    - the path itself, e.g. /home/<user> (and C:/Users/<user> next to
+      C:\\Users\\<user> on Windows), replaced with "~";
+    - the folder name Claude Code makes from a path under ~/.claude/projects,
+      where every character that is not a letter or digit becomes "-",
+      e.g. -home-<user>, replaced with "-home-[user]".
+    A match must not run on into a longer name: /home/<user>2 is left alone.
+    A home folder that is empty or the file system root is ignored.
+    """
+    home = (home or "").rstrip("/\\")
+    if len(home.strip("/\\")) < 2:
+        return []
+    end = r"(?![A-Za-z0-9_])"
+    paths = sorted({home, home.replace("\\", "/")}, key=len, reverse=True)
+    pairs = [(re.compile(re.escape(p) + end), HOME_REPLACEMENT) for p in paths]
+    encoded = re.sub(r"[^A-Za-z0-9]", "-", home)
+    pairs.append((re.compile(re.escape(encoded) + end), ENCODED_HOME_REPLACEMENT))
+    return pairs
+
+
+def _system_home():
+    try:
+        return os.path.expanduser("~")
+    except Exception:
+        return ""
+
+
+_HOME_PATTERNS = home_patterns(_system_home())
+
+
+def redact(text, home_pats=None):
+    """Replace the home folder with ~ (or -home-[user] in Claude Code folder
+    names), and emails and plain-text passwords/secrets with [redacted]."""
+    for pattern, replacement in (_HOME_PATTERNS if home_pats is None else home_pats):
+        text = pattern.sub(lambda _m, r=replacement: r, text)
     text = _URL_CREDENTIALS.sub(r"\1:" + REDACTED + "@", text)
     text = _EMAIL.sub(REDACTED, text)
     text = _SECRET_ASSIGNMENT.sub(r"\1" + REDACTED, text)
@@ -418,7 +456,8 @@ def render_session(transcript_path, session_id, user):
         "- Prompts: %d\n\n"
         "> Generated automatically by `.claude/hooks/ai_usage_log.py` from the local Claude Code\n"
         "> transcript. Claude's internal reasoning is not included, long tool inputs and outputs\n"
-        "> are shortened, and emails and passwords are replaced with [redacted].\n"
+        "> are shortened, emails and passwords are replaced with [redacted], and the home\n"
+        "> folder is replaced with ~ (-home-[user] in Claude Code folder names).\n"
     ) % (
         ", ".join(models) or "unknown",
         format_time(first_ts) if first_ts else "unknown",
