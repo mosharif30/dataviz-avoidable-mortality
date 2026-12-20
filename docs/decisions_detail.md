@@ -102,3 +102,20 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Rejected options:**
   - Adding scipy to `requirements.txt`: a large dependency for one function.
   - Reporting p-values: not asked for. With n = 27, they would add a claim of significance to a descriptive result.
+
+## D10: Test charts: sketches first, then the written description
+
+- **Date:** 2026-12-20
+- **Decision:** `src/charts.py` draws the four charts in matplotlib and Altair, following the paper sketches (`exercises/07-sketches/`). Where a sketch and the written description differ:
+  - Every bar has its value and every point its country code, as in the description. The countries the sketch labels (RO and LU in chart 1, RO in charts 2–3) are in bold. Student's choice.
+  - The chart 1 title uses the ratio from `data/analysis`, 3.86, as "3.9 times"; the sketch says "4×". Student's choice.
+  - The chart 3 title says "is associated with" instead of the sketch's "More spending, fewer deaths", because CLAUDE.md forbids causal claims.
+  - Chart 4 shows only 2011, 2019 and 2023 on the x axis, as in the sketch.
+
+  Scatter labels are placed by a small greedy algorithm. Each label tries 8 positions next to its point and must not overlap another label or come within 12 px of another point; its own point must be clearly the nearest. If no position is free, it moves further out with a leader line. Every label has a white outline, so lines stop behind the text. Charts are sized for 16 cm, with text of at least 10 pt.
+- **Reason:** The student's sketches take precedence. Where a sketch leaves out labels to save space by hand, the description keeps the charts readable without colour alone. Hand-set label offsets broke in the first test run (overlaps, labels next to the wrong point), and automatic placement gives the same positions in both libraries.
+- **Rejected options:**
+  - Labels only where the sketch has them: the student chose labels on every bar and point.
+  - "4×" in the title: 3.86 rounds to 3.9; the student chose 3.9.
+  - Hand-set label offsets per country: they had to be redone after each change and still overlapped.
+  - A label-repelling package (adjustText): a new dependency that works only for matplotlib, not Altair.

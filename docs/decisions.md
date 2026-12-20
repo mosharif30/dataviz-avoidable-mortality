@@ -13,3 +13,4 @@ One line per decision. Full entries (reason, rejected options) are in [decisions
 | D7 | 2026-12-20 | A `period` column splits the years: `pre_covid` 2011–2019, `covid` 2020–2022, `post_covid` 2023 and later. | Final |
 | D8 | 2026-12-20 | The analysis table merges the 27 countries for 2014–2023 on `geo` + `year`; EU27_2020 is kept in a separate file; `data/analysis` is committed. | Final |
 | D9 | 2026-12-20 | Spearman's rho is computed with pandas (Pearson on average ranks), reported with n and without p-values; scipy is not added. | Final |
+| D10 | 2026-12-20 | Test charts follow the paper sketches; where they differ from the written description: values and codes on every bar and point (sketch labels in bold), title ratio 3.9 from the data, non-causal titles; labels are placed automatically. | Test (student decides after Exercise 7) |
