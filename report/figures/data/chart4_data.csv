@@ -1,14 +1,14 @@
-year,period,treatable_rate,labelled,value_label,label_y,covid_band
-2011,pre_covid,103.39,True,103.4,110.59,False
-2012,pre_covid,101.73,False,,101.73,False
-2013,pre_covid,98.65,False,,98.65,False
-2014,pre_covid,94.83,False,,94.83,False
-2015,pre_covid,95.85,False,,95.85,False
-2016,pre_covid,93.16,False,,93.16,False
-2017,pre_covid,92.09,False,,92.09,False
-2018,pre_covid,91.3,False,,91.3,False
-2019,pre_covid,89.16,True,89.2,80.75999999999999,False
-2020,covid,91.71,False,,91.71,True
-2021,covid,93.27,True,93.3 (2021),100.47,True
-2022,covid,89.7,False,,89.7,True
-2023,post_covid,86.81,True,86.8,78.41,False
+year,period,treatable_rate,labelled,value_label,label_offset,label_y,covid_band
+2011,pre_covid,103.39,True,103.4,0.06,110.59,False
+2012,pre_covid,101.73,False,,0.0,101.73,False
+2013,pre_covid,98.65,False,,0.0,98.65,False
+2014,pre_covid,94.83,False,,0.0,94.83,False
+2015,pre_covid,95.85,False,,0.0,95.85,False
+2016,pre_covid,93.16,False,,0.0,93.16,False
+2017,pre_covid,92.09,False,,0.0,92.09,False
+2018,pre_covid,91.3,False,,0.0,91.3,False
+2019,pre_covid,89.16,True,89.2,-0.07,80.75999999999999,False
+2020,covid,91.71,False,,0.0,91.71,True
+2021,covid,93.27,True,93.3 (2021),0.06,100.47,True
+2022,covid,89.7,False,,0.0,89.7,True
+2023,post_covid,86.81,True,86.8,-0.07,78.41,False

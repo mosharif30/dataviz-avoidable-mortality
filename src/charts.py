@@ -2,6 +2,7 @@
 
 Reads only data/analysis. Writes:
     report/figures/tests/chartN_matplotlib.png and chartN_altair.png
+    report/figures/tests/chart4_matplotlib_axis80.png (y axis from 80 to 110)
     report/figures/data/chartN_data.csv   (the data drawn in chart N)
 
 The layout follows the paper sketches in exercises/07-sketches/. Every number
@@ -26,6 +27,9 @@ matplotlib.use("Agg")
 import altair as alt  # noqa: E402
 import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.markers import MarkerStyle  # noqa: E402
+from matplotlib.font_manager import FontProperties  # noqa: E402
+from matplotlib.textpath import TextPath  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,10 +53,17 @@ MORTALITY = "hlth_cd_apr"
 BOTH = "hlth_cd_apr, hlth_sha11_hf"
 RATE_AXIS = "Treatable deaths per 100,000 inhabitants under 75"
 HALO = [pe.withStroke(linewidth=3.5, foreground="white")]  # white outline: lines stop behind text
+LABEL_BOX = {"facecolor": "white", "edgecolor": "none", "pad": 1.5}  # white box behind a label
 
 
 def px(points):
     return round(points * 96 / 72, 1)
+
+
+def text_width_px(text, bold=False, size=PT["text"]):
+    """Width of a text line in CSS px, measured from the font's glyph outlines."""
+    prop = FontProperties(family=FONT, weight="bold" if bold else "normal")
+    return TextPath((0, 0), text, size=size, prop=prop).get_extents().x1 * 96 / 72
 
 
 def read(name):
@@ -61,6 +72,12 @@ def read(name):
 
 def lines(text, kind):
     return textwrap.wrap(text, WRAP[kind]) if text else []
+
+
+def codes_note(df):
+    """Note for charts that show country codes; the name of EL is read from the data."""
+    name = df.loc[df["geo"] == "EL", "geo_name"].iloc[0]
+    return "Country codes: Eurostat (EL = %s)." % name
 
 
 def source(codes, library):
@@ -162,7 +179,8 @@ def chart1():
         "subtitle": "Age-standardised treatable deaths per 100,000 inhabitants under 75, "
                     "27 EU countries, 2023",
         "notes": ["Highlighted: the highest (%s, %s) and the lowest (%s, %s) rate. "
-                  "Dashed line: EU-27 rate." % (hi["geo"], hi["geo_name"], lo["geo"], lo["geo_name"])],
+                  "Dashed line: EU-27 rate." % (hi["geo"], hi["geo_name"], lo["geo"], lo["geo_name"]),
+                  codes_note(rank)],
         "codes": MORTALITY,
     }
     colors = {"highest": VERMILLION, "lowest": BLUE, "other": GREY}
@@ -178,7 +196,7 @@ def chart1():
         bold = r["highlight"] != "other"
         ax.text(r["treatable_rate"] + xmax * 0.01, yp, r["value_label"], va="center",
                 fontsize=PT["text"], fontweight="bold" if bold else "normal", color=TEXT,
-                path_effects=HALO, zorder=4)
+                bbox=LABEL_BOX, zorder=4)  # white box: the EU line goes behind the number
     ax.set_yticks(list(ypos), df["geo"])
     for tick, h in zip(ax.get_yticklabels(), df["highlight"]):
         tick.set_fontweight("bold" if h != "other" else "normal")
@@ -210,11 +228,19 @@ def chart1():
     text_bold = alt_text(base.transform_filter("datum.highlight != 'other'"), enc,
                          align="left", dx=4, fontSize=px(PT["text"]), fontWeight="bold", color=TEXT)
     rule = alt.Chart().mark_rule(color=TEXT, strokeDash=[4, 3], strokeWidth=1.1).encode(x=alt.datum(eu))
+    view_w = 500
+    # White box behind each value label (like LABEL_BOX in matplotlib), drawn over the EU line
+    unit = xmax / view_w  # data units per px
+    boxes = df.assign(
+        box_start=df["treatable_rate"] + 2 * unit,
+        box_end=df["treatable_rate"] + (6 + df.apply(
+            lambda r: text_width_px(r["value_label"], r["highlight"] != "other"), axis=1)) * unit)
+    white = alt.Chart(boxes).mark_bar(color="white", height=15).encode(
+        y=y, x=alt.X("box_start:Q", scale=alt.Scale(domain=[0, xmax], nice=False)), x2="box_end:Q")
     eu_text = alt_text(alt.Chart(pd.DataFrame({"geo": [" "], "treatable_rate": [eu], "t": [eu_label]})),
                        {"y": y, "x": x, "text": "t:N"},
                        align="left", dx=4, fontSize=px(PT["text"]), fontWeight="bold", color=TEXT)
-    view_w = 500
-    layered = alt.layer(bars, rule, *text_plain, *text_bold, *eu_text).properties(
+    layered = alt.layer(bars, rule, white, *text_plain, *text_bold, *eu_text).properties(
         width=view_w, height=17 * (n + 1))
     a = alt_save(alt_frame(spec, layered, view_w, ALT), "chart1_altair.png")
 
@@ -226,18 +252,21 @@ def chart1():
 # --------------------------------------------------------------------------- #
 # Charts 2 and 3: scatter plots against treatable_rate, 2023
 # --------------------------------------------------------------------------- #
-# Label placement. Plot area of the scatter plots in CSS px (Altair); the
-# matplotlib plot area is about the same size (5.3 x 3.9 in = 509 x 374 px).
+# Label placement. Plot area of the Altair scatter plots in CSS px; for matplotlib
+# the labels are placed again in its own plot area (5.3 x 3.9 in = 509 x 374 px).
 VIEW_W, VIEW_H = 500, 360
+MPL_PLOT_IN = (WIDTH_IN - 0.75 - 0.25, 3.9)
 CHAR_W, TEXT_H, POINT_R, GAP = 9.0, 15.0, 6.0, 3.0  # px, slightly larger than the real sizes
 
 
-def place_labels(df, x, y, xmax, ymax, first=()):
+def place_labels(df, x, y, xmax, ymax, first=(), view=(VIEW_W, VIEW_H)):
     """Choose a position for each country label so that no two labels overlap and
     no label covers a point. Greedy: the most crowded points are placed first; each
     label tries 8 positions next to its point, then the same 8 further away (drawn
-    with a leader line). Returns label_x, label_y (data units), label_align, leader.
+    with a leader line). view is the plot area in px. Returns label_x, label_y
+    (data units), label_align, leader.
     """
+    VIEW_W, VIEW_H = view  # noqa: N806 (local plot size)
     cx = (df[x] / xmax * VIEW_W).tolist()
     cy = (VIEW_H - df[y] / ymax * VIEW_H).tolist()  # px, y down
     near = [sum((cx[i] - cx[j]) ** 2 + (cy[i] - cy[j]) ** 2 < 45 ** 2 for j in range(len(cx)))
@@ -250,7 +279,21 @@ def place_labels(df, x, y, xmax, ymax, first=()):
             (-d * 0.8, -v * 0.8, "right"), (-d * 0.8, v * 0.8, "right")]
     candidates = [(dx, dy, a, False) for dx, dy, a in ring]
     candidates += [(dx * k, dy * k, a, True) for k in (2.6, 3.6) for dx, dy, a in ring]
-    boxes, segments, result = [], [], {}
+    boxes, segments, leaders, result = [], [], [], {}
+
+    def crosses(p1, p2, p3, p4):  # do the segments p1-p2 and p3-p4 cross?
+        def turn(a, b, c):
+            return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        return (turn(p3, p4, p1) * turn(p3, p4, p2) < 0) and (turn(p1, p2, p3) * turn(p1, p2, p4) < 0)
+
+    def leader_end(i, anchor, b):
+        """Where the leader stops: GAP px before it reaches the label box."""
+        for k in range(101):
+            t = k / 100
+            sx, sy = cx[i] + t * (anchor[0] - cx[i]), cy[i] + t * (anchor[1] - cy[i])
+            if in_box(sx, sy, b, GAP):
+                return sx, sy
+        return anchor
 
     def box(ax, ay, align, width):
         x0 = {"left": ax, "right": ax - width, "center": ax - width / 2}[align]
@@ -283,6 +326,9 @@ def place_labels(df, x, y, xmax, ymax, first=()):
                 if other < 12 or (not leader and other < 1.3 * own):
                     return False
         if leader:
+            end = leader_end(i, anchor, b)
+            if any(crosses((cx[i], cy[i]), end, p, q) for p, q in leaders):
+                return False  # leader lines must not cross each other
             for t in [k / 12 for k in range(2, 11)]:
                 sx, sy = cx[i] + t * (anchor[0] - cx[i]), cy[i] + t * (anchor[1] - cy[i])
                 if any(in_box(sx, sy, o, 2) for o in boxes):
@@ -303,20 +349,75 @@ def place_labels(df, x, y, xmax, ymax, first=()):
             b = box(cx[i] + dx, cy[i] + dy, align, width)
             print("  warning: no free label position for %s" % df["geo"].iloc[i])
         boxes.append(b)
+        end = (cx[i], cy[i])
         if leader:
             segments.append([(cx[i] + t / 12 * dx, cy[i] + t / 12 * dy) for t in range(2, 11)])
-        result[i] = ((cx[i] + dx) / VIEW_W * xmax, (VIEW_H - cy[i] - dy) / VIEW_H * ymax, align, leader)
+            end = leader_end(i, (cx[i] + dx, cy[i] + dy), b)
+            leaders.append(((cx[i], cy[i]), end))
+        result[i] = ((cx[i] + dx) / VIEW_W * xmax, (VIEW_H - cy[i] - dy) / VIEW_H * ymax, align, leader,
+                     end[0] / VIEW_W * xmax, (VIEW_H - end[1]) / VIEW_H * ymax)
     out = df.copy()
     out["label_x"] = [result[i][0] for i in range(len(df))]
     out["label_y"] = [result[i][1] for i in range(len(df))]
     out["label_align"] = [result[i][2] for i in range(len(df))]
     out["leader"] = [result[i][3] for i in range(len(df))]
+    out["leader_end_x"] = [result[i][4] for i in range(len(df))]  # leader stops here
+    out["leader_end_y"] = [result[i][5] for i in range(len(df))]
     return out
+
+
+def count_labels(labels, geos):
+    """How many labels each country has; every country must have exactly one."""
+    counts = pd.Series(labels).value_counts().reindex(geos, fill_value=0)
+    extra = sorted(set(labels) - set(geos))
+    return {"labels": len(labels), "countries": len(geos),
+            "not exactly one label": {g: int(c) for g, c in counts.items() if c != 1},
+            "labels for no country": extra}
+
+
+def mpl_label_check(fig, ax, df, x, sizes, clearance_pt=1.5):
+    """Check the drawn matplotlib labels: one label per country, no two labels overlap,
+    and every label box keeps clearance_pt from the edge of every marker (its own too).
+    The label box is the text's full line box, so it includes the space above and
+    below the capital letters."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    texts = [t for t in ax.texts]
+    result = count_labels([t.get_text() for t in texts], df["geo"])
+    scale = DPI / 72  # display px per point
+    boxes = {t.get_text(): t.get_window_extent(renderer) for t in texts}
+    centres = ax.transData.transform(df[[x, "treatable_rate"]].to_numpy())
+    radius = {}
+    for shape, (marker, size) in sizes.items():
+        ms = MarkerStyle(marker)
+        verts = ms.get_path().transformed(ms.get_transform()).vertices
+        radius[shape] = (abs(verts).max(axis=1).max() * size ** 0.5 + 0.3) * scale
+    on_point, smallest = [], float("inf")
+    for geo_t, b in boxes.items():
+        for (cx, cy), geo_p, shape in zip(centres, df["geo"], df["shape"]):
+            dx = max(b.x0 - cx, 0, cx - b.x1)
+            dy = max(b.y0 - cy, 0, cy - b.y1)
+            gap_pt = ((dx ** 2 + dy ** 2) ** 0.5 - radius[shape]) / scale
+            smallest = min(smallest, gap_pt)
+            if gap_pt < clearance_pt:
+                on_point.append("%s on %s (%.1f pt)" % (geo_t, geo_p, gap_pt))
+    names = list(boxes)
+    overlaps = ["%s/%s" % (a, b) for i, a in enumerate(names) for b in names[i + 1:]
+                if boxes[a].overlaps(boxes[b])]
+    result["smallest label-to-point gap (pt)"] = round(smallest, 1)
+    result["labels closer than %.1f pt to a point" % clearance_pt] = on_point
+    result["overlapping label pairs"] = overlaps
+    return result
 
 
 def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
     """Draw one scatter plot with both libraries; return the data and files written."""
     df = place_labels(df, x, "treatable_rate", xmax, ymax, first=highlight)
+    mpl_view = (MPL_PLOT_IN[0] * 96, MPL_PLOT_IN[1] * 96)
+    mpl_pos = place_labels(df[["geo", x, "treatable_rate"]], x, "treatable_rate", xmax, ymax,
+                           first=highlight, view=mpl_view)
+    for col in ("label_x", "label_y", "label_align", "leader", "leader_end_x", "leader_end_y"):
+        df["mpl_" + col] = mpl_pos[col]
     df["bold"] = df["geo"].isin(highlight)
     if shape_col is None:
         df["shape"] = "circle"
@@ -325,22 +426,26 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
     color = {"circle": BLUE, "triangle": ORANGE}
     lead = df[df["leader"]]
 
-    # matplotlib: leader lines, then labels, then points on top
-    fig, ax = mpl_figure(spec, plot_height_in=3.9, library=MPL, left_in=0.75)
-    for _, r in lead.iterrows():
-        ax.plot([r[x], r["label_x"]], [r["treatable_rate"], r["label_y"]], color=DARK_GREY, lw=0.7, zorder=1)
+    # matplotlib: leader lines, then labels, then points on top. Labels have no white
+    # outline here: a text drawn as an outlined path looks bolder when its vertical
+    # strokes fall on the pixel grid (LT, FI, IE did), and no line crosses a label.
+    fig, ax = mpl_figure(spec, plot_height_in=MPL_PLOT_IN[1], library=MPL, left_in=0.75)
+    for _, r in df[df["mpl_leader"]].iterrows():
+        ax.plot([r[x], r["mpl_leader_end_x"]], [r["treatable_rate"], r["mpl_leader_end_y"]],
+                color=DARK_GREY, lw=0.7, zorder=1)
     for _, r in df.iterrows():
-        ax.text(r["label_x"], r["label_y"], r["geo"], ha=r["label_align"], va="center",
-                fontsize=PT["text"], fontweight="bold" if r["bold"] else "normal", color=TEXT,
-                path_effects=HALO, zorder=2)
-    for shape, marker in (("circle", "o"), ("triangle", "^")):
+        ax.text(r["mpl_label_x"], r["mpl_label_y"], r["geo"], ha=r["mpl_label_align"], va="center",
+                fontsize=PT["text"], fontweight="bold" if r["bold"] else "normal", color=TEXT, zorder=2)
+    sizes = {"circle": ("o", 46), "triangle": ("^", 62)}
+    for shape, (marker, size) in sizes.items():
         s = df[df["shape"] == shape]
-        ax.scatter(s[x], s["treatable_rate"], marker=marker, s=46 if marker == "o" else 62,
+        ax.scatter(s[x], s["treatable_rate"], marker=marker, s=size,
                    color=color[shape], edgecolor="white", linewidth=0.6, zorder=3)
     ax.set_xlim(0, xmax)
     ax.set_ylim(0, ymax)
     ax.set_xlabel(xlabel, fontsize=PT["text"], color=TEXT)
     ax.set_ylabel(RATE_AXIS, fontsize=PT["text"], color=TEXT)
+    check = {"matplotlib": mpl_label_check(fig, ax, df, x, sizes)}
     m = mpl_save(fig, files[0])
 
     # Altair: same order of layers
@@ -348,14 +453,15 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
     yscale = alt.Scale(domain=[0, ymax], nice=False)
     xs = alt.X("%s:Q" % x, scale=xscale, axis=alt.Axis(title=xlabel))
     ys = alt.Y("treatable_rate:Q", scale=yscale, axis=alt.Axis(title=RATE_AXIS))
-    layers = []
+    layers, shown = [], []
     if len(lead):
         layers.append(alt.Chart(lead).mark_rule(color=DARK_GREY, strokeWidth=0.7).encode(
-            x=xs, y=ys, x2="label_x:Q", y2="label_y:Q"))
+            x=xs, y=ys, x2="leader_end_x:Q", y2="leader_end_y:Q"))
     for align in ("left", "right", "center"):
         for bold in (False, True):
             sub = df[(df["label_align"] == align) & (df["bold"] == bold)]
             if len(sub):
+                shown += sub["geo"].tolist()  # the visible text layer (the halo is white)
                 layers += alt_text(alt.Chart(sub), {
                     "x": alt.X("label_x:Q", scale=xscale), "y": alt.Y("label_y:Q", scale=yscale),
                     "text": "geo:N"}, align=align, baseline="middle", fontSize=px(PT["text"]),
@@ -369,7 +475,8 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
             domain=list(color), range=list(color.values())))))
     chart = alt.layer(*layers).properties(width=VIEW_W, height=VIEW_H)
     a = alt_save(alt_frame(spec, chart, VIEW_W, ALT), files[1])
-    return df, [m, a]
+    check["Altair"] = count_labels(shown, df["geo"])
+    return df, [m, a], check
 
 
 def rho_text(rho):
@@ -391,20 +498,22 @@ def chart2():
     spec = {
         "title": "A higher out-of-pocket share is associated with %s treatable mortality "
                  "(Spearman rho = %s)" % (corr_words(rho)[0], rho_text(rho)),
-        "subtitle": "Spearman rho = %s, n = %d · 27 EU countries, 2023" % (rho_text(rho), n),
+        "subtitle": "n = %d · 27 EU countries, 2023" % n,
         "notes": ["Triangles: %s. Eurostat flags their out-of-pocket values '%s' (definition differs). "
                   "Without them: Spearman rho = %s, n = %d."
-                  % (" and ".join(excluded["geo"]), "', '".join(flags), rho_text(rho2), n2)],
+                  % (" and ".join(excluded["geo"]), "', '".join(flags), rho_text(rho2), n2),
+                  codes_note(df)],
         "codes": BOTH,
     }
     xmax = round(df["oop_share"].max() * 1.12 + 0.5)
     ymax = round(df["treatable_rate"].max() * 1.08 + 0.5)
-    data, files = scatter(df, "oop_share",
+    data, files, check = scatter(df, "oop_share",
                           "Household out-of-pocket payments, % of current health expenditure",
                           xmax, ymax, spec, [hi], "excluded_without_at_cy",
                           ["chart2_matplotlib.png", "chart2_altair.png"])
     files.append(write_data(data, "chart2_data.csv"))
-    return spec, files, {"rho": rho, "n": n, "rho_without_at_cy": rho2, "n_without_at_cy": n2}
+    return spec, files, {"rho": rho, "n": n, "rho_without_at_cy": rho2, "n_without_at_cy": n2,
+                         "label check": check}
 
 
 def chart3():
@@ -415,18 +524,18 @@ def chart3():
     spec = {
         "title": "Higher health spending per person is associated with %s treatable mortality "
                  "(Spearman rho = %s)" % (corr_words(rho)[0], rho_text(rho)),
-        "subtitle": "Spearman rho = %s, n = %d · 27 EU countries, 2023" % (rho_text(rho), n),
+        "subtitle": "n = %d · 27 EU countries, 2023" % n,
         "notes": ["PPS: purchasing power standard, a common currency that removes differences "
-                  "in price levels between countries."],
+                  "in price levels between countries.", codes_note(df)],
         "codes": BOTH,
     }
     xmax = round(df["che_pps"].max() * 1.1, -2)
     ymax = round(df["treatable_rate"].max() * 1.08 + 0.5)
-    data, files = scatter(df, "che_pps", "Current health expenditure per inhabitant (PPS)",
+    data, files, check = scatter(df, "che_pps", "Current health expenditure per inhabitant (PPS)",
                           xmax, ymax, spec, [hi], None,
                           ["chart3_matplotlib.png", "chart3_altair.png"])
     files.append(write_data(data, "chart3_data.csv"))
-    return spec, files, {"rho": rho, "n": n}
+    return spec, files, {"rho": rho, "n": n, "label check": check}
 
 
 # --------------------------------------------------------------------------- #
@@ -434,6 +543,30 @@ def chart3():
 # --------------------------------------------------------------------------- #
 LABEL_YEARS = [2011, 2019, 2021, 2023]
 COVID = (2020, 2022)
+YMAX4 = 120  # main version: y axis from 0 to 120
+AXIS80 = (80, 110)  # test version: y axis from 80 to 110
+ABOVE = {2011: 0.06, 2019: -0.07, 2021: 0.06, 2023: -0.07}  # label offset, share of the y range
+
+
+def chart4_mpl(df, spec, ylim, xlim, xticks, band, name):
+    """Chart 4 in matplotlib with the y axis over ylim; labels sit ABOVE * range off the line."""
+    ymin, ymax = ylim
+    fig, ax = mpl_figure(spec, plot_height_in=3.0, library=MPL, left_in=0.7)
+    ax.axvspan(*band, color=BAND_GREY, zorder=0, lw=0)
+    ax.text(sum(band) / 2, ymin + (ymax - ymin) * 0.97, "COVID-19 years", ha="center", va="top",
+            fontsize=PT["text"], color=DARK_GREY)
+    ax.plot(df["year"], df["treatable_rate"], color=BLUE, lw=2.2, zorder=2)
+    s = df[df["labelled"]]
+    ax.scatter(s["year"], s["treatable_rate"], color=BLUE, s=36, zorder=3, edgecolor="white", lw=0.8)
+    for _, r in s.iterrows():
+        y = r["treatable_rate"] + r["label_offset"] * (ymax - ymin)
+        ax.text(r["year"], y, r["value_label"], ha="center", va="center",
+                fontsize=PT["text"], fontweight="bold", color=TEXT, path_effects=HALO, zorder=4)
+    ax.set_xlim(*xlim)
+    ax.set_ylim(ymin, ymax)
+    ax.set_xticks(xticks, [str(t) for t in xticks])
+    ax.set_ylabel(RATE_AXIS.replace(" inhabitants", ""), fontsize=PT["text"], color=TEXT)
+    return mpl_save(fig, name)
 
 
 def chart4():
@@ -454,37 +587,32 @@ def chart4():
                   "preventable, not treatable. Grey band: %d–%d." % COVID],
         "codes": MORTALITY,
     }
-    ymax = 120
+    ymax = YMAX4
     df = df.copy()
     df["labelled"] = df["year"].isin(labels)
     df["value_label"] = df.apply(
         lambda r: ("%.1f (%d)" % (r["treatable_rate"], r["year"]) if r["year"] == peak
                    else "%.1f" % r["treatable_rate"]) if r["labelled"] else "", axis=1)
-    above = {2011: 0.06, 2019: -0.07, peak: 0.06, 2023: -0.07}
-    df["label_y"] = [v + above.get(yr, 0) * ymax for yr, v in zip(df["year"], df["treatable_rate"])]
+    above = {**ABOVE, peak: ABOVE[2021]}
+    df["label_offset"] = [above.get(yr, 0) for yr in df["year"]]
+    df["label_y"] = df["treatable_rate"] + df["label_offset"] * ymax
     df["covid_band"] = df["year"].between(*COVID)
     band = (COVID[0] - 0.5, COVID[1] + 0.5)
     xticks = [2011, 2019, 2023]
 
-    # matplotlib
-    fig, ax = mpl_figure(spec, plot_height_in=3.0, library=MPL, left_in=0.7)
-    ax.axvspan(*band, color=BAND_GREY, zorder=0, lw=0)
-    ax.text(sum(band) / 2, ymax * 0.97, "COVID-19 years", ha="center", va="top",
-            fontsize=PT["text"], color=DARK_GREY)
-    ax.plot(df["year"], df["treatable_rate"], color=BLUE, lw=2.2, zorder=2)
-    s = df[df["labelled"]]
-    ax.scatter(s["year"], s["treatable_rate"], color=BLUE, s=36, zorder=3, edgecolor="white", lw=0.8)
-    for _, r in s.iterrows():
-        ax.text(r["year"], r["label_y"], r["value_label"], ha="center", va="center",
-                fontsize=PT["text"], fontweight="bold", color=TEXT, path_effects=HALO, zorder=4)
-    ax.set_xlim(2010.2, 2023.6)
-    ax.set_ylim(0, ymax)
-    ax.set_xticks(xticks, [str(t) for t in xticks])
-    ax.set_ylabel(RATE_AXIS.replace(" inhabitants", ""), fontsize=PT["text"], color=TEXT)
-    m = mpl_save(fig, "chart4_matplotlib.png")
+    xlim = (2010.2, 2023.6)
+
+    # matplotlib: the main version (y from 0) and a test version with y from 80 to 110
+    m = chart4_mpl(df, spec, (0, ymax), xlim, xticks, band, "chart4_matplotlib.png")
+    lo80, hi80 = AXIS80
+    low_label = (df["treatable_rate"] + df["label_offset"] * (hi80 - lo80))[df["labelled"]]
+    if not (df["treatable_rate"].between(lo80, hi80).all() and low_label.between(lo80, hi80).all()):
+        raise ValueError("chart 4: data or labels outside the y range %d-%d" % AXIS80)
+    spec80 = dict(spec, notes=spec["notes"] + ["Y-axis starts at %d." % lo80])
+    m80 = chart4_mpl(df, spec80, AXIS80, xlim, xticks, band, "chart4_matplotlib_axis80.png")
 
     # Altair
-    xscale = alt.Scale(domain=[2010.2, 2023.6], nice=False)
+    xscale = alt.Scale(domain=list(xlim), nice=False)
     yscale = alt.Scale(domain=[0, ymax], nice=False)
     xs = alt.X("year:Q", scale=xscale, axis=alt.Axis(values=xticks, format="d", title=None))
     ys = alt.Y("treatable_rate:Q", scale=yscale,
@@ -506,7 +634,8 @@ def chart4():
     a = alt_save(alt_frame(spec, chart, view_w, ALT), "chart4_altair.png")
 
     d = write_data(df, "chart4_data.csv")
-    return spec, [m, a, d], {"2011": c1["from_value"], "2019": c1["to_value"],
+    return spec, [m, m80, a, d], {"axis80 version": "y %d-%d, extra note: %s"
+                                  % (*AXIS80, spec80["notes"][-1]), "2011": c1["from_value"], "2019": c1["to_value"],
                              "peak": (peak, c2["to_value"]), "2023": c3["to_value"]}
 
 

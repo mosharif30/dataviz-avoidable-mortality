@@ -103,19 +103,37 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Adding scipy to `requirements.txt`: a large dependency for one function.
   - Reporting p-values: not asked for. With n = 27, they would add a claim of significance to a descriptive result.
 
-## D10: Test charts: sketches first, then the written description
+## D10: Test charts: sketches first, then the written description; final versions
 
-- **Date:** 2026-12-20
+- **Date:** 2026-12-20 (updated 2026-12-20 with the final choices)
 - **Decision:** `src/charts.py` draws the four charts in matplotlib and Altair, following the paper sketches (`exercises/07-sketches/`). Where a sketch and the written description differ:
   - Every bar has its value and every point its country code, as in the description. The countries the sketch labels (RO and LU in chart 1, RO in charts 2–3) are in bold. Student's choice.
   - The chart 1 title uses the ratio from `data/analysis`, 3.86, as "3.9 times"; the sketch says "4×". Student's choice.
   - The chart 3 title says "is associated with" instead of the sketch's "More spending, fewer deaths", because CLAUDE.md forbids causal claims.
   - Chart 4 shows only 2011, 2019 and 2023 on the x axis, as in the sketch.
 
-  Scatter labels are placed by a small greedy algorithm. Each label tries 8 positions next to its point and must not overlap another label or come within 12 px of another point; its own point must be clearly the nearest. If no position is free, it moves further out with a leader line. Every label has a white outline, so lines stop behind the text. Charts are sized for 16 cm, with text of at least 10 pt.
+  Scatter labels are placed by a small greedy algorithm. Each label tries 8 positions next to its point and must not overlap another label or come within 12 px of another point; its own point must be clearly the nearest. If no position is free, it moves further out with a leader line. Leader lines stop before the label and may not cross each other. For matplotlib the labels are placed again in its own plot size, and the script checks the drawn labels: one label per country, no overlaps, at least 1.5 pt from every point. Charts are sized for 16 cm, with text of at least 10 pt.
+
+  **Update: fixes and final versions (student's choice).** Fixes in both libraries:
+  - Charts 2 and 3 show rho only in the title; the subtitle is "n = 27 · 27 EU countries, 2023".
+  - Charts 1–3 have the note "Country codes: Eurostat (EL = Greece)."
+  - In chart 1, a white box behind each bar value puts the EU-27 line behind the numbers.
+  - The matplotlib scatter labels have no white outline. With the outline, some labels (LT, FI, IE) looked bolder.
+
+  The final versions are copied to `report/figures/final/`:
+  - `chart1.png`: matplotlib. Its axis ticks are sparser and more readable.
+  - `chart2.png`: Altair. The country labels do not overlap.
+  - `chart3.png`: Altair. The labels do not overlap and no label is drawn twice.
+  - `chart4.png`: matplotlib, y axis from 0, **for now**. Chart 4 stays open: the student will choose between it and `chart4_matplotlib_axis80.png` (y axis from 80 to 110, with the note "Y-axis starts at 80.") after seeing both.
+
+  The versions not chosen stay in `report/figures/tests/`.
 - **Reason:** The student's sketches take precedence. Where a sketch leaves out labels to save space by hand, the description keeps the charts readable without colour alone. Hand-set label offsets broke in the first test run (overlaps, labels next to the wrong point), and automatic placement gives the same positions in both libraries.
 - **Rejected options:**
   - Labels only where the sketch has them: the student chose labels on every bar and point.
   - "4×" in the title: 3.86 rounds to 3.9; the student chose 3.9.
   - Hand-set label offsets per country: they had to be redone after each change and still overlapped.
   - A label-repelling package (adjustText): a new dependency that works only for matplotlib, not Altair.
+  - Chart 1 in Altair: dropped, because the matplotlib axis ticks are sparser and more readable.
+  - Charts 2 and 3 in matplotlib: dropped, because in the first test run labels overlapped (for example FI and DK) and some looked as if drawn twice. These problems were fixed afterwards and the fixed versions pass the label check, but the choice stays with Altair.
+  - Chart 4 in Altair: dropped; chart 4 is drawn with matplotlib.
+  - Rho in both the title and the subtitle of charts 2 and 3: it was shown twice.

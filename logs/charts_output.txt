@@ -4,34 +4,38 @@ Chart 1
   title:    Romania's treatable mortality rate is 3.9 times Luxembourg's
   subtitle: Age-standardised treatable deaths per 100,000 inhabitants under 75, 27 EU countries, 2023
   note:     Highlighted: the highest (RO, Romania) and the lowest (LU, Luxembourg) rate. Dashed line: EU-27 rate.
+  note:     Country codes: Eurostat (EL = Greece).
   numbers from data/analysis: {'highest': ('RO', np.float64(199.7)), 'lowest': ('LU', np.float64(51.71)), 'ratio': np.float64(3.8619), 'eu27_2020': np.float64(86.81)}
-  -> wrote report/figures/tests/chart1_matplotlib.png (168207 bytes)
-  -> wrote report/figures/tests/chart1_altair.png (402422 bytes)
+  -> wrote report/figures/tests/chart1_matplotlib.png (169847 bytes)
+  -> wrote report/figures/tests/chart1_altair.png (419234 bytes)
   -> wrote report/figures/data/chart1_data.csv (1078 bytes)
 
 Chart 2
   title:    A higher out-of-pocket share is associated with higher treatable mortality (Spearman rho = 0.54)
-  subtitle: Spearman rho = 0.54, n = 27 · 27 EU countries, 2023
+  subtitle: n = 27 · 27 EU countries, 2023
   note:     Triangles: AT and CY. Eurostat flags their out-of-pocket values 'd' (definition differs). Without them: Spearman rho = 0.56, n = 25.
-  numbers from data/analysis: {'rho': np.float64(0.5397), 'n': 27, 'rho_without_at_cy': np.float64(0.5569), 'n_without_at_cy': 25}
-  -> wrote report/figures/tests/chart2_matplotlib.png (161049 bytes)
-  -> wrote report/figures/tests/chart2_altair.png (387869 bytes)
-  -> wrote report/figures/data/chart2_data.csv (2282 bytes)
+  note:     Country codes: Eurostat (EL = Greece).
+  numbers from data/analysis: {'rho': np.float64(0.5397), 'n': 27, 'rho_without_at_cy': np.float64(0.5569), 'n_without_at_cy': 25, 'label check': {'matplotlib': {'labels': 27, 'countries': 27, 'not exactly one label': {}, 'labels for no country': [], 'smallest label-to-point gap (pt)': np.float64(2.5), 'labels closer than 1.5 pt to a point': [], 'overlapping label pairs': []}, 'Altair': {'labels': 27, 'countries': 27, 'not exactly one label': {}, 'labels for no country': []}}}
+  -> wrote report/figures/tests/chart2_matplotlib.png (165957 bytes)
+  -> wrote report/figures/tests/chart2_altair.png (393731 bytes)
+  -> wrote report/figures/data/chart2_data.csv (4584 bytes)
 
 Chart 3
   title:    Higher health spending per person is associated with lower treatable mortality (Spearman rho = −0.79)
-  subtitle: Spearman rho = −0.79, n = 27 · 27 EU countries, 2023
+  subtitle: n = 27 · 27 EU countries, 2023
   note:     PPS: purchasing power standard, a common currency that removes differences in price levels between countries.
-  numbers from data/analysis: {'rho': np.float64(-0.7912), 'n': 27}
-  -> wrote report/figures/tests/chart3_matplotlib.png (150919 bytes)
-  -> wrote report/figures/tests/chart3_altair.png (398336 bytes)
-  -> wrote report/figures/data/chart3_data.csv (2169 bytes)
+  note:     Country codes: Eurostat (EL = Greece).
+  numbers from data/analysis: {'rho': np.float64(-0.7912), 'n': 27, 'label check': {'matplotlib': {'labels': 27, 'countries': 27, 'not exactly one label': {}, 'labels for no country': [], 'smallest label-to-point gap (pt)': np.float64(3.1), 'labels closer than 1.5 pt to a point': [], 'overlapping label pairs': []}, 'Altair': {'labels': 27, 'countries': 27, 'not exactly one label': {}, 'labels for no country': []}}}
+  -> wrote report/figures/tests/chart3_matplotlib.png (155838 bytes)
+  -> wrote report/figures/tests/chart3_altair.png (404069 bytes)
+  -> wrote report/figures/data/chart3_data.csv (4447 bytes)
 
 Chart 4
   title:    EU treatable mortality fell 13.8% in 2011–2019, rose 4.6% by 2021, and in 2023 was 2.6% below 2019
   subtitle: EU-27, age-standardised treatable deaths per 100,000 inhabitants under 75
   note:     COVID-19 deaths are not counted in this rate: from 2020 Eurostat counts them as preventable, not treatable. Grey band: 2020–2022.
-  numbers from data/analysis: {'2011': np.float64(103.39), '2019': np.float64(89.16), 'peak': (2021, np.float64(93.27)), '2023': np.float64(86.81)}
+  numbers from data/analysis: {'axis80 version': 'y 80-110, extra note: Y-axis starts at 80.', '2011': np.float64(103.39), '2019': np.float64(89.16), 'peak': (2021, np.float64(93.27)), '2023': np.float64(86.81)}
   -> wrote report/figures/tests/chart4_matplotlib.png (142902 bytes)
+  -> wrote report/figures/tests/chart4_matplotlib_axis80.png (158961 bytes)
   -> wrote report/figures/tests/chart4_altair.png (332687 bytes)
-  -> wrote report/figures/data/chart4_data.csv (606 bytes)
+  -> wrote report/figures/data/chart4_data.csv (677 bytes)
