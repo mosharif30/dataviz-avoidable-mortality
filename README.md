@@ -36,6 +36,7 @@ The project was built with Python 3.13.9.
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
+python src/clean.py | tee logs/clean_output.txt   # clean data/raw -> data/clean (Exercise 4)
 python -m pytest tests/
 ```
 

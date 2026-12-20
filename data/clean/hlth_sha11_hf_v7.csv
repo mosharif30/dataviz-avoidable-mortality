@@ -1,0 +1,1569 @@
+freq,unit,unit_label,icha11_hf,geo,time,year,period,value_raw,value,flag,constant_series
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2013,2013,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2014,2014,pre_covid,2657.45,2657.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2015,2015,pre_covid,2737.65,2737.65,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2016,2016,pre_covid,2808.55,2808.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2017,2017,pre_covid,2904.76,2904.76,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2018,2018,pre_covid,2995.38,2995.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2019,2019,pre_covid,3112.15,3112.15,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2020,2020,covid,3273.49,3273.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2021,2021,covid,3578.9,3578.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2022,2022,covid,3711.34,3711.34,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2023,2023,post_covid,3826.38,3826.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EU27_2020,2024,2024,post_covid,4074.88,4074.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2011,2011,pre_covid,3116.07,3116.07,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2012,2012,pre_covid,3207.47,3207.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2013,2013,pre_covid,3288.28,3288.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2014,2014,pre_covid,3380.93,3380.93,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2015,2015,pre_covid,3545.63,3545.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2016,2016,pre_covid,3566.11,3566.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2017,2017,pre_covid,3652.44,3652.44,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2018,2018,pre_covid,3770.48,3770.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2019,2019,pre_covid,3865.22,3865.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2020,2020,covid,3962.38,3962.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2021,2021,covid,4201.41,4201.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2022,2022,covid,4358.33,4358.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2023,2023,post_covid,4635.41,4635.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BE,2024,2024,post_covid,4891.55,4891.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2011,2011,pre_covid,864.25,864.25,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2012,2012,pre_covid,938.61,938.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2013,2013,pre_covid,922.88,922.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2014,2014,pre_covid,1052.44,1052.44,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2015,2015,pre_covid,1081.64,1081.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2016,2016,pre_covid,1170.09,1170.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2017,2017,pre_covid,1240.01,1240.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2018,2018,pre_covid,1290.38,1290.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2019,2019,pre_covid,1334.24,1334.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2020,2020,covid,1555.68,1555.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2021,2021,covid,1822.43,1822.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2022,2022,covid,1850.45,1850.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2023,2023,post_covid,2073.77,2073.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,BG,2024,2024,post_covid,2408.34,2408.34,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2011,2011,pre_covid,1686.94,1686.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2012,2012,pre_covid,1699.66,1699.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2013,2013,pre_covid,1743.92,1743.92,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2014,2014,pre_covid,1876.42,1876.42,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2015,2015,pre_covid,1900.25,1900.25,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2016,2016,pre_covid,1967.45,1967.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2017,2017,pre_covid,2079.82,2079.82,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2018,2018,pre_covid,2179.6,2179.6,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2019,2019,pre_covid,2323.89,2323.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2020,2020,covid,2665.9,2665.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2021,2021,covid,2862.67,2862.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2022,2022,covid,2795.98,2795.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2023,2023,post_covid,2965.76,2965.76,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CZ,2024,2024,post_covid,3142.66,3142.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2011,2011,pre_covid,3247.21,3247.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2012,2012,pre_covid,3312.37,3312.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2013,2013,pre_covid,3320.99,3320.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2014,2014,pre_covid,3364.52,3364.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2015,2015,pre_covid,3462.7,3462.7,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2016,2016,pre_covid,3470.17,3470.17,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2017,2017,pre_covid,3601.35,3601.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2018,2018,pre_covid,3702.14,3702.14,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2019,2019,pre_covid,3765.64,3765.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2020,2020,covid,3998.54,3998.54,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2021,2021,covid,4434.84,4434.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2022,2022,covid,4241.83,4241.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2023,2023,post_covid,4265.19,4265.19,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DK,2024,2024,post_covid,4471.49,4471.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2011,2011,pre_covid,3454.81,3454.81,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2012,2012,pre_covid,3530.11,3530.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2013,2013,pre_covid,3619.87,3619.87,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2014,2014,pre_covid,3755.88,3755.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2015,2015,pre_covid,3863.76,3863.76,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2016,2016,pre_covid,3997.45,3997.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2017,2017,pre_covid,4183.95,4183.95,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2018,2018,pre_covid,4358.22,4358.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2019,2019,pre_covid,4517.08,4517.08,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2020,2020,covid,4789.58,4789.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2021,2021,covid,5198.57,5198.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2022,2022,covid,5414.36,5414.36,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2023,2023,post_covid,5380.74,5380.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,DE,2024,2024,post_covid,5790.77,5790.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2011,2011,pre_covid,1113.85,1113.85,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2012,2012,pre_covid,1182.77,1182.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2013,2013,pre_covid,1253.28,1253.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2014,2014,pre_covid,1332.82,1332.82,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2015,2015,pre_covid,1422.36,1422.36,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2016,2016,pre_covid,1484.48,1484.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2017,2017,pre_covid,1550.62,1550.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2018,2018,pre_covid,1649.26,1649.26,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2019,2019,pre_covid,1740.0,1740.0,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2020,2020,covid,1900.72,1900.72,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2021,2021,covid,2037.44,2037.44,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2022,2022,covid,1959.32,1959.32,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2023,2023,post_covid,2150.6,2150.6,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EE,2024,2024,post_covid,2374.73,2374.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2011,2011,pre_covid,3176.61,3176.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2012,2012,pre_covid,3233.12,3233.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2013,2013,pre_covid,3124.53,3124.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2014,2014,pre_covid,3067.83,3067.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2015,2015,pre_covid,3152.54,3152.54,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2016,2016,pre_covid,3226.23,3226.23,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2017,2017,pre_covid,3293.88,3293.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2018,2018,pre_covid,3387.3,3387.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2019,2019,pre_covid,3450.95,3450.95,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2020,2020,covid,3633.14,3633.14,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2021,2021,covid,3970.4,3970.4,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2022,2022,covid,4226.76,4226.76,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2023,2023,post_covid,4420.24,4420.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IE,2024,2024,post_covid,4773.28,4773.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2011,2011,pre_covid,1739.47,1739.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2012,2012,pre_covid,1603.03,1603.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2013,2013,pre_covid,1536.02,1536.02,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2014,2014,pre_covid,1476.67,1476.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2015,2015,pre_covid,1561.58,1561.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2016,2016,pre_covid,1607.12,1607.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2017,2017,pre_covid,1595.37,1595.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2018,2018,pre_covid,1627.19,1627.19,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2019,2019,pre_covid,1667.78,1667.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2020,2020,covid,1744.9,1744.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2021,2021,covid,1890.28,1890.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2022,2022,covid,1995.49,1995.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2023,2023,post_covid,2186.83,2186.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,EL,2024,2024,post_covid,2290.62,2290.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2011,2011,pre_covid,2097.96,2097.96,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2012,2012,pre_covid,2062.41,2062.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2013,2013,pre_covid,2055.38,2055.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2014,2014,pre_covid,2120.43,2120.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2015,2015,pre_covid,2244.71,2244.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2016,2016,pre_covid,2264.4,2264.4,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2017,2017,pre_covid,2373.47,2373.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2018,2018,pre_covid,2428.46,2428.46,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2019,2019,pre_covid,2544.39,2544.39,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2020,2020,covid,2599.56,2599.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2021,2021,covid,2826.11,2826.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2022,2022,covid,2981.09,2981.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2023,2023,post_covid,3164.64,3164.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,ES,2024,2024,post_covid,3318.68,3318.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2011,2011,pre_covid,3107.83,3107.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2012,2012,pre_covid,3156.86,3156.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2013,2013,pre_covid,3295.03,3295.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2014,2014,pre_covid,3335.77,3335.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2015,2015,pre_covid,3375.13,3375.13,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2016,2016,pre_covid,3443.48,3443.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2017,2017,pre_covid,3482.56,3482.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2018,2018,pre_covid,3513.03,3513.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2019,2019,pre_covid,3617.27,3617.27,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2020,2020,covid,3753.69,3753.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2021,2021,covid,4041.63,4041.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2022,2022,covid,4163.53,4163.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2023,2023,post_covid,4318.63,4318.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FR,2024,2024,post_covid,4490.89,4490.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2013,2013,pre_covid,1015.75,1015.75,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2014,2014,pre_covid,1064.57,1064.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2015,2015,pre_covid,1129.48,1129.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2016,2016,pre_covid,1205.77,1205.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2017,2017,pre_covid,1267.09,1267.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2018,2018,pre_covid,1345.75,1345.75,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2019,2019,pre_covid,1429.94,1429.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2020,2020,covid,1505.87,1505.87,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2021,2021,covid,1865.91,1865.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2022,2022,covid,1826.77,1826.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2023,2023,post_covid,1988.95,1988.95,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HR,2024,2024,post_covid,2265.56,2265.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2012,2012,pre_covid,2285.87,2285.87,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2013,2013,pre_covid,2245.49,2245.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2014,2014,pre_covid,2249.1,2249.1,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2015,2015,pre_covid,2289.8,2289.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2016,2016,pre_covid,2349.16,2349.16,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2017,2017,pre_covid,2413.63,2413.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2018,2018,pre_covid,2462.11,2462.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2019,2019,pre_covid,2528.37,2528.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2020,2020,covid,2619.73,2619.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2021,2021,covid,2828.34,2828.34,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2022,2022,covid,2995.89,2995.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2023,2023,post_covid,3082.39,3082.39,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,IT,2024,2024,post_covid,3224.83,3224.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2011,2011,pre_covid,1536.71,1536.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2012,2012,pre_covid,1486.94,1486.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2013,2013,pre_covid,1480.97,1480.97,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2014,2014,pre_covid,1470.57,1470.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2015,2015,pre_covid,1501.71,1501.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2016,2016,pre_covid,1591.12,1591.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2017,2017,pre_covid,1672.55,1672.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2018,2018,pre_covid,1794.9,1794.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2019,2019,pre_covid,1946.93,1946.93,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2020,2020,covid,2270.22,2270.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2021,2021,covid,2593.64,2593.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2022,2022,covid,2668.81,2668.81,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2023,2023,post_covid,2792.88,2792.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,CY,2024,2024,post_covid,3041.73,3041.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2013,2013,pre_covid,902.36,902.36,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2014,2014,pre_covid,941.47,941.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2015,2015,pre_covid,1029.02,1029.02,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2016,2016,pre_covid,1142.67,1142.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2017,2017,pre_covid,1180.79,1180.79,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2018,2018,pre_covid,1298.28,1298.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2019,2019,pre_covid,1436.67,1436.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2020,2020,covid,1563.43,1563.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2021,2021,covid,2242.26,2242.26,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2022,2022,covid,2024.3,2024.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2023,2023,post_covid,1956.83,1956.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LV,2024,2024,post_covid,2274.04,2274.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2011,2011,pre_covid,1128.01,1128.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2012,2012,pre_covid,1170.98,1170.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2013,2013,pre_covid,1218.55,1218.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2014,2014,pre_covid,1301.7,1301.7,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2015,2015,pre_covid,1401.43,1401.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2016,2016,pre_covid,1480.69,1480.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2017,2017,pre_covid,1563.52,1563.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2018,2018,pre_covid,1661.63,1661.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2019,2019,pre_covid,1898.88,1898.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2020,2020,covid,2011.57,2011.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2021,2021,covid,2310.2,2310.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2022,2022,covid,2285.98,2285.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2023,2023,post_covid,2382.07,2382.07,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LT,2024,2024,post_covid,2655.33,2655.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2011,2011,pre_covid,3669.89,3669.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2012,2012,pre_covid,3305.74,3305.74,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2013,2013,pre_covid,3402.42,3402.42,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2014,2014,pre_covid,3444.7,3444.7,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2015,2015,pre_covid,3437.47,3437.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2016,2016,pre_covid,3452.74,3452.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2017,2017,pre_covid,3514.05,3514.05,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2018,2018,pre_covid,3691.94,3691.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2019,2019,pre_covid,3741.72,3741.72,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2020,2020,covid,3811.08,3811.08,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2021,2021,covid,4126.4,4126.4,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2022,2022,covid,4399.61,4399.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2023,2023,post_covid,4662.95,4662.95,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,LU,2024,2024,post_covid,4944.38,4944.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2011,2011,pre_covid,1333.73,1333.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2012,2012,pre_covid,1319.86,1319.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2013,2013,pre_covid,1339.45,1339.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2014,2014,pre_covid,1368.57,1368.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2015,2015,pre_covid,1391.89,1391.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2016,2016,pre_covid,1423.77,1423.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2017,2017,pre_covid,1416.6,1416.6,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2018,2018,pre_covid,1480.23,1480.23,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2019,2019,pre_covid,1494.84,1494.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2020,2020,covid,1701.33,1701.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2021,2021,covid,1892.36,1892.36,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2022,2022,covid,1850.4,1850.4,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2023,2023,post_covid,1905.77,1905.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,HU,2024,2024,post_covid,2018.32,2018.32,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2013,2013,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2014,2014,pre_covid,2186.55,2186.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2015,2015,pre_covid,2360.02,2360.02,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2016,2016,pre_covid,2448.46,2448.46,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2017,2017,pre_covid,2578.74,2578.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2018,2018,pre_covid,2635.43,2635.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2019,2019,pre_covid,2958.52,2958.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2020,2020,covid,3026.55,3026.55,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2021,2021,covid,3322.21,3322.21,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2022,2022,covid,3391.42,3391.42,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2023,2023,post_covid,3593.37,3593.37,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,MT,2024,2024,post_covid,3726.07,3726.07,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2011,2011,pre_covid,3469.96,3469.96,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2012,2012,pre_covid,3573.09,3573.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2013,2013,pre_covid,3613.21,3613.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2014,2014,pre_covid,3611.23,3611.23,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2015,2015,pre_covid,3609.47,3609.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2016,2016,pre_covid,3608.16,3608.16,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2017,2017,pre_covid,3700.54,3700.54,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2018,2018,pre_covid,3824.62,3824.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2019,2019,pre_covid,3933.23,3933.23,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2020,2020,covid,4238.67,4238.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2021,2021,covid,4704.07,4704.07,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2022,2022,covid,4757.71,4757.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2023,2023,post_covid,4913.02,4913.02,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,NL,2024,2024,post_covid,5253.83,5253.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2011,2011,pre_covid,3316.55,3316.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2012,2012,pre_covid,3440.3,3440.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2013,2013,pre_covid,3509.24,3509.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2014,2014,pre_covid,3571.82,3571.82,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2015,2015,pre_covid,3650.33,3650.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2016,2016,pre_covid,3717.04,3717.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2017,2017,pre_covid,3790.13,3790.13,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2018,2018,pre_covid,3891.3,3891.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2019,2019,pre_covid,4004.98,4004.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2020,2020,covid,4095.05,4095.05,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2021,2021,covid,4788.91,4788.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2022,2022,covid,4877.08,4877.08,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2023,2023,post_covid,4989.61,4989.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,AT,2024,2024,post_covid,5347.51,5347.51,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2013,2013,pre_covid,1226.04,1226.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2014,2014,pre_covid,1234.62,1234.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2015,2015,pre_covid,1320.5,1320.5,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2016,2016,pre_covid,1379.55,1379.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2017,2017,pre_covid,1452.9,1452.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2018,2018,pre_covid,1469.68,1469.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2019,2019,pre_covid,1592.08,1592.08,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2020,2020,covid,1632.94,1632.94,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2021,2021,covid,1788.72,1788.72,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2022,2022,covid,2009.52,2009.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2023,2023,post_covid,2236.98,2236.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PL,2024,2024,post_covid,2614.85,2614.85,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2011,2011,pre_covid,1876.53,1876.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2012,2012,pre_covid,1819.54,1819.54,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2013,2013,pre_covid,1848.8,1848.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2014,2014,pre_covid,1869.83,1869.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2015,2015,pre_covid,1943.72,1943.72,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2016,2016,pre_covid,2002.94,2002.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2017,2017,pre_covid,2057.87,2057.87,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2018,2018,pre_covid,2194.54,2194.54,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2019,2019,pre_covid,2293.33,2293.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2020,2020,covid,2341.35,2341.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2021,2021,covid,2699.6,2699.6,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2022,2022,covid,2887.82,2887.82,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2023,2023,post_covid,3016.91,3016.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,PT,2024,2024,post_covid,3247.42,3247.42,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2011,2011,pre_covid,633.04,633.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2012,2012,pre_covid,664.59,664.59,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2013,2013,pre_covid,759.53,759.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2014,2014,pre_covid,766.8,766.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2015,2015,pre_covid,796.55,796.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2016,2016,pre_covid,885.76,885.76,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2017,2017,pre_covid,995.86,995.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2018,2018,pre_covid,1157.6,1157.6,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2019,2019,pre_covid,1311.52,1311.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2020,2020,covid,1443.03,1443.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2021,2021,covid,1645.7,1645.7,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2022,2022,covid,1574.91,1574.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2023,2023,post_covid,1738.21,1738.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,RO,2024,2024,post_covid,1968.69,1968.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2013,2013,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2014,2014,pre_covid,1828.9,1828.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2015,2015,pre_covid,1889.52,1889.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2016,2016,pre_covid,1938.83,1938.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2017,2017,pre_covid,1995.2,1995.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2018,2018,pre_covid,2124.37,2124.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2019,2019,pre_covid,2287.03,2287.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2020,2020,covid,2443.42,2443.42,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2021,2021,covid,2697.29,2697.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2022,2022,covid,2964.59,2964.59,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2023,2023,post_covid,3135.22,3135.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SI,2024,2024,post_covid,3250.96,3250.96,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2012,2012,pre_covid,1567.06,1567.06,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2013,2013,pre_covid,1580.41,1580.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2014,2014,pre_covid,1471.04,1471.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2015,2015,pre_covid,1508.47,1508.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2016,2016,pre_covid,1444.17,1444.17,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2017,2017,pre_covid,1390.73,1390.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2018,2018,pre_covid,1401.53,1401.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2019,2019,pre_covid,1519.49,1519.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2020,2020,covid,1593.07,1593.07,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2021,2021,covid,1874.51,1874.51,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2022,2022,covid,1961.89,1961.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2023,2023,post_covid,2100.04,2100.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SK,2024,2024,post_covid,2370.3,2370.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2011,2011,pre_covid,2733.74,2733.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2012,2012,pre_covid,2828.83,2828.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2013,2013,pre_covid,2886.25,2886.25,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2014,2014,pre_covid,2894.91,2894.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2015,2015,pre_covid,2924.82,2924.82,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2016,2016,pre_covid,2905.57,2905.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2017,2017,pre_covid,2969.07,2969.07,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2018,2018,pre_covid,3021.08,3021.08,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2019,2019,pre_covid,3102.02,3102.02,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2020,2020,covid,3230.9,3230.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2021,2021,covid,3460.88,3460.88,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2022,2022,covid,3592.58,3592.58,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2023,2023,post_covid,3952.6,3952.6,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,FI,2024,2024,post_covid,4079.12,4079.12,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2011,2011,pre_covid,3394.64,3394.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2012,2012,pre_covid,3511.12,3511.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2013,2013,pre_covid,3482.41,3482.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2014,2014,pre_covid,3574.88,3574.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2015,2015,pre_covid,3683.83,3683.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2016,2016,pre_covid,3654.69,3654.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2017,2017,pre_covid,3697.05,3697.05,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2018,2018,pre_covid,3803.12,3803.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2019,2019,pre_covid,3854.95,3854.95,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2020,2020,covid,3947.25,3947.25,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2021,2021,covid,4244.03,4244.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2022,2022,covid,4345.69,4345.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2023,2023,post_covid,4613.83,4613.83,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,TOT_HF,SE,2024,2024,post_covid,4776.56,4776.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2013,2013,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2014,2014,pre_covid,435.62,435.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2015,2015,pre_covid,449.64,449.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2016,2016,pre_covid,456.16,456.16,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2017,2017,pre_covid,472.56,472.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2018,2018,pre_covid,484.33,484.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2019,2019,pre_covid,501.81,501.81,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2020,2020,covid,483.74,483.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2021,2021,covid,535.04,535.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2022,2022,covid,551.2,551.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2023,2023,post_covid,581.49,581.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EU27_2020,2024,2024,post_covid,613.58,613.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2011,2011,pre_covid,639.66,639.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2012,2012,pre_covid,653.63,653.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2013,2013,pre_covid,674.63,674.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2014,2014,pre_covid,675.3,675.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2015,2015,pre_covid,687.99,687.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2016,2016,pre_covid,674.51,674.51,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2017,2017,pre_covid,697.37,697.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2018,2018,pre_covid,729.27,729.27,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2019,2019,pre_covid,794.99,794.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2020,2020,covid,763.44,763.44,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2021,2021,covid,852.59,852.59,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2022,2022,covid,926.3,926.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2023,2023,post_covid,1023.71,1023.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BE,2024,2024,post_covid,1065.41,1065.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2011,2011,pre_covid,384.2,384.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2012,2012,pre_covid,448.14,448.14,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2013,2013,pre_covid,386.34,386.34,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2014,2014,pre_covid,423.51,423.51,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2015,2015,pre_covid,459.8,459.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2016,2016,pre_covid,506.12,506.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2017,2017,pre_covid,523.21,523.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2018,2018,pre_covid,507.48,507.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2019,2019,pre_covid,504.28,504.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2020,2020,covid,552.66,552.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2021,2021,covid,614.68,614.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2022,2022,covid,649.06,649.06,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2023,2023,post_covid,736.28,736.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,BG,2024,2024,post_covid,821.5,821.5,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2011,2011,pre_covid,239.74,239.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2012,2012,pre_covid,241.62,241.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2013,2013,pre_covid,249.93,249.93,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2014,2014,pre_covid,271.3,271.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2015,2015,pre_covid,275.8,275.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2016,2016,pre_covid,281.05,281.05,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2017,2017,pre_covid,294.01,294.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2018,2018,pre_covid,308.53,308.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2019,2019,pre_covid,332.53,332.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2020,2020,covid,295.28,295.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2021,2021,covid,357.31,357.31,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2022,2022,covid,399.48,399.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2023,2023,post_covid,432.91,432.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CZ,2024,2024,post_covid,426.21,426.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2011,2011,pre_covid,451.29,451.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2012,2012,pre_covid,447.62,447.62,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2013,2013,pre_covid,443.27,443.27,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2014,2014,pre_covid,448.8,448.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2015,2015,pre_covid,466.03,466.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2016,2016,pre_covid,469.22,469.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2017,2017,pre_covid,493.15,493.15,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2018,2018,pre_covid,511.79,511.79,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2019,2019,pre_covid,519.45,519.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2020,2020,covid,534.89,534.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2021,2021,covid,589.99,589.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2022,2022,covid,591.88,591.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2023,2023,post_covid,616.55,616.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DK,2024,2024,post_covid,653.28,653.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2011,2011,pre_covid,460.29,460.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2012,2012,pre_covid,476.21,476.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2013,2013,pre_covid,459.2,459.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2014,2014,pre_covid,463.86,463.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2015,2015,pre_covid,477.21,477.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2016,2016,pre_covid,487.11,487.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2017,2017,pre_covid,502.79,502.79,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2018,2018,pre_covid,530.64,530.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2019,2019,pre_covid,559.01,559.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2020,2020,covid,543.4,543.4,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2021,2021,covid,590.84,590.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2022,2022,covid,562.97,562.97,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2023,2023,post_covid,608.87,608.87,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,DE,2024,2024,post_covid,642.98,642.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2011,2011,pre_covid,250.92,250.92,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2012,2012,pre_covid,266.6,266.6,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2013,2013,pre_covid,295.84,295.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2014,2014,pre_covid,313.51,313.51,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2015,2015,pre_covid,337.37,337.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2016,2016,pre_covid,352.39,352.39,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2017,2017,pre_covid,384.66,384.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2018,2018,pre_covid,404.29,404.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2019,2019,pre_covid,416.29,416.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2020,2020,covid,407.29,407.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2021,2021,covid,451.39,451.39,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2022,2022,covid,453.43,453.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2023,2023,post_covid,475.28,475.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EE,2024,2024,post_covid,501.13,501.13,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2011,2011,pre_covid,435.27,435.27,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2012,2012,pre_covid,433.64,433.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2013,2013,pre_covid,429.11,429.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2014,2014,pre_covid,426.13,426.13,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2015,2015,pre_covid,428.43,428.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2016,2016,pre_covid,432.49,432.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2017,2017,pre_covid,427.07,427.07,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2018,2018,pre_covid,422.2,422.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2019,2019,pre_covid,426.57,426.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2020,2020,covid,407.75,407.75,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2021,2021,covid,443.56,443.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2022,2022,covid,475.65,475.65,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2023,2023,post_covid,490.57,490.57,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IE,2024,2024,post_covid,505.78,505.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2011,2011,pre_covid,541.99,541.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2012,2012,pre_covid,488.1,488.1,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2013,2013,pre_covid,518.25,518.25,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2014,2014,pre_covid,549.32,549.32,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2015,2015,pre_covid,562.71,562.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2016,2016,pre_covid,551.37,551.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2017,2017,pre_covid,558.3,558.3,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2018,2018,pre_covid,587.09,587.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2019,2019,pre_covid,561.09,561.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2020,2020,covid,583.58,583.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2021,2021,covid,629.82,629.82,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2022,2022,covid,669.27,669.27,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2023,2023,post_covid,750.15,750.15,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,EL,2024,2024,post_covid,784.36,784.36,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2011,2011,pre_covid,454.43,454.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2012,2012,pre_covid,477.94,477.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2013,2013,pre_covid,498.22,498.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2014,2014,pre_covid,522.75,522.75,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2015,2015,pre_covid,535.88,535.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2016,2016,pre_covid,534.78,534.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2017,2017,pre_covid,571.77,571.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2018,2018,pre_covid,586.36,586.36,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2019,2019,pre_covid,606.78,606.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2020,2020,covid,563.12,563.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2021,2021,covid,602.06,602.06,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2022,2022,covid,626.85,626.85,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2023,2023,post_covid,660.0,660.0,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,ES,2024,2024,post_covid,712.44,712.44,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2011,2011,pre_covid,371.35,371.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2012,2012,pre_covid,374.94,374.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2013,2013,pre_covid,387.98,387.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2014,2014,pre_covid,392.27,392.27,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2015,2015,pre_covid,395.88,395.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2016,2016,pre_covid,398.5,398.5,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2017,2017,pre_covid,404.59,404.59,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2018,2018,pre_covid,403.72,403.72,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2019,2019,pre_covid,417.67,417.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2020,2020,covid,400.77,400.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2021,2021,covid,416.31,416.31,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2022,2022,covid,431.99,431.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2023,2023,post_covid,441.11,441.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FR,2024,2024,post_covid,456.88,456.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2013,2013,pre_covid,89.71,89.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2014,2014,pre_covid,120.04,120.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2015,2015,pre_covid,123.63,123.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2016,2016,pre_covid,132.32,132.32,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2017,2017,pre_covid,138.96,138.96,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2018,2018,pre_covid,153.24,153.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2019,2019,pre_covid,163.94,163.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2020,2020,covid,157.35,157.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2021,2021,covid,175.37,175.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2022,2022,covid,167.87,167.87,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2023,2023,post_covid,188.71,188.71,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HR,2024,2024,post_covid,194.81,194.81,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2012,2012,pre_covid,515.46,515.46,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2013,2013,pre_covid,510.68,510.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2014,2014,pre_covid,516.31,516.31,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2015,2015,pre_covid,544.88,544.88,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2016,2016,pre_covid,556.61,556.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2017,2017,pre_covid,582.35,582.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2018,2018,pre_covid,590.06,590.06,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2019,2019,pre_covid,603.65,603.65,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2020,2020,covid,562.82,562.82,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2021,2021,covid,645.25,645.25,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2022,2022,covid,698.66,698.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2023,2023,post_covid,730.48,730.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,IT,2024,2024,post_covid,740.99,740.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2011,2011,pre_covid,635.81,635.81,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2012,2012,pre_covid,630.04,630.04,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2013,2013,pre_covid,630.88,630.88,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2014,2014,pre_covid,663.39,663.39,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2015,2015,pre_covid,655.12,655.12,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2016,2016,pre_covid,709.75,709.75,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2017,2017,pre_covid,748.61,748.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2018,2018,pre_covid,796.24,796.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2019,2019,pre_covid,656.63,656.63,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2020,2020,covid,485.07,485.07,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2021,2021,covid,420.98,420.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2022,2022,covid,450.18,450.18,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2023,2023,post_covid,487.15,487.15,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,CY,2024,2024,post_covid,515.44,515.44,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2013,2013,pre_covid,347.15,347.15,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2014,2014,pre_covid,368.17,368.17,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2015,2015,pre_covid,416.28,416.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2016,2016,pre_covid,495.04,495.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2017,2017,pre_covid,493.43,493.43,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2018,2018,pre_covid,508.66,508.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2019,2019,pre_covid,504.34,504.34,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2020,2020,covid,498.33,498.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2021,2021,covid,605.01,605.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2022,2022,covid,622.28,622.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2023,2023,post_covid,693.66,693.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LV,2024,2024,post_covid,726.47,726.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2011,2011,pre_covid,318.35,318.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2012,2012,pre_covid,372.38,372.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2013,2013,pre_covid,399.93,399.93,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2014,2014,pre_covid,409.94,409.94,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2015,2015,pre_covid,446.2,446.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2016,2016,pre_covid,478.53,478.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2017,2017,pre_covid,510.41,510.41,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2018,2018,pre_covid,523.67,523.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2019,2019,pre_covid,612.78,612.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2020,2020,covid,576.53,576.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2021,2021,covid,691.47,691.47,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2022,2022,covid,726.99,726.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2023,2023,post_covid,738.92,738.92,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LT,2024,2024,post_covid,787.8,787.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2011,2011,pre_covid,399.31,399.31,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2012,2012,pre_covid,379.16,379.16,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2013,2013,pre_covid,381.05,381.05,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2014,2014,pre_covid,381.42,381.42,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2015,2015,pre_covid,368.33,368.33,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2016,2016,pre_covid,370.98,370.98,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2017,2017,pre_covid,374.64,374.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2018,2018,pre_covid,385.28,385.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2019,2019,pre_covid,358.75,358.75,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2020,2020,covid,319.65,319.65,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2021,2021,covid,363.06,363.06,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2022,2022,covid,381.35,381.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2023,2023,post_covid,409.12,409.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,LU,2024,2024,post_covid,432.68,432.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2011,2011,pre_covid,376.69,376.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2012,2012,pre_covid,388.0,388.0,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2013,2013,pre_covid,380.2,380.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2014,2014,pre_covid,388.14,388.14,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2015,2015,pre_covid,382.61,382.61,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2016,2016,pre_covid,394.23,394.23,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2017,2017,pre_covid,386.02,386.02,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2018,2018,pre_covid,396.54,396.54,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2019,2019,pre_covid,415.37,415.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2020,2020,covid,444.85,444.85,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2021,2021,covid,466.28,466.28,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2022,2022,covid,444.35,444.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2023,2023,post_covid,440.31,440.31,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,HU,2024,2024,post_covid,460.17,460.17,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2013,2013,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2014,2014,pre_covid,803.81,803.81,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2015,2015,pre_covid,884.37,884.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2016,2016,pre_covid,860.32,860.32,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2017,2017,pre_covid,908.35,908.35,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2018,2018,pre_covid,903.84,903.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2019,2019,pre_covid,1009.78,1009.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2020,2020,covid,917.15,917.15,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2021,2021,covid,985.65,985.65,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2022,2022,covid,1018.21,1018.21,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2023,2023,post_covid,1111.27,1111.27,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,MT,2024,2024,post_covid,1103.73,1103.73,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2011,2011,pre_covid,329.03,329.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2012,2012,pre_covid,360.55,360.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2013,2013,pre_covid,416.78,416.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2014,2014,pre_covid,418.45,418.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2015,2015,pre_covid,407.38,407.38,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2016,2016,pre_covid,406.84,406.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2017,2017,pre_covid,408.87,408.87,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2018,2018,pre_covid,412.73,412.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2019,2019,pre_covid,409.99,409.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2020,2020,covid,393.34,393.34,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2021,2021,covid,516.08,516.08,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2022,2022,covid,565.56,565.56,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2023,2023,post_covid,599.15,599.15,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,NL,2024,2024,post_covid,622.73,622.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2011,2011,pre_covid,640.45,640.45,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2012,2012,pre_covid,658.62,658.62,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2013,2013,pre_covid,687.94,687.94,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2014,2014,pre_covid,700.53,700.53,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2015,2015,pre_covid,724.41,724.41,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2016,2016,pre_covid,745.11,745.11,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2017,2017,pre_covid,762.2,762.2,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2018,2018,pre_covid,750.74,750.74,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2019,2019,pre_covid,751.3,751.3,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2020,2020,covid,703.28,703.28,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2021,2021,covid,767.45,767.45,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2022,2022,covid,792.98,792.98,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2023,2023,post_covid,837.76,837.76,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,AT,2024,2024,post_covid,894.25,894.25,d,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2013,2013,pre_covid,289.9,289.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2014,2014,pre_covid,285.51,285.51,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2015,2015,pre_covid,306.97,306.97,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2016,2016,pre_covid,316.53,316.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2017,2017,pre_covid,330.34,330.34,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2018,2018,pre_covid,300.11,300.11,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2019,2019,pre_covid,319.86,319.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2020,2020,covid,318.99,318.99,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2021,2021,covid,350.39,350.39,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2022,2022,covid,360.72,360.72,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2023,2023,post_covid,354.48,354.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PL,2024,2024,post_covid,433.2,433.2,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2011,2011,pre_covid,501.03,501.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2012,2012,pre_covid,539.77,539.77,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2013,2013,pre_covid,535.1,535.1,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2014,2014,pre_covid,551.84,551.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2015,2015,pre_covid,577.26,577.26,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2016,2016,pre_covid,590.8,590.8,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2017,2017,pre_covid,612.78,612.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2018,2018,pre_covid,661.44,661.44,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2019,2019,pre_covid,692.55,692.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2020,2020,covid,646.48,646.48,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2021,2021,covid,786.55,786.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2022,2022,covid,841.12,841.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2023,2023,post_covid,886.01,886.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,PT,2024,2024,post_covid,930.97,930.97,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2011,2011,pre_covid,153.68,153.68,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2012,2012,pre_covid,149.06,149.06,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2013,2013,pre_covid,153.24,153.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2014,2014,pre_covid,155.76,155.76,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2015,2015,pre_covid,169.52,169.52,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2016,2016,pre_covid,183.84,183.84,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2017,2017,pre_covid,204.03,204.03,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2018,2018,pre_covid,225.24,225.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2019,2019,pre_covid,247.58,247.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2020,2020,covid,274.55,274.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2021,2021,covid,344.65,344.65,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2022,2022,covid,337.37,337.37,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2023,2023,post_covid,399.12,399.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,RO,2024,2024,post_covid,432.69,432.69,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2012,2012,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2013,2013,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2014,2014,pre_covid,237.45,237.45,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2015,2015,pre_covid,235.64,235.64,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2016,2016,pre_covid,232.29,232.29,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2017,2017,pre_covid,245.86,245.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2018,2018,pre_covid,254.53,254.53,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2019,2019,pre_covid,266.7,266.7,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2020,2020,covid,304.79,304.79,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2021,2021,covid,347.31,347.31,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2022,2022,covid,368.55,368.55,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2023,2023,post_covid,387.18,387.18,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SI,2024,2024,post_covid,418.67,418.67,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2011,2011,pre_covid,,,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2012,2012,pre_covid,364.08,364.08,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2013,2013,pre_covid,368.58,368.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2014,2014,pre_covid,264.9,264.9,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2015,2015,pre_covid,278.22,278.22,b,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2016,2016,pre_covid,262.75,262.75,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2017,2017,pre_covid,260.24,260.24,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2018,2018,pre_covid,265.0,265.0,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2019,2019,pre_covid,291.12,291.12,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2020,2020,covid,298.73,298.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2021,2021,covid,363.73,363.73,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2022,2022,covid,377.91,377.91,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2023,2023,post_covid,423.22,423.22,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SK,2024,2024,post_covid,479.39,479.39,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2011,2011,pre_covid,496.23,496.23,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2012,2012,pre_covid,493.97,493.97,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2013,2013,pre_covid,513.59,513.59,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2014,2014,pre_covid,510.59,510.59,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2015,2015,pre_covid,544.86,544.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2016,2016,pre_covid,559.99,559.99,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2017,2017,pre_covid,565.49,565.49,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2018,2018,pre_covid,554.96,554.96,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2019,2019,pre_covid,540.5,540.5,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2020,2020,covid,532.01,532.01,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2021,2021,covid,576.68,576.68,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2022,2022,covid,578.34,578.34,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2023,2023,post_covid,565.32,565.32,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,FI,2024,2024,post_covid,593.14,593.14,p,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2011,2011,pre_covid,493.04,493.04,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2012,2012,pre_covid,519.58,519.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2013,2013,pre_covid,519.86,519.86,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2014,2014,pre_covid,534.18,534.18,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2015,2015,pre_covid,553.74,553.74,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2016,2016,pre_covid,534.14,534.14,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2017,2017,pre_covid,525.78,525.78,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2018,2018,pre_covid,539.93,539.93,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2019,2019,pre_covid,536.09,536.09,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2020,2020,covid,509.58,509.58,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2021,2021,covid,554.65,554.65,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2022,2022,covid,568.89,568.89,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2023,2023,post_covid,585.66,585.66,,False
+A,PPS_HAB,Purchasing power standard (PPS) per inhabitant,HF3,SE,2024,2024,post_covid,612.77,612.77,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2012,2012,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2013,2013,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EU27_2020,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BE,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,BG,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CZ,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DK,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,DE,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EE,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IE,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,EL,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,ES,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FR,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2012,2012,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HR,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,IT,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,CY,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2012,2012,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LV,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LT,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2012,2012,pre_covid,100.0,100.0,b,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,LU,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,HU,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2012,2012,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2013,2013,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2020,2020,covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2021,2021,covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2023,2023,post_covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,MT,2024,2024,post_covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2021,2021,covid,100.0,100.0,b,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,NL,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,AT,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2012,2012,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2020,2020,covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2021,2021,covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PL,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,PT,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,RO,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2012,2012,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2013,2013,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SI,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2011,2011,pre_covid,,,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SK,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2015,2015,pre_covid,100.0,100.0,b,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2021,2021,covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2022,2022,covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2023,2023,post_covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,FI,2024,2024,post_covid,100.0,100.0,p,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2011,2011,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2012,2012,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2013,2013,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2014,2014,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2015,2015,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2016,2016,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2017,2017,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2018,2018,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2019,2019,pre_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2020,2020,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2021,2021,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2022,2022,covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2023,2023,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),TOT_HF,SE,2024,2024,post_covid,100.0,100.0,,True
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2012,2012,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2013,2013,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2014,2014,pre_covid,16.39,16.39,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2015,2015,pre_covid,16.42,16.42,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2016,2016,pre_covid,16.24,16.24,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2017,2017,pre_covid,16.27,16.27,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2018,2018,pre_covid,16.17,16.17,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2019,2019,pre_covid,16.12,16.12,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2020,2020,covid,14.78,14.78,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2021,2021,covid,14.95,14.95,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2022,2022,covid,14.85,14.85,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2023,2023,post_covid,15.2,15.2,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EU27_2020,2024,2024,post_covid,15.06,15.06,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2011,2011,pre_covid,20.53,20.53,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2012,2012,pre_covid,20.38,20.38,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2013,2013,pre_covid,20.52,20.52,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2014,2014,pre_covid,19.97,19.97,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2015,2015,pre_covid,19.4,19.4,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2016,2016,pre_covid,18.91,18.91,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2017,2017,pre_covid,19.09,19.09,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2018,2018,pre_covid,19.34,19.34,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2019,2019,pre_covid,20.57,20.57,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2020,2020,covid,19.27,19.27,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2021,2021,covid,20.29,20.29,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2022,2022,covid,21.25,21.25,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2023,2023,post_covid,22.08,22.08,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BE,2024,2024,post_covid,21.78,21.78,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2011,2011,pre_covid,44.46,44.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2012,2012,pre_covid,47.74,47.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2013,2013,pre_covid,41.86,41.86,b,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2014,2014,pre_covid,40.24,40.24,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2015,2015,pre_covid,42.51,42.51,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2016,2016,pre_covid,43.25,43.25,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2017,2017,pre_covid,42.19,42.19,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2018,2018,pre_covid,39.33,39.33,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2019,2019,pre_covid,37.8,37.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2020,2020,covid,35.53,35.53,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2021,2021,covid,33.73,33.73,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2022,2022,covid,35.08,35.08,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2023,2023,post_covid,35.5,35.5,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,BG,2024,2024,post_covid,34.11,34.11,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2011,2011,pre_covid,14.21,14.21,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2012,2012,pre_covid,14.22,14.22,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2013,2013,pre_covid,14.33,14.33,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2014,2014,pre_covid,14.46,14.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2015,2015,pre_covid,14.51,14.51,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2016,2016,pre_covid,14.29,14.29,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2017,2017,pre_covid,14.14,14.14,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2018,2018,pre_covid,14.16,14.16,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2019,2019,pre_covid,14.31,14.31,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2020,2020,covid,11.08,11.08,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2021,2021,covid,12.48,12.48,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2022,2022,covid,14.29,14.29,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2023,2023,post_covid,14.6,14.6,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CZ,2024,2024,post_covid,13.56,13.56,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2011,2011,pre_covid,13.9,13.9,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2012,2012,pre_covid,13.51,13.51,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2013,2013,pre_covid,13.35,13.35,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2014,2014,pre_covid,13.34,13.34,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2015,2015,pre_covid,13.46,13.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2016,2016,pre_covid,13.52,13.52,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2017,2017,pre_covid,13.69,13.69,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2018,2018,pre_covid,13.82,13.82,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2019,2019,pre_covid,13.79,13.79,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2020,2020,covid,13.38,13.38,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2021,2021,covid,13.3,13.3,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2022,2022,covid,13.95,13.95,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2023,2023,post_covid,14.46,14.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DK,2024,2024,post_covid,14.61,14.61,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2011,2011,pre_covid,13.32,13.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2012,2012,pre_covid,13.49,13.49,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2013,2013,pre_covid,12.69,12.69,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2014,2014,pre_covid,12.35,12.35,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2015,2015,pre_covid,12.35,12.35,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2016,2016,pre_covid,12.19,12.19,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2017,2017,pre_covid,12.02,12.02,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2018,2018,pre_covid,12.18,12.18,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2019,2019,pre_covid,12.38,12.38,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2020,2020,covid,11.35,11.35,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2021,2021,covid,11.37,11.37,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2022,2022,covid,10.4,10.4,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2023,2023,post_covid,11.32,11.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,DE,2024,2024,post_covid,11.1,11.1,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2011,2011,pre_covid,22.53,22.53,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2012,2012,pre_covid,22.54,22.54,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2013,2013,pre_covid,23.61,23.61,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2014,2014,pre_covid,23.52,23.52,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2015,2015,pre_covid,23.72,23.72,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2016,2016,pre_covid,23.74,23.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2017,2017,pre_covid,24.81,24.81,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2018,2018,pre_covid,24.51,24.51,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2019,2019,pre_covid,23.92,23.92,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2020,2020,covid,21.43,21.43,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2021,2021,covid,22.15,22.15,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2022,2022,covid,23.14,23.14,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2023,2023,post_covid,22.1,22.1,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EE,2024,2024,post_covid,21.1,21.1,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2011,2011,pre_covid,13.7,13.7,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2012,2012,pre_covid,13.41,13.41,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2013,2013,pre_covid,13.73,13.73,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2014,2014,pre_covid,13.89,13.89,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2015,2015,pre_covid,13.59,13.59,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2016,2016,pre_covid,13.41,13.41,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2017,2017,pre_covid,12.97,12.97,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2018,2018,pre_covid,12.46,12.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2019,2019,pre_covid,12.36,12.36,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2020,2020,covid,11.22,11.22,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2021,2021,covid,11.17,11.17,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2022,2022,covid,11.25,11.25,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2023,2023,post_covid,11.1,11.1,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IE,2024,2024,post_covid,10.6,10.6,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2012,2012,pre_covid,30.45,30.45,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2013,2013,pre_covid,33.74,33.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2014,2014,pre_covid,37.2,37.2,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2015,2015,pre_covid,36.03,36.03,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2016,2016,pre_covid,34.31,34.31,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2017,2017,pre_covid,35.0,35.0,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2018,2018,pre_covid,36.08,36.08,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2019,2019,pre_covid,33.64,33.64,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2020,2020,covid,33.45,33.45,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2021,2021,covid,33.32,33.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2022,2022,covid,33.54,33.54,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2023,2023,post_covid,34.3,34.3,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,EL,2024,2024,post_covid,34.24,34.24,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2011,2011,pre_covid,21.66,21.66,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2012,2012,pre_covid,23.17,23.17,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2013,2013,pre_covid,24.24,24.24,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2014,2014,pre_covid,24.65,24.65,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2015,2015,pre_covid,23.87,23.87,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2016,2016,pre_covid,23.62,23.62,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2017,2017,pre_covid,24.09,24.09,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2018,2018,pre_covid,24.15,24.15,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2019,2019,pre_covid,23.85,23.85,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2020,2020,covid,21.66,21.66,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2021,2021,covid,21.3,21.3,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2022,2022,covid,21.03,21.03,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2023,2023,post_covid,20.86,20.86,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,ES,2024,2024,post_covid,21.47,21.47,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2011,2011,pre_covid,11.95,11.95,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2012,2012,pre_covid,11.88,11.88,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2013,2013,pre_covid,11.77,11.77,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2014,2014,pre_covid,11.76,11.76,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2015,2015,pre_covid,11.73,11.73,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2016,2016,pre_covid,11.57,11.57,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2017,2017,pre_covid,11.62,11.62,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2018,2018,pre_covid,11.49,11.49,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2019,2019,pre_covid,11.55,11.55,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2020,2020,covid,10.68,10.68,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2021,2021,covid,10.3,10.3,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2022,2022,covid,10.38,10.38,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2023,2023,post_covid,10.21,10.21,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FR,2024,2024,post_covid,10.17,10.17,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2012,2012,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2013,2013,pre_covid,8.83,8.83,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2014,2014,pre_covid,11.28,11.28,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2015,2015,pre_covid,10.95,10.95,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2016,2016,pre_covid,10.97,10.97,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2017,2017,pre_covid,10.97,10.97,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2018,2018,pre_covid,11.39,11.39,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2019,2019,pre_covid,11.46,11.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2020,2020,covid,10.45,10.45,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2021,2021,covid,9.4,9.4,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2022,2022,covid,9.19,9.19,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2023,2023,post_covid,9.49,9.49,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HR,2024,2024,post_covid,8.6,8.6,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2012,2012,pre_covid,22.55,22.55,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2013,2013,pre_covid,22.74,22.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2014,2014,pre_covid,22.96,22.96,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2015,2015,pre_covid,23.8,23.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2016,2016,pre_covid,23.69,23.69,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2017,2017,pre_covid,24.13,24.13,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2018,2018,pre_covid,23.97,23.97,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2019,2019,pre_covid,23.87,23.87,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2020,2020,covid,21.48,21.48,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2021,2021,covid,22.81,22.81,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2022,2022,covid,23.32,23.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2023,2023,post_covid,23.7,23.7,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,IT,2024,2024,post_covid,22.98,22.98,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2011,2011,pre_covid,41.37,41.37,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2012,2012,pre_covid,42.37,42.37,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2013,2013,pre_covid,42.6,42.6,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2014,2014,pre_covid,45.11,45.11,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2015,2015,pre_covid,43.62,43.62,b,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2016,2016,pre_covid,44.61,44.61,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2017,2017,pre_covid,44.76,44.76,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2018,2018,pre_covid,44.36,44.36,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2019,2019,pre_covid,33.73,33.73,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2020,2020,covid,21.37,21.37,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2021,2021,covid,16.23,16.23,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2022,2022,covid,16.87,16.87,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2023,2023,post_covid,17.44,17.44,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,CY,2024,2024,post_covid,16.95,16.95,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2012,2012,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2013,2013,pre_covid,38.47,38.47,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2014,2014,pre_covid,39.11,39.11,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2015,2015,pre_covid,40.45,40.45,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2016,2016,pre_covid,43.32,43.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2017,2017,pre_covid,41.79,41.79,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2018,2018,pre_covid,39.18,39.18,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2019,2019,pre_covid,35.11,35.11,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2020,2020,covid,31.87,31.87,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2021,2021,covid,26.98,26.98,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2022,2022,covid,30.74,30.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2023,2023,post_covid,35.45,35.45,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LV,2024,2024,post_covid,31.95,31.95,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2011,2011,pre_covid,28.22,28.22,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2012,2012,pre_covid,31.8,31.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2013,2013,pre_covid,32.82,32.82,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2014,2014,pre_covid,31.49,31.49,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2015,2015,pre_covid,31.84,31.84,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2016,2016,pre_covid,32.32,32.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2017,2017,pre_covid,32.64,32.64,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2018,2018,pre_covid,31.52,31.52,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2019,2019,pre_covid,32.27,32.27,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2020,2020,covid,28.66,28.66,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2021,2021,covid,29.93,29.93,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2022,2022,covid,31.8,31.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2023,2023,post_covid,31.02,31.02,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LT,2024,2024,post_covid,29.67,29.67,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2011,2011,pre_covid,10.88,10.88,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2012,2012,pre_covid,11.47,11.47,b,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2013,2013,pre_covid,11.2,11.2,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2014,2014,pre_covid,11.07,11.07,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2015,2015,pre_covid,10.72,10.72,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2016,2016,pre_covid,10.74,10.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2017,2017,pre_covid,10.66,10.66,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2018,2018,pre_covid,10.44,10.44,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2019,2019,pre_covid,9.59,9.59,b,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2020,2020,covid,8.39,8.39,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2021,2021,covid,8.8,8.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2022,2022,covid,8.67,8.67,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2023,2023,post_covid,8.77,8.77,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,LU,2024,2024,post_covid,8.75,8.75,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2011,2011,pre_covid,28.24,28.24,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2012,2012,pre_covid,29.4,29.4,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2013,2013,pre_covid,28.38,28.38,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2014,2014,pre_covid,28.36,28.36,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2015,2015,pre_covid,27.49,27.49,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2016,2016,pre_covid,27.69,27.69,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2017,2017,pre_covid,27.25,27.25,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2018,2018,pre_covid,26.79,26.79,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2019,2019,pre_covid,27.79,27.79,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2020,2020,covid,26.15,26.15,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2021,2021,covid,24.64,24.64,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2022,2022,covid,24.01,24.01,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2023,2023,post_covid,23.1,23.1,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,HU,2024,2024,post_covid,22.8,22.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2012,2012,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2013,2013,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2014,2014,pre_covid,36.76,36.76,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2015,2015,pre_covid,37.47,37.47,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2016,2016,pre_covid,35.14,35.14,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2017,2017,pre_covid,35.22,35.22,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2018,2018,pre_covid,34.3,34.3,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2019,2019,pre_covid,34.13,34.13,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2020,2020,covid,30.3,30.3,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2021,2021,covid,29.67,29.67,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2022,2022,covid,30.02,30.02,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2023,2023,post_covid,30.93,30.93,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,MT,2024,2024,post_covid,29.62,29.62,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2011,2011,pre_covid,9.48,9.48,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2012,2012,pre_covid,10.09,10.09,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2013,2013,pre_covid,11.53,11.53,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2014,2014,pre_covid,11.59,11.59,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2015,2015,pre_covid,11.29,11.29,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2016,2016,pre_covid,11.28,11.28,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2017,2017,pre_covid,11.05,11.05,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2018,2018,pre_covid,10.79,10.79,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2019,2019,pre_covid,10.42,10.42,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2020,2020,covid,9.28,9.28,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2021,2021,covid,10.97,10.97,b,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2022,2022,covid,11.89,11.89,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2023,2023,post_covid,12.2,12.2,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,NL,2024,2024,post_covid,11.85,11.85,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2011,2011,pre_covid,19.31,19.31,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2012,2012,pre_covid,19.14,19.14,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2013,2013,pre_covid,19.6,19.6,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2014,2014,pre_covid,19.61,19.61,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2015,2015,pre_covid,19.85,19.85,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2016,2016,pre_covid,20.05,20.05,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2017,2017,pre_covid,20.11,20.11,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2018,2018,pre_covid,19.29,19.29,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2019,2019,pre_covid,18.76,18.76,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2020,2020,covid,17.17,17.17,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2021,2021,covid,16.03,16.03,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2022,2022,covid,16.26,16.26,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2023,2023,post_covid,16.79,16.79,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,AT,2024,2024,post_covid,16.72,16.72,d,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2012,2012,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2013,2013,pre_covid,23.65,23.65,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2014,2014,pre_covid,23.13,23.13,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2015,2015,pre_covid,23.25,23.25,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2016,2016,pre_covid,22.94,22.94,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2017,2017,pre_covid,22.74,22.74,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2018,2018,pre_covid,20.42,20.42,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2019,2019,pre_covid,20.09,20.09,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2020,2020,covid,19.53,19.53,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2021,2021,covid,19.59,19.59,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2022,2022,covid,17.95,17.95,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2023,2023,post_covid,15.85,15.85,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PL,2024,2024,post_covid,16.57,16.57,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2011,2011,pre_covid,26.7,26.7,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2012,2012,pre_covid,29.66,29.66,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2013,2013,pre_covid,28.94,28.94,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2014,2014,pre_covid,29.51,29.51,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2015,2015,pre_covid,29.7,29.7,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2016,2016,pre_covid,29.5,29.5,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2017,2017,pre_covid,29.78,29.78,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2018,2018,pre_covid,30.14,30.14,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2019,2019,pre_covid,30.2,30.2,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2020,2020,covid,27.61,27.61,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2021,2021,covid,29.14,29.14,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2022,2022,covid,29.13,29.13,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2023,2023,post_covid,29.37,29.37,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,PT,2024,2024,post_covid,28.67,28.67,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2011,2011,pre_covid,24.28,24.28,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2012,2012,pre_covid,22.43,22.43,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2013,2013,pre_covid,20.18,20.18,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2014,2014,pre_covid,20.31,20.31,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2015,2015,pre_covid,21.28,21.28,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2016,2016,pre_covid,20.75,20.75,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2017,2017,pre_covid,20.49,20.49,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2018,2018,pre_covid,19.46,19.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2019,2019,pre_covid,18.88,18.88,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2020,2020,covid,19.03,19.03,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2021,2021,covid,20.94,20.94,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2022,2022,covid,21.42,21.42,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2023,2023,post_covid,22.96,22.96,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,RO,2024,2024,post_covid,21.98,21.98,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2012,2012,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2013,2013,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2014,2014,pre_covid,12.98,12.98,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2015,2015,pre_covid,12.47,12.47,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2016,2016,pre_covid,11.98,11.98,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2017,2017,pre_covid,12.32,12.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2018,2018,pre_covid,11.98,11.98,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2019,2019,pre_covid,11.66,11.66,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2020,2020,covid,12.47,12.47,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2021,2021,covid,12.88,12.88,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2022,2022,covid,12.43,12.43,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2023,2023,post_covid,12.35,12.35,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SI,2024,2024,post_covid,12.88,12.88,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2011,2011,pre_covid,,,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2012,2012,pre_covid,23.23,23.23,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2013,2013,pre_covid,23.32,23.32,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2014,2014,pre_covid,18.01,18.01,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2015,2015,pre_covid,18.44,18.44,b,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2016,2016,pre_covid,18.19,18.19,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2017,2017,pre_covid,18.71,18.71,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2018,2018,pre_covid,18.91,18.91,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2019,2019,pre_covid,19.16,19.16,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2020,2020,covid,18.75,18.75,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2021,2021,covid,19.4,19.4,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2022,2022,covid,19.26,19.26,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2023,2023,post_covid,20.15,20.15,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SK,2024,2024,post_covid,20.22,20.22,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2011,2011,pre_covid,18.15,18.15,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2012,2012,pre_covid,17.46,17.46,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2013,2013,pre_covid,17.79,17.79,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2014,2014,pre_covid,17.64,17.64,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2015,2015,pre_covid,18.63,18.63,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2016,2016,pre_covid,19.27,19.27,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2017,2017,pre_covid,19.05,19.05,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2018,2018,pre_covid,18.37,18.37,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2019,2019,pre_covid,17.42,17.42,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2020,2020,covid,16.47,16.47,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2021,2021,covid,16.66,16.66,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2022,2022,covid,16.1,16.1,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2023,2023,post_covid,14.3,14.3,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,FI,2024,2024,post_covid,14.54,14.54,p,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2011,2011,pre_covid,14.52,14.52,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2012,2012,pre_covid,14.8,14.8,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2013,2013,pre_covid,14.93,14.93,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2014,2014,pre_covid,14.94,14.94,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2015,2015,pre_covid,15.03,15.03,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2016,2016,pre_covid,14.62,14.62,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2017,2017,pre_covid,14.22,14.22,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2018,2018,pre_covid,14.2,14.2,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2019,2019,pre_covid,13.91,13.91,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2020,2020,covid,12.91,12.91,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2021,2021,covid,13.07,13.07,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2022,2022,covid,13.09,13.09,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2023,2023,post_covid,12.69,12.69,,False
+A,PC_CHE,Percentual share of total current health expenditure (CHE),HF3,SE,2024,2024,post_covid,12.83,12.83,,False

@@ -61,3 +61,24 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Linear interpolation, or carrying the nearest year's value: invents values, and the gaps are at the start of the series, so there is no earlier year to interpolate from.
   - Computing a missing PC_CHE value from PPS_HAB (for example EL 2011): needs extra data and assumptions, and would mix published and computed values.
   - Dropping every country that has any empty cell: would remove 8 countries (EL, HR, IT, LV, MT, PL, SI, SK) from all years, although they are complete from 2014 on.
+
+## D6: The constant series TOT_HF/PC_CHE is marked, not dropped
+
+- **Date:** 2026-12-20
+- **Decision:** In `hlth_sha11_hf`, the rows of TOT_HF/PC_CHE stay in `data/clean` and get `constant_series` = True. Analyses leave them out. This replaces the plan in Section 1 of `exercises/04-cleaning-report.md`, which said to drop the series.
+- **Reason:**
+  - The cleaning rules for Exercise 4 say that the final file has one row per raw cell, minus the identical duplicates that were deleted, and `tests/test_clean.py` checks this. Dropping 392 rows would break that check and the link between each raw cell and one clean row.
+  - The same rule is already used for EU27_2020 (marked in `is_aggregate`, not deleted).
+  - `src/clean.py` checked that the 374 values of the series are all 100.0 before marking it.
+- **Rejected options:**
+  - Dropping the 392 rows (the original plan): loses the one-to-one match with the raw file.
+  - Moving the series to a separate file: two files to keep in step, for a series that has no information.
+
+## D7: COVID-19 period is 2020–2022
+
+- **Date:** 2026-12-20
+- **Decision:** `src/clean.py` adds a `period` column to both datasets: `pre_covid` for 2011–2019, `covid` for 2020–2022, `post_covid` for 2023 and later. It replaces the assumption in Section 1 of the cleaning report that the COVID years are 2020–2021.
+- **Reason:** The cleaning rules for Exercise 4 set these three periods. A column makes every comparison over the periods use the same years.
+- **Rejected options:**
+  - COVID years 2020–2021 (the earlier assumption): replaced by the rule above.
+  - No column, years chosen in each chart: different charts could use different years.

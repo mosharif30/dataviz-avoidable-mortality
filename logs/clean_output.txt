@@ -1,0 +1,224 @@
+==============================================================================
+Dataset hlth_cd_apr: Treatable and preventable mortality of residents by cause and sex
+  v1 = data/raw/hlth_cd_apr.json: 1092 cells, 0 empty, flags {}
+
+[Item 1] Step 1.1: Overall structure - reshape the JSON-stat grid into a tidy table
+    what changed: one row per cell, columns ['freq', 'mortalit', 'sex', 'icd10', 'unit', 'geo', 'time', 'value', 'flag']; empty values and missing flags are empty cells
+    rows or cells affected: 1092 cells -> 1092 rows
+    version: v1 (data/raw/hlth_cd_apr.json) -> v2 (data/clean/hlth_cd_apr_v2.csv)
+
+[Item 1] Step 1.2: Overall structure - years covered
+    what changed: checked only: years 2011-2023 (13 years); all years kept; a merge of the two datasets uses only 2011-2023
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 1] Step 1.3: Overall structure - series with no information
+    what changed: not applicable to this dataset (no constant series)
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 2] Step 2.1: Type and format - value as a decimal number
+    what changed: old column renamed value_raw (unchanged text from the JSON); new column value (decimal) next to it
+    rows or cells affected: 1092 cells converted, of which 19 were whole numbers; 0 empty cells stay empty
+    version: v2 (data/clean/hlth_cd_apr_v2.csv) -> v3 (data/clean/hlth_cd_apr_v3.csv)
+
+[Item 2] Step 2.2: Type and format - year as an integer
+    what changed: new column year (integer) next to the old text column time
+    rows or cells affected: 1092 rows
+    version: v3 (data/clean/hlth_cd_apr_v3.csv) -> v4 (data/clean/hlth_cd_apr_v4.csv)
+
+[Item 3] Step 3.1: Measuring conventions - full unit definition
+    what changed: new column unit_label next to unit: {'RT': 'Age-standardised death rate per 100 000 inhabitants, deaths at ages 0-74'}
+    rows or cells affected: 1092 rows
+    version: v4 (data/clean/hlth_cd_apr_v4.csv) -> v5 (data/clean/hlth_cd_apr_v5.csv)
+
+[Item 3] Step 3.2: Measuring conventions - flags b, d and p
+    what changed: checked only: flags kept in column flag; count by letter {}; by flag and series {}
+    rows or cells affected: 0 changed (0 flagged cells)
+    version: no change, no new version
+
+[Item 3] Step 3.3: Measuring conventions - COVID-19 period
+    what changed: new column period next to year: pre_covid 2011-2019, covid 2020-2022, post_covid 2023 and later
+    rows or cells affected: 1092 rows: {'pre_covid': 756, 'covid': 252, 'post_covid': 84}
+    version: v5 (data/clean/hlth_cd_apr_v5.csv) -> v6 (data/clean/hlth_cd_apr_v6.csv)
+
+[Item 3] Step 3.4: Measuring conventions - TRT + PRVT compared with TOTAL
+    what changed: checked only, no correction: differences over 364 country-years {-0.01: 46, 0.0: 268, 0.01: 50}
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 4] Step 4.1: NULL values - one form for empty values
+    what changed: checked only: every empty value is an empty cell in value_raw and value: True; text markers instead of a number: 0; empty cells with a flag: 0
+    rows or cells affected: 0 changed; 0 empty cells kept empty (not filled, not zero)
+    version: no change, no new version
+
+[Item 4] Step 4.2: NULL values - zero values
+    what changed: checked only: zero values by series {'PRVT/RT': 0, 'TOTAL/RT': 0, 'TRT/RT': 0}
+    rows or cells affected: 0 changed; 0 zero values in total
+    version: no change, no new version
+
+[Item 4] Step 4.3: NULL values - units that do not match
+    what changed: not applicable to this dataset (one unit)
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 5] Step 5.1: Multiple values in one cell
+    what changed: checked only: values that are not one number: 0; flags that are not one letter: 0
+    rows or cells affected: 0 changed (1092 values checked)
+    version: no change, no new version
+
+[Item 6] Step 6.1: Spelling, wording and capitalisation - short chart labels
+    what changed: new columns geo_name (next to geo; EU27_2020 -> 'EU-27', countries keep the Eurostat name) and unit_short (next to unit_label): {'RT': 'deaths per 100 000 (age-std., 0-74)'}
+    rows or cells affected: 1092 rows x 2 new cells
+    version: v6 (data/clean/hlth_cd_apr_v6.csv) -> v7 (data/clean/hlth_cd_apr_v7.csv)
+
+[Item 7] Step 7.1: Disambiguation - mark the EU aggregate
+    what changed: new column is_aggregate (True for EU27_2020); no row deleted
+    rows or cells affected: 39 rows marked True, 1053 False
+    version: v7 (data/clean/hlth_cd_apr_v7.csv) -> v8 (data/clean/hlth_cd_apr_v8.csv)
+
+[Item 7] Step 7.2: Disambiguation - ISO 3166-1 country code
+    what changed: new column iso2 next to geo (EL -> GR; EU27_2020 has no ISO code and stays empty)
+    rows or cells affected: 39 rows where iso2 differs from geo; 39 empty (EU27_2020)
+    version: v8 (data/clean/hlth_cd_apr_v8.csv) -> v9 (data/clean/hlth_cd_apr_v9.csv)
+
+[Item 7] Step 7.3: Disambiguation - clear name for the mortality type
+    what changed: new column mortality_type next to the old column mortalit (same codes TRT, PRVT, TOTAL)
+    rows or cells affected: 1092 rows
+    version: v9 (data/clean/hlth_cd_apr_v9.csv) -> v10 (data/clean/hlth_cd_apr_v10.csv)
+
+[Item 7] Step 7.4: Disambiguation - drop the constant column icd10
+    what changed: column icd10 removed: it is 'TOTAL' (all causes of death) in every row; it stays in the earlier versions
+    rows or cells affected: 1092 cells (1 column)
+    version: v10 (data/clean/hlth_cd_apr_v10.csv) -> v11 (data/clean/hlth_cd_apr_v11.csv)
+
+[Item 8] Step 8.1: Duplicates
+    what changed: checked only: 0 duplicated keys on ['freq', 'mortalit', 'sex', 'unit', 'geo', 'time'] (0 extra rows); pairs not identical in every column: 0; nothing deleted
+    rows or cells affected: 0 rows deleted
+    version: no change, no new version
+
+  final: data/clean/hlth_cd_apr_clean.csv = copy of v11 (data/clean/hlth_cd_apr_v11.csv)
+  columns (17): ['freq', 'mortalit', 'mortality_type', 'sex', 'unit', 'unit_label', 'unit_short', 'geo', 'iso2', 'geo_name', 'is_aggregate', 'time', 'year', 'period', 'value_raw', 'value', 'flag']
+  before (v1): 1092 cells, 0 empty, flags {} (0 flagged)
+  after (final): 1092 rows, 0 empty, flags {} (0 flagged), 0 zero values
+  rows = cells - duplicates deleted: 1092 = 1092 - 0: True
+==============================================================================
+Dataset hlth_sha11_hf: Health care expenditure by financing scheme
+  v1 = data/raw/hlth_sha11_hf.json: 1568 cells, 70 empty, flags {'b': 18, 'd': 42, 'p': 44}
+
+[Item 1] Step 1.1: Overall structure - reshape the JSON-stat grid into a tidy table
+    what changed: one row per cell, columns ['freq', 'unit', 'icha11_hf', 'geo', 'time', 'value', 'flag']; empty values and missing flags are empty cells
+    rows or cells affected: 1568 cells -> 1568 rows
+    version: v1 (data/raw/hlth_sha11_hf.json) -> v2 (data/clean/hlth_sha11_hf_v2.csv)
+
+[Item 1] Step 1.2: Overall structure - years covered
+    what changed: checked only: years 2011-2024 (14 years); all years kept; a merge of the two datasets uses only 2011-2023
+    rows or cells affected: 0
+    version: no change, no new version
+
+    check: TOT_HF/PC_CHE has 392 rows, 374 with a value, min 100.0, max 100.0, all equal to 100: True
+
+[Item 1] Step 1.3: Overall structure - series with no information
+    what changed: new column constant_series = True for TOT_HF/PC_CHE (always 100); rows are marked, not deleted
+    rows or cells affected: 392 rows marked True
+    version: v2 (data/clean/hlth_sha11_hf_v2.csv) -> v3 (data/clean/hlth_sha11_hf_v3.csv)
+
+[Item 2] Step 2.1: Type and format - value as a decimal number
+    what changed: old column renamed value_raw (unchanged text from the JSON); new column value (decimal) next to it
+    rows or cells affected: 1498 cells converted, of which 0 were whole numbers; 70 empty cells stay empty
+    version: v3 (data/clean/hlth_sha11_hf_v3.csv) -> v4 (data/clean/hlth_sha11_hf_v4.csv)
+
+[Item 2] Step 2.2: Type and format - year as an integer
+    what changed: new column year (integer) next to the old text column time
+    rows or cells affected: 1568 rows
+    version: v4 (data/clean/hlth_sha11_hf_v4.csv) -> v5 (data/clean/hlth_sha11_hf_v5.csv)
+
+[Item 3] Step 3.1: Measuring conventions - full unit definition
+    what changed: new column unit_label next to unit: {'PC_CHE': 'Percentual share of total current health expenditure (CHE)', 'PPS_HAB': 'Purchasing power standard (PPS) per inhabitant'}
+    rows or cells affected: 1568 rows
+    version: v5 (data/clean/hlth_sha11_hf_v5.csv) -> v6 (data/clean/hlth_sha11_hf_v6.csv)
+
+[Item 3] Step 3.2: Measuring conventions - flags b, d and p
+    what changed: checked only: flags kept in column flag; count by letter {'b': 18, 'd': 42, 'p': 44}; by flag and series {('b', 'HF3', 'PC_CHE'): 6, ('b', 'HF3', 'PPS_HAB'): 6, ('b', 'TOT_HF', 'PC_CHE'): 3, ('b', 'TOT_HF', 'PPS_HAB'): 3, ('d', 'HF3', 'PC_CHE'): 21, ('d', 'HF3', 'PPS_HAB'): 21, ('p', 'HF3', 'PC_CHE'): 12, ('p', 'HF3', 'PPS_HAB'): 12, ('p', 'TOT_HF', 'PC_CHE'): 10, ('p', 'TOT_HF', 'PPS_HAB'): 10}
+    rows or cells affected: 0 changed (104 flagged cells)
+    version: no change, no new version
+    flag b in HF3/PC_CHE: {'BG': [2013], 'CY': [2015], 'LU': [2012, 2019], 'NL': [2021], 'SK': [2015]}
+    flag b in HF3/PPS_HAB: {'BG': [2013], 'CY': [2015], 'LU': [2012, 2019], 'NL': [2021], 'SK': [2015]}
+    flag b in TOT_HF/PC_CHE: {'FI': [2015], 'LU': [2012], 'NL': [2021]}
+    flag b in TOT_HF/PPS_HAB: {'FI': [2015], 'LU': [2012], 'NL': [2021]}
+    flag d in HF3/PC_CHE: {'AT': [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], 'CY': [2011, 2012, 2013, 2014, 2022, 2023, 2024]}
+    flag d in HF3/PPS_HAB: {'AT': [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], 'CY': [2011, 2012, 2013, 2014, 2022, 2023, 2024]}
+    flag p in HF3/PC_CHE: {'ES': [2022], 'FI': [2021, 2022, 2023, 2024], 'HR': [2022], 'MT': [2020, 2021, 2023, 2024], 'PL': [2020, 2021]}
+    flag p in HF3/PPS_HAB: {'ES': [2022], 'FI': [2021, 2022, 2023, 2024], 'HR': [2022], 'MT': [2020, 2021, 2023, 2024], 'PL': [2020, 2021]}
+    flag p in TOT_HF/PC_CHE: {'FI': [2021, 2022, 2023, 2024], 'MT': [2020, 2021, 2023, 2024], 'PL': [2020, 2021]}
+    flag p in TOT_HF/PPS_HAB: {'FI': [2021, 2022, 2023, 2024], 'MT': [2020, 2021, 2023, 2024], 'PL': [2020, 2021]}
+
+[Item 3] Step 3.3: Measuring conventions - COVID-19 period
+    what changed: new column period next to year: pre_covid 2011-2019, covid 2020-2022, post_covid 2023 and later
+    rows or cells affected: 1568 rows: {'pre_covid': 1008, 'covid': 336, 'post_covid': 224}
+    version: v6 (data/clean/hlth_sha11_hf_v6.csv) -> v7 (data/clean/hlth_sha11_hf_v7.csv)
+
+[Item 3] Step 3.4: Measuring conventions - TRT + PRVT compared with TOTAL
+    what changed: not applicable to this dataset
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 4] Step 4.1: NULL values - one form for empty values
+    what changed: checked only: every empty value is an empty cell in value_raw and value: True; text markers instead of a number: 0; empty cells with a flag: 0
+    rows or cells affected: 0 changed; 70 empty cells kept empty (not filled, not zero)
+    version: no change, no new version
+    empty cells by year: {2011: 34, 2012: 24, 2013: 12}
+    empty cells by geo: {'EU27_2020': 12, 'MT': 12, 'SI': 12, 'HR': 8, 'LV': 8, 'PL': 8, 'IT': 4, 'SK': 4, 'EL': 2}
+    empty cells by series: {('HF3', 'PC_CHE'): 18, ('HF3', 'PPS_HAB'): 17, ('TOT_HF', 'PC_CHE'): 18, ('TOT_HF', 'PPS_HAB'): 17}
+    empty cells by geo and year: {('EL', 2011): 2, ('EU27_2020', 2011): 4, ('EU27_2020', 2012): 4, ('EU27_2020', 2013): 4, ('HR', 2011): 4, ('HR', 2012): 4, ('IT', 2011): 4, ('LV', 2011): 4, ('LV', 2012): 4, ('MT', 2011): 4, ('MT', 2012): 4, ('MT', 2013): 4, ('PL', 2011): 4, ('PL', 2012): 4, ('SI', 2011): 4, ('SI', 2012): 4, ('SI', 2013): 4, ('SK', 2011): 4}
+
+[Item 4] Step 4.2: NULL values - zero values
+    what changed: checked only: zero values by series {'HF3/PC_CHE': 0, 'HF3/PPS_HAB': 0, 'TOT_HF/PC_CHE': 0, 'TOT_HF/PPS_HAB': 0}
+    rows or cells affected: 0 changed; 0 zero values in total
+    version: no change, no new version
+
+[Item 4] Step 4.3: NULL values - units that do not match (one unit empty, the other not)
+    what changed: checked only, nothing computed from the other unit: ["EL 2011 HF3: empty in ['PC_CHE']", "EL 2011 TOT_HF: empty in ['PC_CHE']"]
+    rows or cells affected: 0 changed; 2 geo-year-scheme combinations
+    version: no change, no new version
+
+[Item 5] Step 5.1: Multiple values in one cell
+    what changed: checked only: values that are not one number: 0; flags that are not one letter: 0
+    rows or cells affected: 0 changed (1498 values checked)
+    version: no change, no new version
+
+[Item 6] Step 6.1: Spelling, wording and capitalisation - short chart labels
+    what changed: new columns geo_name (next to geo; EU27_2020 -> 'EU-27', countries keep the Eurostat name) and unit_short (next to unit_label): {'PC_CHE': '% of current health expenditure', 'PPS_HAB': 'PPS per inhabitant'}
+    rows or cells affected: 1568 rows x 2 new cells
+    version: v7 (data/clean/hlth_sha11_hf_v7.csv) -> v8 (data/clean/hlth_sha11_hf_v8.csv)
+
+[Item 7] Step 7.1: Disambiguation - mark the EU aggregate
+    what changed: new column is_aggregate (True for EU27_2020); no row deleted
+    rows or cells affected: 56 rows marked True, 1512 False
+    version: v8 (data/clean/hlth_sha11_hf_v8.csv) -> v9 (data/clean/hlth_sha11_hf_v9.csv)
+
+[Item 7] Step 7.2: Disambiguation - ISO 3166-1 country code
+    what changed: new column iso2 next to geo (EL -> GR; EU27_2020 has no ISO code and stays empty)
+    rows or cells affected: 56 rows where iso2 differs from geo; 56 empty (EU27_2020)
+    version: v9 (data/clean/hlth_sha11_hf_v9.csv) -> v10 (data/clean/hlth_sha11_hf_v10.csv)
+
+[Item 7] Step 7.3: Disambiguation - clear name for the mortality type
+    what changed: not applicable to this dataset
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 7] Step 7.4: Disambiguation - drop the constant column icd10
+    what changed: not applicable to this dataset
+    rows or cells affected: 0
+    version: no change, no new version
+
+[Item 8] Step 8.1: Duplicates
+    what changed: checked only: 0 duplicated keys on ['freq', 'unit', 'icha11_hf', 'geo', 'time'] (0 extra rows); pairs not identical in every column: 0; nothing deleted
+    rows or cells affected: 0 rows deleted
+    version: no change, no new version
+
+  final: data/clean/hlth_sha11_hf_clean.csv = copy of v10 (data/clean/hlth_sha11_hf_v10.csv)
+  columns (16): ['freq', 'unit', 'unit_label', 'unit_short', 'icha11_hf', 'geo', 'iso2', 'geo_name', 'is_aggregate', 'time', 'year', 'period', 'value_raw', 'value', 'flag', 'constant_series']
+  before (v1): 1568 cells, 70 empty, flags {'b': 18, 'd': 42, 'p': 44} (104 flagged)
+  after (final): 1568 rows, 70 empty, flags {'b': 18, 'd': 42, 'p': 44} (104 flagged), 0 zero values
+  rows = cells - duplicates deleted: 1568 = 1568 - 0: True

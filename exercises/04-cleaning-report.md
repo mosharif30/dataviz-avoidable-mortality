@@ -40,10 +40,66 @@ The table follows the eight items of the course checklist, in order.
 
 ## 2. Cleaning log
 
+Script: `src/clean.py`. Every number below comes from its run; the full output is in `logs/clean_output.txt`. v1 is the raw JSON file in `data/raw`; every step that changed something wrote a new file `data/clean/<dataset>_vN.csv`, and no earlier version was deleted. "cd" = `hlth_cd_apr`, "hf" = `hlth_sha11_hf`. A step that only checked something wrote no new version.
+
 | Step | What changed | Rows or cells affected | File version (before → after) |
 |------|--------------|------------------------|-------------------------------|
-| | | | |
+| 1.1 Overall structure: reshape | JSON-stat grid reshaped into one row per cell, with columns for the codes, `value` and `flag`; empty values and missing flags are empty cells | cd: 1,092 cells → 1,092 rows; hf: 1,568 cells → 1,568 rows | cd: v1 (`data/raw/hlth_cd_apr.json`) → v2; hf: v1 (`data/raw/hlth_sha11_hf.json`) → v2 |
+| 1.2 Overall structure: years | Checked only: cd 2011–2023 (13 years), hf 2011–2024 (14 years); all years kept; a merge uses only 2011–2023 | 0 | no new version |
+| 1.3 Overall structure: series with no information | hf: new column `constant_series`, True for TOT_HF/PC_CHE (374 values, minimum 100.0, maximum 100.0). The rows are marked, not deleted (decision D6). cd: not applicable | hf: 392 rows marked True | hf: v2 → v3 |
+| 2.1 Type and format: value | Old column renamed `value_raw` (unchanged text from the JSON); new decimal column `value` next to it | cd: 1,092 cells converted, 19 of them whole numbers; hf: 1,498 converted, 0 whole numbers, 70 empty cells stay empty | cd: v2 → v3; hf: v3 → v4 |
+| 2.2 Type and format: year | New integer column `year` next to the old text column `time` | cd: 1,092 rows; hf: 1,568 rows | cd: v3 → v4; hf: v4 → v5 |
+| 3.1 Measuring conventions: unit | New column `unit_label` next to `unit`. cd: RT = "Age-standardised death rate per 100 000 inhabitants, deaths at ages 0-74"; hf: the Eurostat unit labels | cd: 1,092 rows; hf: 1,568 rows | cd: v4 → v5; hf: v5 → v6 |
+| 3.2 Measuring conventions: flags | Checked only: flags kept in `flag`. cd: 0 flags; hf: b 18, d 42, p 44 (104 cells) | 0 | no new version |
+| 3.3 Measuring conventions: COVID-19 period | New column `period` next to `year`: `pre_covid` 2011–2019, `covid` 2020–2022, `post_covid` 2023 and later (decision D7) | cd: 756 / 252 / 84 rows; hf: 1,008 / 336 / 224 rows | cd: v5 → v6; hf: v6 → v7 |
+| 3.4 Measuring conventions: TRT + PRVT = TOTAL | cd, checked only, no correction: of 364 country-years, 268 differ by 0.00, 46 by −0.01, 50 by +0.01. hf: not applicable | 0 | no new version |
+| 4.1 NULL values: one form | Checked only: every empty value is an empty cell in `value_raw` and `value`; 0 text markers; 0 empty cells with a flag | 0 changed; cd: 0 empty, hf: 70 empty, kept empty | no new version |
+| 4.2 NULL values: zeros | Checked only: zero values in every series (cd: PRVT, TOTAL, TRT; hf: HF3/PC_CHE, HF3/PPS_HAB, TOT_HF/PC_CHE, TOT_HF/PPS_HAB) | 0 zero values in each series | no new version |
+| 4.3 NULL values: units that do not match | hf, checked only: EL 2011 is empty in PC_CHE for HF3 and for TOT_HF but has PPS_HAB; nothing computed. cd: not applicable | 0 changed; 2 geo-year-scheme combinations | no new version |
+| 5.1 Multiple values in one cell | Checked only: values that are not one number: 0; flags that are not one letter: 0 | 0 changed (cd: 1,092 values; hf: 1,498 values checked) | no new version |
+| 6.1 Spelling, wording, capitalisation | New columns `geo_name` (next to `geo`; EU27_2020 → "EU-27", countries keep the Eurostat name) and `unit_short` (next to `unit_label`: "deaths per 100 000 (age-std., 0-74)", "% of current health expenditure", "PPS per inhabitant") | cd: 1,092 rows × 2 cells; hf: 1,568 rows × 2 cells | cd: v6 → v7; hf: v7 → v8 |
+| 7.1 Disambiguation: EU aggregate | New column `is_aggregate`, True for EU27_2020; no row deleted | cd: 39 True, 1,053 False; hf: 56 True, 1,512 False | cd: v7 → v8; hf: v8 → v9 |
+| 7.2 Disambiguation: ISO code | New column `iso2` next to `geo`: EL → GR; EU27_2020 has no ISO code and stays empty | cd: 39 rows differ from `geo`, 39 empty; hf: 56 differ, 56 empty | cd: v8 → v9; hf: v9 → v10 |
+| 7.3 Disambiguation: mortality type | cd: new column `mortality_type` next to the old column `mortalit` (same codes). hf: not applicable | cd: 1,092 rows | cd: v9 → v10 |
+| 7.4 Disambiguation: constant `icd10` | cd: column `icd10` removed; it is TOTAL (all causes of death) in every row and stays in v2–v10. hf: not applicable | cd: 1,092 cells (1 column) | cd: v10 → v11 |
+| 8.1 Duplicates | Checked only: 0 duplicated keys (cd on freq, mortalit, sex, unit, geo, time; hf on freq, unit, icha11_hf, geo, time); 0 pairs that differ; nothing deleted | 0 rows deleted | no new version |
+| Final files | Copy of the last version | cd: 1,092 rows; hf: 1,568 rows | cd: v11 → `hlth_cd_apr_clean.csv`; hf: v10 → `hlth_sha11_hf_clean.csv` |
+
+**Change from the plan (decision D6).** The plan in Section 1 said to drop the series TOT_HF/PC_CHE. The rows were kept and marked in `constant_series` instead, so that no row except an identical duplicate is deleted and the final file still has one row per raw cell (checked by `tests/test_clean.py`). An analysis leaves out the rows where `constant_series` is True.
+
+**Tests.** `tests/test_clean.py` parses the raw JSON on its own and checks, for each dataset: rows in the final file = cells in the raw file − identical duplicates (0); every empty raw cell is still empty and there are as many zeros as in the raw file (0); 5 random values (seed 20261220) and their flags equal the same cell in the raw file. All 19 tests of the repo pass.
 
 ## 3. Before and after
 
-## 4. Limits
+| Dataset | File (before) | Rows or cells before | Empty before | Flags before | File (after) | Rows after | Empty after | Flags after |
+|---------|---------------|----------------------|--------------|--------------|--------------|------------|-------------|-------------|
+| `hlth_cd_apr` | `data/raw/hlth_cd_apr.json` | 1,092 cells | 0 | 0 | `data/clean/hlth_cd_apr_clean.csv` | 1,092 | 0 | 0 |
+| `hlth_sha11_hf` | `data/raw/hlth_sha11_hf.json` | 1,568 cells | 70 | 104 (b 18, d 42, p 44) | `data/clean/hlth_sha11_hf_clean.csv` | 1,568 | 70 | 104 (b 18, d 42, p 44) |
+
+Zero values: 0 before and 0 after, in both datasets. Columns: `hlth_cd_apr` went from 7 codes + value + flag (v2) to 17 columns; `hlth_sha11_hf` from 5 codes + value + flag (v2) to 16 columns. The intermediate versions are `data/clean/hlth_cd_apr_v2.csv` to `_v11.csv` and `data/clean/hlth_sha11_hf_v2.csv` to `_v10.csv`.
+
+## 4. Limits of your data
+
+**No empty value was filled with an estimate:** the 70 empty cells of `hlth_sha11_hf` are still empty in the final file (decision D5).
+
+**Biases and inaccuracies.**
+- The data is at country level: 27 countries and one EU aggregate. It says nothing about individuals, and an association between countries does not hold for the people inside them. With 27 countries per year, any association is weak evidence.
+- The mortality values are rounded to 2 decimals, so TRT + PRVT differs from TOTAL by ±0.01 in 96 of 364 country-years (46 by −0.01, 50 by +0.01). The published values are used without correction.
+- TOT_HF/PC_CHE is 100.0 in all 374 cells that have a value, so it carries no information (marked in `constant_series`).
+- EU27_2020 is an aggregate, not a 28th country; it is marked in `is_aggregate` (39 rows in `hlth_cd_apr`, 56 in `hlth_sha11_hf`).
+
+**Method changes.**
+- Flag `d` (definition differs, see metadata): 42 cells of `hlth_sha11_hf`, only in HF3 (21 in PC_CHE, 21 in PPS_HAB); by the output of step 3.2 these are AT in 2011–2024 and CY in 2011–2014 and 2022–2024. HF3 for these two countries may not be comparable with the others. The SHA metadata gives the details only in a spreadsheet annex per country ("AT_2026 Methodological Information", "CY_2026 Methodological Information"), which we could not read as text, so the reason for the difference is not reported here.
+- Flag `b` (break in time series): 18 cells of `hlth_sha11_hf` (HF3: 6 per unit; TOT_HF: 3 per unit), in BG 2013, CY 2015, LU 2012 and 2019, NL 2021, SK 2015 (HF3) and FI 2015, LU 2012, NL 2021 (TOT_HF). A jump at a break year may come from the change of method.
+- `hlth_sha11_hf`, metadata https://ec.europa.eu/eurostat/cache/metadata/en/hlth_sha11_esms.htm: "According to the Regulation, the first mandatory transmission was for the reference year 2014." and "Historical data, subject to gentleman's agreement, was also reported by many countries." (3.8 Coverage - Time); "EU aggregates are available from reference year 2014 and for subsequent years when all EU Member States data is disseminated." (4 Unit of measure); "In general, methodological improvements apply to the total time span for most countries," (17.1 Data revision - policy). This fits the pattern in the data: all 70 empty cells are in 2011–2013, including EU27_2020 in all three years.
+- `hlth_cd_apr`, metadata https://ec.europa.eu/eurostat/cache/metadata/en/hlth_cdeath_sims.htm: "The original shortlist of ICD codes for preventable and treatable causes of death was revised in 2018 and 2019." (3.4 Statistical concepts and definitions); "the time series is comparable from 2011 onwards." (15.2.1); "In the Netherlands, a break in the series can be found in 2013," "because the automated coding system 'Iris' was implemented in 2013." and "Sweden has made small changes in cause of death certificate in from June 2015." (15.2.1). These breaks have no flag in our data (0 flags in `hlth_cd_apr`).
+
+**Provisional values (`p`).** 44 cells of `hlth_sha11_hf` are provisional (HF3: 12 per unit; TOT_HF: 10 per unit): FI 2021–2024, MT 2020, 2021, 2023, 2024 and PL 2020–2021 in both schemes, ES 2022 and HR 2022 in HF3 only (step 3.2 output). Eurostat may revise them; the data was downloaded on 2026-12-19 (`data/raw/MANIFEST.csv`).
+
+**What is missing.**
+- `hlth_cd_apr`: no empty cell, but no year 2024 (data ends in 2023).
+- `hlth_sha11_hf`: 70 empty cells, all in 2011–2013 (2011: 34, 2012: 24, 2013: 12). By geo and year: EU27_2020 2011–2013; MT 2011–2013; SI 2011–2013; HR 2011–2012; LV 2011–2012; PL 2011–2012; IT 2011; SK 2011 (4 cells each, all series); EL 2011 (2 cells, PC_CHE only). From 2014 every country has a value in every series.
+
+**Age definition.** Treatable and preventable mortality count only deaths under 75 (ages 0–74), age-standardised per 100 000 inhabitants (annex Table 1, link below). Deaths at 75 and over are not in these rates.
+
+**COVID-19.** From 2020, COVID-19 deaths (U07.1–U07.2) are counted only as preventable, not as treatable. The metadata (https://ec.europa.eu/eurostat/cache/metadata/en/hlth_cdeath_sims.htm, Section 3.2) says: "Besides minor code updates during the years, the shortlist has been updated in 2020 to include the relevant codes for COVID-19." The annex https://ec.europa.eu/eurostat/cache/metadata/Annexes/hlth_cdeath_sims_an_5.pdf, Table 1, marks COVID-19 only in the preventable column. So PRVT and TOTAL include COVID-19 deaths from 2020, and TRT does not. The `period` column uses 2020–2022 as the COVID years (decision D7); the Section 1 assumption for Q4 (2020–2021) is replaced by this.
