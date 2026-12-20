@@ -8,12 +8,14 @@ Checks, on the PDF (and on the .pptx next to it for the font sizes):
   3. the cover has the title, name, student ID, e-mail, repository link and licence line
   4. one repository link, the same everywhere (text and link targets)
   5. each source has its licence, terms of use with a link, and the written-permission line
-  6. each chart has a title, a Data/licence/tool line, a text and its limits; at least two
-     different tools appear in the chart lines; each chart has an image with alternative text
+  6. each chart has a title, a Data/licence/tool line, a text and its limits (the text may go
+     on to a continuation slide); at least two different tools appear in the chart lines;
+     each chart has an image with alternative text, at least 60% of the page width
   7. each finding and each chart says which question it answers; section 7 answers Q1-Q4
   8. section 8 links every mandatory exercise (1, 4, 7, 11)
-  9. the slides are numbered; no text under 12 pt in the .pptx
- 10. the number of pages, with and without the appendices
+  9. the slides are numbered; no text under 12 pt in the .pptx (10 pt in the Appendix A table)
+ 10. Appendix A is at most two pages ("about one page, up to about eight rows")
+ 11. the number of pages, with and without the appendices
 
 What code cannot check (that the text is readable and nothing goes out of its box, that
 the links open) is checked by looking at the pages, and with --links by opening the links.
@@ -159,24 +161,44 @@ def main():
     check("each source: licence, terms of use, written permission", ok and "copyright-notice" in src,
           "%d sources" % n_src)
 
-    # 6. charts
-    chart_pages = [(i, p) for i, (p, h) in enumerate(zip(pages, heads)) if h.startswith("6 ·")]
-    tools, problems = [], []
-    for i, p in chart_pages:
-        t = flat(p)
-        n = re.search(r"Chart (\d)", t)
+    # 6. charts: the first slide of each chart has the image and the Data line; the text
+    # (answer, what to see, limits) may go on to a "continued" slide of the same chart
+    page_w = float(reader.pages[0].mediabox.width)
+    charts = {}
+    for i, p in enumerate(pages):
+        m = re.search(r"Section 6 · Chart (\d)( · continued)?", flat(p))
+        if m and heads[i].startswith("6 ·"):
+            charts.setdefault(int(m.group(1)), []).append((i, bool(m.group(2))))
+    tools, problems, widths = [], [], []
+    for n, plist in sorted(charts.items()):
+        first = next(i for i, cont in plist if not cont)
+        t = flat(pages[first])
+        both = flat(" ".join(pages[i] for i, _ in plist))
         m = re.search(r"Data: .+?\. Chart made with (?:Python, )?([A-Za-z][\w-]*)", t)
         if not m:
-            problems.append("page %d: no Data/licence/tool line" % (i + 1))
+            problems.append("chart %d: no Data/licence/tool line on its slide" % n)
         else:
             tools.append(m.group(1))
         for key in ("Answers: Q", "What to see:", "Limits:"):
-            if key not in t:
-                problems.append("page %d: no '%s'" % (i + 1, key))
-        if not reader.pages[i].images:
-            problems.append("page %d: no image" % (i + 1))
-    check("each chart: Data/licence/tool line, answer, text, limits, image", not problems and len(chart_pages) == 4,
-          "%d chart slides%s" % (len(chart_pages), ("; " + "; ".join(problems)) if problems else ""))
+            if key not in both:
+                problems.append("chart %d: no '%s'" % (n, key))
+        drawn = []
+
+        def before(op, args, cm, tm, drawn=drawn, page=reader.pages[first]):
+            if op == b"Do":
+                xo = page["/Resources"]["/XObject"][args[0]].get_object()
+                if xo.get("/Subtype") == "/Image":
+                    drawn.append((cm[0] ** 2 + cm[1] ** 2) ** 0.5)
+        reader.pages[first].extract_text(visitor_operand_before=before)
+        if not drawn:
+            problems.append("chart %d: no image" % n)
+        else:
+            widths.append(max(drawn) / page_w)
+    check("each chart: Data/licence/tool line, answer, text, limits, image", not problems and len(charts) == 4,
+          "%d charts on %d slides%s" % (len(charts), sum(len(v) for v in charts.values()),
+                                        ("; " + "; ".join(problems)) if problems else ""))
+    check("each chart image is at least 60% of the page width", len(widths) == 4 and min(widths) >= 0.6,
+          ", ".join("chart %d: %.1f%%" % (n, w * 100) for n, w in zip(sorted(charts), widths)))
     check("at least two different tools in the chart lines", len(set(tools)) >= 2, ", ".join(tools))
     alts = [flat(a) for a in alt_texts(reader) if a.strip()]
     md = (ROOT / "report" / "figures" / "final" / "alt_texts.md").read_text()
@@ -204,12 +226,24 @@ def main():
           "Slide 1 to Slide %d" % len(pages))
     pptx = args.pdf.with_suffix(".pptx")
     if pptx.exists():
-        sizes = [int(el.get("sz")) / 100 for s in Presentation(str(pptx)).slides
-                 for el in s._element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}rPr")
-                 if el.get("sz")]
-        check("no text under 12 pt (in %s)" % pptx.name, min(sizes) >= 12, "smallest %.0f pt" % min(sizes))
+        A_ = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+        sizes = [(int(el.get("sz")) / 100, any(a.tag == A_ + "tbl" for a in el.iterancestors()), n)
+                 for n, s in enumerate(Presentation(str(pptx)).slides)
+                 for el in s._element.iter(A_ + "rPr") if el.get("sz")]
+        appendix = {i for i, h in enumerate(heads) if h.startswith("A ·")}
+        low = [(sz, n + 1) for sz, in_tbl, n in sizes
+               if sz < 12 and not (in_tbl and n in appendix and sz >= 10)]
+        smallest_text = min(sz for sz, in_tbl, n in sizes if not in_tbl or n not in appendix)
+        smallest_tab = min([sz for sz, in_tbl, n in sizes if in_tbl and n in appendix] or [0])
+        check("no text under 12 pt, Appendix A table not under 10 pt (in %s)" % pptx.name, not low,
+              "smallest %.1f pt; Appendix A table %.1f pt%s" % (smallest_text, smallest_tab,
+                                                              ("; too small: %s" % low[:5]) if low else ""))
 
-    # 10. pages
+    # 10. Appendix A length
+    n_app = sum(1 for h in heads if h.startswith("A ·"))
+    check("Appendix A is at most two pages", n_app <= 2, "%d page%s" % (n_app, "" if n_app == 1 else "s"))
+
+    # 11. pages
     body = next(i for i, h in enumerate(heads) if h.startswith("A ·"))
     print("INFO  pages: %d in all, %d without the appendices (Appendix A: %d)" % (len(pages), body, len(pages) - body))
 

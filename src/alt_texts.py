@@ -36,8 +36,8 @@ def chart1():
     gap = read("q2_treatable_gap_2023.csv").set_index("measure")
     hi, lo, eu = gap.loc["highest"], gap.loc["lowest"], gap.loc["eu27_2020", "value"]
     above = int((rank["difference_from_eu27"] > 0).sum())
-    alt = ("Horizontal bar chart of treatable mortality (%s) in the 27 EU countries in 2023, sorted "
-           "from %s (%.1f) to %s (%.1f); %s's rate is %.1f times %s's. %d of the 27 countries are above "
+    alt = ("Column chart of treatable mortality (%s) in the 27 EU countries in 2023, sorted "
+           "from %s (%.1f) on the left to %s (%.1f) on the right; %s's rate is %.1f times %s's. %d of the 27 countries are above "
            "the EU-27 rate of %.1f, shown as a dashed line."
            % (RATE, hi["geo_name"], hi["value"], lo["geo_name"], lo["value"], hi["geo_name"],
               gap.loc["ratio_highest_to_lowest", "value"], lo["geo_name"], above, eu))

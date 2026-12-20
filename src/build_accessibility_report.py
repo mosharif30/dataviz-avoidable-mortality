@@ -37,7 +37,7 @@ g3 = ct.lightest_grey_for(3.0)
 
 changes = {
  1: ("No colour was changed. Three pairs are below 3:1 and were kept on purpose:\n\n"
-     f"- The grey bars on white ({r(C.GREY, ct.WHITE)}): the value of every bar is written next to it in dark text "
+     f"- The grey bars on white ({r(C.GREY, ct.WHITE)}): the value of every bar is written above it in dark text "
      f"({r(C.TEXT, ct.WHITE)}), so the bar is not the only way to read the value.\n"
      f"- RO against the grey bars ({r(C.VERMILLION, C.GREY)}) and LU against the grey bars ({r(C.BLUE, C.GREY)}): "
      "RO and LU are also marked by a bold country code and a bold value, and the note names them. The bars are separated by white gaps, so each bar's edge is against white.\n\n"

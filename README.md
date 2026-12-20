@@ -40,11 +40,11 @@ python -m pip install -r requirements.txt
 python src/clean.py | tee logs/clean_output.txt   # clean data/raw -> data/clean (Exercise 4)
 python src/analysis.py | tee logs/analysis_output.txt   # merge data/clean and compute Q1-Q4 -> data/analysis
 python src/charts.py | tee logs/charts_output.txt       # test charts for Q1-Q4 (matplotlib and Altair) -> report/figures (Exercise 7)
-mkdir -p report/figures/final                            # the chosen versions (Exercise 7, see exercises/07-log-of-tests.md)
-cp report/figures/tests/chart1_matplotlib.png report/figures/final/chart1.png
-cp report/figures/tests/chart2_altair.png report/figures/final/chart2.png
-cp report/figures/tests/chart3_altair.png report/figures/final/chart3.png
-cp report/figures/tests/chart4_matplotlib_axis80.png report/figures/final/chart4.png
+mkdir -p report/figures/final                            # the chosen versions, landscape (Exercise 7 and decision D15)
+cp report/figures/tests/chart1_matplotlib_landscape.png report/figures/final/chart1.png
+cp report/figures/tests/chart2_altair_landscape.png report/figures/final/chart2.png
+cp report/figures/tests/chart3_altair_landscape.png report/figures/final/chart3.png
+cp report/figures/tests/chart4_matplotlib_axis80_landscape.png report/figures/final/chart4.png
 python src/contrast.py | tee logs/contrast_output.txt         # WCAG contrast of the colour pairs (Exercise 11)
 python src/colourblind.py | tee logs/colourblind_output.txt   # colour-blind simulations and checks -> exercises/11-accessibility
 python src/alt_texts.py | tee logs/alt_texts_output.txt       # alternative texts -> report/figures/final/alt_texts.md
@@ -77,3 +77,11 @@ Open places stay on the slides after a red "DRAFT:" label; their list is at the 
 ## AI usage
 
 AI usage is logged automatically, one file per session, in `ai-usage/sessions/`.
+The hook (`.claude/hooks/ai_usage_log.py`) replaces the home folder with `~`, e-mail addresses and secrets with `[redacted]`, and the part before the @ of the git `user.email` with `[email-user]`. To hide the part before the @ of another address too (for example the Claude account's), add it once outside the repository, then rebuild and check all session files:
+
+```bash
+git config --global --add ai-usage.redact-email ADDRESS
+python src/rebuild_session_logs.py | tee logs/rebuild_session_logs_output.txt   # counts of addresses, parts before the @, home paths (all 0) and prompts
+```
+
+The table in `ai-usage/AI_LOG.md` is the full record; its short version is the one copied into Appendix A of the PDF (decision D16).

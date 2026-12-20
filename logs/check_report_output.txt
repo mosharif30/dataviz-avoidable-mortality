@@ -4,22 +4,24 @@ PASS  every section has its title: 11 of 11
 PASS  Appendix A is there
 PASS  no Appendix B
 PASS  no DELETE BEFORE UPLOAD
-PASS  no template [brackets] left: 17 open places after a DRAFT label or withheld in the public copy, 1 mentions of the label
+PASS  no template [brackets] left: 17 open places after a DRAFT label or withheld in the public copy, 0 mentions of the label
 PASS  every unbracketed TO FILL BY STUDENT has a DRAFT label
-      DRAFT labels in the PDF: 36
+      DRAFT labels in the PDF: 24
 PASS  cover fields: all 6
       cover: Student ID and e-mail withheld in this copy: yes (2)
-PASS  one repository link, the same everywhere: 38 link targets on github.com, all under https://github.com/mosharif30/dataviz-avoidable-mortality; 7 mentions in the text
+PASS  one repository link, the same everywhere: 18 link targets on github.com, all under https://github.com/mosharif30/dataviz-avoidable-mortality; 8 mentions in the text
 PASS  the cover gives that link
 PASS  each source: licence, terms of use, written permission: 2 sources
-PASS  each chart: Data/licence/tool line, answer, text, limits, image: 4 chart slides
+PASS  each chart: Data/licence/tool line, answer, text, limits, image: 4 charts on 8 slides
+PASS  each chart image is at least 60% of the page width: chart 1: 62.2%, chart 2: 62.2%, chart 3: 62.2%, chart 4: 62.2%
 PASS  at least two different tools in the chart lines: matplotlib, Altair, Altair, matplotlib
 PASS  each chart image has its alternative text in the tagged PDF: 4 of 4 texts of alt_texts.md found as /Alt; 5 images with /Alt (4 charts + the cover image)
 PASS  each finding says which question it answers: 5 findings
 PASS  section 7 answers Q1-Q4
 PASS  section 8 links every mandatory exercise: 4 of 4
-PASS  slides are numbered: Slide 1 to Slide 30
-PASS  no text under 12 pt (in project_work_draft.pptx): smallest 12 pt
-INFO  pages: 30 in all, 23 without the appendices (Appendix A: 7)
+PASS  slides are numbered: Slide 1 to Slide 28
+PASS  no text under 12 pt, Appendix A table not under 10 pt (in project_work_draft.pptx): smallest 12.0 pt; Appendix A table 10.0 pt
+PASS  Appendix A is at most two pages: 1 page
+INFO  pages: 28 in all, 27 without the appendices (Appendix A: 1)
 PASS  every link opens (HTTP 200): 14 links
-20 of 20 checks passed
+22 of 22 checks passed

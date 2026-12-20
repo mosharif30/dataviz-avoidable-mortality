@@ -9,7 +9,7 @@ Value on each bar, on its white box (10 pt)    text    #222222    #FFFFFF  15.91
            Label 'EU-27: 86.8' (10 pt bold)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                              
                Highlighted bar RO (highest) graphic    #D55E00    #FFFFFF   3.87        3.0   pass                                                                              
                 Highlighted bar LU (lowest) graphic    #0072B2    #FFFFFF   5.19        3.0   pass                                                                              
-                                 Other bars graphic    #BBBBBB    #FFFFFF   1.92        3.0   FAIL                    kept: the value is written next to every bar, in dark text
+                                 Other bars graphic    #BBBBBB    #FFFFFF   1.92        3.0   FAIL                      kept: the value is written above every bar, in dark text
       RO bar against the next grey bar (LV) graphic    #D55E00    #BBBBBB   2.01        3.0   FAIL kept: RO is also bold and named in the note; bars are separated by white gaps
       LU bar against the next grey bar (SE) graphic    #0072B2    #BBBBBB   2.70        3.0   FAIL kept: LU is also bold and named in the note; bars are separated by white gaps
                  EU-27 dashed line on white graphic    #222222    #FFFFFF  15.91        3.0   pass                                                                              

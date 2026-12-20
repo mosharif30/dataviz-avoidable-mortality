@@ -68,7 +68,7 @@ def pairs():
         ("Highlighted bar RO (highest)", "graphic", C.VERMILLION, WHITE),
         ("Highlighted bar LU (lowest)", "graphic", C.BLUE, WHITE),
         ("Other bars", "graphic", C.GREY, WHITE,
-         "kept: the value is written next to every bar, in dark text"),
+         "kept: the value is written above every bar, in dark text"),
         ("RO bar against the next grey bar (LV)", "graphic", C.VERMILLION, C.GREY,
          "kept: RO is also bold and named in the note; bars are separated by white gaps"),
         ("LU bar against the next grey bar (SE)", "graphic", C.BLUE, C.GREY,

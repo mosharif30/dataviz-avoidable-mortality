@@ -12,7 +12,7 @@ Overall: 46 colour pairs, 40 pass, 6 below the threshold. Every text pair passes
 
 ### 1. The chart and its title
 
-![Horizontal bar chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) to Luxembourg (51.7); Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.](../report/figures/final/chart1.png)
+![Column chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) on the left to Luxembourg (51.7) on the right; Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.](../report/figures/final/chart1.png)
 
 Title: **Romania's treatable mortality rate is 3.9 times Luxembourg's**  
 File: [`report/figures/final/chart1.png`](../report/figures/final/chart1.png), made with matplotlib 3.11.2.
@@ -31,7 +31,7 @@ Tool: `src/contrast.py` (WCAG 2.x formula).
 | Label 'EU-27: 86.8' (10 pt bold) | text | `#222222` | `#FFFFFF` | 15.91:1 | 4.5:1 | pass | – |
 | Highlighted bar RO (highest) | graphic | `#D55E00` | `#FFFFFF` | 3.87:1 | 3.0:1 | pass | – |
 | Highlighted bar LU (lowest) | graphic | `#0072B2` | `#FFFFFF` | 5.19:1 | 3.0:1 | pass | – |
-| Other bars | graphic | `#BBBBBB` | `#FFFFFF` | 1.92:1 | 3.0:1 | FAIL | kept: the value is written next to every bar, in dark text |
+| Other bars | graphic | `#BBBBBB` | `#FFFFFF` | 1.92:1 | 3.0:1 | FAIL | kept: the value is written above every bar, in dark text |
 | RO bar against the next grey bar (LV) | graphic | `#D55E00` | `#BBBBBB` | 2.01:1 | 3.0:1 | FAIL | kept: RO is also bold and named in the note; bars are separated by white gaps |
 | LU bar against the next grey bar (SE) | graphic | `#0072B2` | `#BBBBBB` | 2.70:1 | 3.0:1 | FAIL | kept: LU is also bold and named in the note; bars are separated by white gaps |
 | EU-27 dashed line on white | graphic | `#222222` | `#FFFFFF` | 15.91:1 | 3.0:1 | pass | – |
@@ -61,13 +61,13 @@ Colours in this chart: VERMILLION `#D55E00` (red / red-orange, hue 56°); BLUE `
 
 ### 4. Alternative text
 
-**Alternative text.** Horizontal bar chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) to Luxembourg (51.7); Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.
+**Alternative text.** Column chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) on the left to Luxembourg (51.7) on the right; Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.
 
 ### 5. Changes after the check
 
 No colour was changed. Three pairs are below 3:1 and were kept on purpose:
 
-- The grey bars on white (1.92:1): the value of every bar is written next to it in dark text (15.91:1), so the bar is not the only way to read the value.
+- The grey bars on white (1.92:1): the value of every bar is written above it in dark text (15.91:1), so the bar is not the only way to read the value.
 - RO against the grey bars (2.01:1) and LU against the grey bars (2.70:1): RO and LU are also marked by a bold country code and a bold value, and the note names them. The bars are separated by white gaps, so each bar's edge is against white.
 
 A darker grey was checked with `src/contrast.py`. The lightest grey with 3:1 on white is #949494 (3.03:1). With it, the highlighted bars would drop to 1.27:1 (RO) and 1.71:1 (LU) against the other bars, so the highest and lowest countries would stand out less.

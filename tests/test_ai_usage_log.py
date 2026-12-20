@@ -153,3 +153,45 @@ def test_redact_keeps_longer_names_and_ignores_root_home():
     assert hook.redact("/home/sample/x", pats) == "~/x"
     assert hook.home_patterns("/") == []
     assert hook.home_patterns("") == []
+
+
+# --------------------------------------------------------------------------- #
+# Part before the @ of the git e-mail address
+# --------------------------------------------------------------------------- #
+def test_redact_email_user_part_on_its_own():
+    pats = hook.email_user_patterns("sample.user@example.org")
+    text = ("grep -c 'sample.user' f; grep 'sample\\.user' f; grep 'sample\\.use' f; "
+            "mail sample.user@example.org; a sample.username b; xsample.user; tool.user")
+    out = hook.redact(text, home_pats=[], email_user_pats=pats)
+    assert out == ("grep -c '[email-user]' f; grep '[email-user]' f; grep '[email-user]' f; "
+                   "mail [redacted]; a sample.username b; xsample.user; tool.user")
+
+
+def test_email_user_patterns_ignore_short_or_missing():
+    assert hook.email_user_patterns("abc@example.org") == []
+    assert hook.email_user_patterns("") == []
+
+
+def test_redact_hides_the_real_git_email_user_part():
+    email = hook._git_email()
+    if "@" not in email or len(email.split("@")[0]) < 4:
+        pytest.skip("no git user.email with a part before the @ of 4 or more characters")
+    local = email.split("@")[0]
+    text = "cmd '%s' and %s and '%s' and %s." % (local, email, local.replace(".", "\\."), local[:6])
+    out = hook.redact(text, home_pats=[])
+    assert local not in out and local[:6] not in out and email not in out
+    assert out.count("[email-user]") == 3 and out.count("[redacted]") == 1
+
+
+def test_redact_email_user_parts_of_two_addresses():
+    pats = [p for e in ("first.person@example.org", "fperson.second@example.net")
+            for p in hook.email_user_patterns(e)]
+    out = hook.redact("a 'first.person' b fperson\\.second c first.personal", home_pats=[], email_user_pats=pats)
+    assert out == "a '[email-user]' b [email-user] c first.personal"
+
+
+def test_redact_emails_reads_the_config_key(monkeypatch):
+    values = {("user.email",): ["git.person@example.org\n"],
+              ("--get-all", "ai-usage.redact-email"): ["other.person@example.org", "git.person@example.org"]}
+    monkeypatch.setattr(hook, "_git_config", lambda *a: values.get(a, []))
+    assert hook.redact_emails() == ["git.person@example.org", "other.person@example.org"]

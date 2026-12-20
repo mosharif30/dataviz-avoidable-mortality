@@ -11,6 +11,12 @@ in a title, subtitle, label or note is read from data/analysis, not typed in.
 Sizes are set for the final width in the report, 16 cm (6.3 in): text is at
 least 10 pt there. Altair sizes are CSS pixels (96 per inch), so 10 pt = 13.3 px.
 
+Landscape versions (the final charts since 2026-12-20, decision D15) are 8.3 x 4.75 in,
+the size they have on a slide of the report (at least 60% of the slide width): text is
+at least 10 pt at 100% zoom. They are written as report/figures/tests/*_landscape.png:
+chart 1 as columns (27 horizontal bars do not fit in 4.75 in at 10 pt), chart 2 and 3 in
+Altair with the notes to the right of the plot, chart 4 with the y axis from 80.
+
 Usage:
     python src/charts.py              # all four charts
     python src/charts.py --charts 1   # only chart 1 (quick test)
@@ -18,6 +24,7 @@ Usage:
 
 import argparse
 import textwrap
+from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
 
@@ -49,6 +56,8 @@ DPI = 200
 PT = {"title": 13, "subtitle": 11, "text": 10, "note": 10}  # all >= 10 pt
 FONT = "DejaVu Sans"
 WRAP = {"title": 54, "subtitle": 68, "note": 80}  # characters per line at WIDTH_IN
+LAND_W, LAND_H = 8.3, 4.75  # landscape (final) versions, inches: 62% of a 13.33-in slide
+NOTE_COL_W, NOTE_COL_WRAP = 200, 27  # Altair landscape: notes column, px and characters per line
 
 MPL = "matplotlib %s" % version("matplotlib")
 ALT = "Altair %s (vl-convert-python %s)" % (version("altair"), version("vl-convert-python"))
@@ -77,6 +86,19 @@ def lines(text, kind):
     return textwrap.wrap(text, WRAP[kind]) if text else []
 
 
+@contextmanager
+def landscape():
+    """Draw at the landscape width: the same text sizes, more characters per line."""
+    global WIDTH_IN, WRAP
+    old = WIDTH_IN, WRAP
+    WIDTH_IN = LAND_W
+    WRAP = {k: int(v * LAND_W / old[0]) for k, v in old[1].items()}
+    try:
+        yield
+    finally:
+        WIDTH_IN, WRAP = old
+
+
 def codes_note(df):
     """Note for charts that show country codes; the name of EL is read from the data."""
     name = df.loc[df["geo"] == "EL", "geo_name"].iloc[0]
@@ -91,12 +113,16 @@ def source(codes, library):
 # --------------------------------------------------------------------------- #
 # Shared frames: title on top, notes and source line below
 # --------------------------------------------------------------------------- #
-def mpl_figure(spec, plot_height_in, library, left_in=0.75, right_in=0.25, bottom_axis_in=0.55):
-    """Figure with the title and subtitle on top and the notes + source below."""
+def mpl_figure(spec, plot_height_in, library, left_in=0.75, right_in=0.25, bottom_axis_in=0.55,
+               total_height_in=None):
+    """Figure with the title and subtitle on top and the notes + source below.
+    With total_height_in, the plot gets the height that is left."""
     title, subtitle = lines(spec["title"], "title"), lines(spec["subtitle"], "subtitle")
     notes = [l for n in spec["notes"] + [source(spec["codes"], library)] for l in lines(n, "note")]
     top_in = 0.12 + len(title) * 0.24 + len(subtitle) * 0.2 + 0.15
     bottom_in = bottom_axis_in + 0.12 + len(notes) * 0.19 + 0.08
+    if total_height_in:
+        plot_height_in = total_height_in - top_in - bottom_in
     height = top_in + plot_height_in + bottom_in
     fig = plt.figure(figsize=(WIDTH_IN, height), dpi=DPI)
     ax = fig.add_axes([left_in / WIDTH_IN, bottom_in / height,
@@ -126,15 +152,26 @@ def mpl_save(fig, name):
     return path
 
 
-def alt_frame(spec, chart, view_width, library):
-    """Stack the chart and a text block for the notes + source; add the title."""
-    notes = [l for n in spec["notes"] + [source(spec["codes"], library)] for l in lines(n, "note")]
+def alt_frame(spec, chart, view_width, library, notes_right_of=None):
+    """Stack the chart and a text block for the notes + source; add the title.
+    notes_right_of=view height: the notes go in a column to the right of the plot."""
+    if notes_right_of:
+        notes = [l for n in spec["notes"] + [source(spec["codes"], library)]
+                 for l in textwrap.wrap(n, NOTE_COL_WRAP) + [""]][:-1]
+    else:
+        notes = [l for n in spec["notes"] + [source(spec["codes"], library)] for l in lines(n, "note")]
     footer = alt.Chart(pd.DataFrame({"i": range(len(notes)), "line": notes})).mark_text(
         align="left", baseline="top", fontSize=px(PT["note"]), color=DARK_GREY, font=FONT,
     ).encode(
-        x=alt.value(-60), y=alt.Y("i:O", axis=None), text="line:N",
-    ).properties(width=view_width, height=len(notes) * px(PT["note"]) * 1.4)
-    return alt.vconcat(chart, footer, spacing=8).properties(
+        x=alt.value(0 if notes_right_of else -60), y=alt.Y("i:O", axis=None), text="line:N",
+    )
+    if notes_right_of:
+        footer = footer.properties(width=NOTE_COL_W, height=len(notes) * px(PT["note"]) * 1.4)
+        body = alt.hconcat(chart, footer, spacing=20)
+    else:
+        footer = footer.properties(width=view_width, height=len(notes) * px(PT["note"]) * 1.4)
+        body = alt.vconcat(chart, footer, spacing=8)
+    return body.properties(
         title=alt.TitleParams(
             text=lines(spec["title"], "title"), subtitle=lines(spec["subtitle"], "subtitle"),
             anchor="start", fontSize=px(PT["title"]), subtitleFontSize=px(PT["subtitle"]),
@@ -247,9 +284,53 @@ def chart1():
         width=view_w, height=17 * (n + 1))
     a = alt_save(alt_frame(spec, layered, view_w, ALT), "chart1_altair.png")
 
+    with landscape():
+        land, check = chart1_columns(df, spec, colors, eu)
+
     d = write_data(df, "chart1_data.csv")
-    return spec, [m, a, d], {"highest": (hi["geo"], hi["value"]), "lowest": (lo["geo"], lo["value"]),
-                             "ratio": ratio, "eu27_2020": eu}
+    return spec, [m, a, land, d], {"highest": (hi["geo"], hi["value"]), "lowest": (lo["geo"], lo["value"]),
+                                   "ratio": ratio, "eu27_2020": eu, "landscape text check": check}
+
+
+def text_overlaps(fig, ax):
+    """Pairs of texts that overlap in a matplotlib chart (labels, tick labels, axis titles,
+    and the figure's title and notes), and texts that go outside the figure."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    texts = [t for t in ax.texts + ax.get_xticklabels() + ax.get_yticklabels() + fig.texts
+             + [ax.xaxis.label, ax.yaxis.label] if t.get_visible() and t.get_text().strip()]
+    boxes = [(t.get_text().replace("\n", " "), t.get_window_extent(r)) for t in texts]
+    w, h = fig.canvas.get_width_height()
+    over = ["%s / %s" % (a[0], b[0]) for i, a in enumerate(boxes) for b in boxes[i + 1:] if a[1].overlaps(b[1])]
+    out = [t for t, b in boxes if b.x0 < 0 or b.y0 < 0 or b.x1 > w or b.y1 > h]
+    return {"texts": len(boxes), "overlapping pairs": over, "outside the figure": out}
+
+
+def chart1_columns(df, spec, colors, eu):
+    """Chart 1, landscape: one column per country, the value written above each column."""
+    n = len(df)
+    ymax = df["treatable_rate"].max() * 1.24
+    fig, ax = mpl_figure(spec, None, MPL, left_in=0.95, right_in=0.15, bottom_axis_in=0.3,
+                         total_height_in=LAND_H)
+    xpos = list(range(n))
+    ax.bar(xpos, df["treatable_rate"], width=0.7, color=df["highlight"].map(colors))
+    for xp, (_, r) in zip(xpos, df.iterrows()):
+        bold = r["highlight"] != "other"
+        ax.text(xp, r["treatable_rate"] + ymax * 0.015, r["value_label"], rotation=90, ha="center",
+                va="bottom", fontsize=PT["text"], fontweight="bold" if bold else "normal", color=TEXT,
+                bbox=LABEL_BOX, zorder=4)  # white box: the EU line goes behind the number
+    ax.set_xticks(xpos, df["geo"])
+    for tick, h in zip(ax.get_xticklabels(), df["highlight"]):
+        tick.set_fontweight("bold" if h != "other" else "normal")
+    ax.hlines(eu, -0.6, n - 0.45, color=TEXT, lw=1.1, ls=(0, (4, 3)), zorder=3)
+    ax.text(n - 0.3, eu, "EU-27\n%.1f" % eu, ha="left", va="center", fontsize=PT["text"],
+            fontweight="bold", color=TEXT, zorder=4)
+    ax.set_xlim(-0.6, n + 1.9)
+    ax.set_ylim(0, ymax)
+    ax.set_ylabel("Treatable deaths per 100,000\ninhabitants under 75", fontsize=PT["text"], color=TEXT)
+    ax.tick_params(axis="x", length=0)
+    check = text_overlaps(fig, ax)
+    return mpl_save(fig, "chart1_matplotlib_landscape.png"), check
 
 
 # --------------------------------------------------------------------------- #
@@ -258,6 +339,7 @@ def chart1():
 # Label placement. Plot area of the Altair scatter plots in CSS px; for matplotlib
 # the labels are placed again in its own plot area (5.3 x 3.9 in = 509 x 374 px).
 VIEW_W, VIEW_H = 500, 360
+LAND_VIEW_H = 325  # landscape version: the plot area is 500 x 325 px
 MPL_PLOT_IN = (WIDTH_IN - 0.75 - 0.25, 3.9)
 CHAR_W, TEXT_H, POINT_R, GAP = 9.0, 15.0, 6.0, 3.0  # px, slightly larger than the real sizes
 
@@ -413,7 +495,7 @@ def mpl_label_check(fig, ax, df, x, sizes, clearance_pt=1.5):
     return result
 
 
-def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
+def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files, land_name=None):
     """Draw one scatter plot with both libraries; return the data and files written."""
     df = place_labels(df, x, "treatable_rate", xmax, ymax, first=highlight)
     mpl_view = (MPL_PLOT_IN[0] * 96, MPL_PLOT_IN[1] * 96)
@@ -453,10 +535,33 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
     m = mpl_save(fig, files[0])
 
     # Altair: same order of layers
+    chart, shown = alt_scatter(df, x, xlabel, xmax, ymax, (VIEW_W, VIEW_H))
+    a = alt_save(alt_frame(spec, chart, VIEW_W, ALT), files[1])
+    check["Altair"] = count_labels(shown, df["geo"])
+    files_out = [m, a]
+    if land_name:  # landscape version (final): Altair, notes to the right of the plot
+        view = (VIEW_W, LAND_VIEW_H)
+        land = place_labels(df[["geo", x, "treatable_rate"]], x, "treatable_rate", xmax, ymax,
+                            first=highlight, view=view)
+        dl = df.copy()
+        for col in ("label_x", "label_y", "label_align", "leader", "leader_end_x", "leader_end_y"):
+            dl[col] = land[col]
+        with landscape():
+            chart, shown_l = alt_scatter(dl, x, xlabel, xmax, ymax, view)
+            files_out.append(alt_save(alt_frame(spec, chart, VIEW_W, ALT, notes_right_of=LAND_VIEW_H),
+                                      land_name))
+        check["Altair landscape"] = count_labels(shown_l, df["geo"])
+    return df, files_out, check
+
+
+def alt_scatter(df, x, xlabel, xmax, ymax, view):
+    """The Altair scatter plot (leader lines, labels, points) in a plot area of view px."""
     xscale = alt.Scale(domain=[0, xmax], nice=False)
     yscale = alt.Scale(domain=[0, ymax], nice=False)
     xs = alt.X("%s:Q" % x, scale=xscale, axis=alt.Axis(title=xlabel))
     ys = alt.Y("treatable_rate:Q", scale=yscale, axis=alt.Axis(title=RATE_AXIS))
+    color = {"circle": BLUE, "triangle": ORANGE}
+    lead = df[df["leader"]]
     layers, shown = [], []
     if len(lead):
         layers.append(alt.Chart(lead).mark_rule(color=DARK_GREY, strokeWidth=0.7).encode(
@@ -478,10 +583,7 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
             domain=["circle", "triangle"], range=["circle", "triangle-up"])),
         color=alt.Color("shape:N", legend=None, scale=alt.Scale(
             domain=list(color), range=list(color.values())))))
-    chart = alt.layer(*layers).properties(width=VIEW_W, height=VIEW_H)
-    a = alt_save(alt_frame(spec, chart, VIEW_W, ALT), files[1])
-    check["Altair"] = count_labels(shown, df["geo"])
-    return df, [m, a], check
+    return alt.layer(*layers).properties(width=view[0], height=view[1]), shown
 
 
 def rho_text(rho):
@@ -515,7 +617,7 @@ def chart2():
     data, files, check = scatter(df, "oop_share",
                           "Household out-of-pocket payments, % of current health expenditure",
                           xmax, ymax, spec, [hi], "excluded_without_at_cy",
-                          ["chart2_matplotlib.png", "chart2_altair.png"])
+                          ["chart2_matplotlib.png", "chart2_altair.png"], "chart2_altair_landscape.png")
     files.append(write_data(data, "chart2_data.csv"))
     return spec, files, {"rho": rho, "n": n, "rho_without_at_cy": rho2, "n_without_at_cy": n2,
                          "label check": check}
@@ -538,7 +640,7 @@ def chart3():
     ymax = round(df["treatable_rate"].max() * 1.08 + 0.5)
     data, files, check = scatter(df, "che_pps", "Current health expenditure per inhabitant (PPS)",
                           xmax, ymax, spec, [hi], None,
-                          ["chart3_matplotlib.png", "chart3_altair.png"])
+                          ["chart3_matplotlib.png", "chart3_altair.png"], "chart3_altair_landscape.png")
     files.append(write_data(data, "chart3_data.csv"))
     return spec, files, {"rho": rho, "n": n, "label check": check}
 
@@ -553,10 +655,11 @@ AXIS80 = (80, 110)  # test version: y axis from 80 to 110
 ABOVE = {2011: 0.06, 2019: -0.07, 2021: 0.06, 2023: -0.07}  # label offset, share of the y range
 
 
-def chart4_mpl(df, spec, ylim, xlim, xticks, band, name):
+def chart4_mpl(df, spec, ylim, xlim, xticks, band, name, total_height_in=None):
     """Chart 4 in matplotlib with the y axis over ylim; labels sit ABOVE * range off the line."""
     ymin, ymax = ylim
-    fig, ax = mpl_figure(spec, plot_height_in=3.0, library=MPL, left_in=0.7)
+    fig, ax = mpl_figure(spec, plot_height_in=3.0, library=MPL, left_in=0.95 if total_height_in else 0.7,
+                         total_height_in=total_height_in)
     ax.axvspan(*band, color=BAND_GREY, zorder=0, lw=0)
     ax.text(sum(band) / 2, ymin + (ymax - ymin) * 0.97, "COVID-19 years", ha="center", va="top",
             fontsize=PT["text"], color=DARK_GREY)
@@ -570,7 +673,13 @@ def chart4_mpl(df, spec, ylim, xlim, xticks, band, name):
     ax.set_xlim(*xlim)
     ax.set_ylim(ymin, ymax)
     ax.set_xticks(xticks, [str(t) for t in xticks])
-    ax.set_ylabel(RATE_AXIS.replace(" inhabitants", ""), fontsize=PT["text"], color=TEXT)
+    ylabel = RATE_AXIS.replace(" inhabitants", "")
+    if total_height_in:  # landscape: the plot is lower, so the axis title takes two lines
+        ylabel = ylabel.replace("per 100,000 ", "per\n100,000 ")
+    ax.set_ylabel(ylabel, fontsize=PT["text"], color=TEXT)
+    if total_height_in:
+        check = text_overlaps(fig, ax)  # before saving: saving closes the figure
+        return mpl_save(fig, name), check
     return mpl_save(fig, name)
 
 
@@ -615,6 +724,9 @@ def chart4():
         raise ValueError("chart 4: data or labels outside the y range %d-%d" % AXIS80)
     spec80 = dict(spec, notes=spec["notes"] + ["Y-axis starts at %d." % lo80])
     m80 = chart4_mpl(df, spec80, AXIS80, xlim, xticks, band, "chart4_matplotlib_axis80.png")
+    with landscape():
+        land, check = chart4_mpl(df, spec80, AXIS80, xlim, xticks, band,
+                                 "chart4_matplotlib_axis80_landscape.png", total_height_in=LAND_H)
 
     # Altair
     xscale = alt.Scale(domain=list(xlim), nice=False)
@@ -639,7 +751,7 @@ def chart4():
     a = alt_save(alt_frame(spec, chart, view_w, ALT), "chart4_altair.png")
 
     d = write_data(df, "chart4_data.csv")
-    return spec, [m, m80, a, d], {"axis80 version": "y %d-%d, extra note: %s"
+    return spec, [m, m80, land, a, d], {"landscape text check": check, "axis80 version": "y %d-%d, extra note: %s"
                                   % (*AXIS80, spec80["notes"][-1]), "2011": c1["from_value"], "2019": c1["to_value"],
                              "peak": (peak, c2["to_value"]), "2023": c3["to_value"]}
 

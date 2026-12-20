@@ -4,9 +4,9 @@ Written by `python src/alt_texts.py`; every number is read from `data/analysis`.
 
 ## Chart 1
 
-![Horizontal bar chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) to Luxembourg (51.7); Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.](chart1.png)
+![Column chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) on the left to Luxembourg (51.7) on the right; Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.](chart1.png)
 
-**Alternative text.** Horizontal bar chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) to Luxembourg (51.7); Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.
+**Alternative text.** Column chart of treatable mortality (age-standardised treatable deaths per 100,000 inhabitants under 75) in the 27 EU countries in 2023, sorted from Romania (199.7) on the left to Luxembourg (51.7) on the right; Romania's rate is 3.9 times Luxembourg's. 10 of the 27 countries are above the EU-27 rate of 86.8, shown as a dashed line.
 
 ## Chart 2
 

@@ -1,0 +1,8 @@
+Rebuilt session files in ai-usage/sessions/Mohammadreza_Sharifkhani
+Addresses whose part before the @ is redacted: 1 (git user.email)
+file | full e-mails | git user.email: on its own | git user.email: anywhere | home paths | prompts in file | prompts in transcript
+2026-12-19_06c4bd98.md | 0 | 0 | 0 | 0 | 1 | 1
+2026-12-19_6a093a24.md | 0 | 0 | 0 | 0 | 9 | 9
+2026-12-20_2da4cc1c.md | 0 | 0 | 0 | 0 | 1 | 1
+2026-12-20_efed358c.md | 0 | 0 | 0 | 0 | 11 | 11
+All counts zero and prompt counts equal: yes

@@ -1,7 +1,9 @@
 """Fill the generated parts of docs/report_content.md.
 
-1. Appendix A: copies the table of ai-usage/AI_LOG.md unchanged, except that relative
-   links become full GitHub links (so that they open from the PDF).
+1. Appendix A: copies the short table of ai-usage/AI_LOG.md ("Short version for the PDF")
+   unchanged, except that relative links become full GitHub links (so that they open from
+   the PDF). It checks that the short table has the same rows as the full table and that
+   each row states the same number of prompts.
 2. Open places: lists every place in the repository still marked TO WRITE BY STUDENT,
    TO FILL, TO DECIDE BY STUDENT or ADDED ONLY IN THE UPLOADED COPY, and every
    unticked box (- [ ]) in exercises/. The session logs (ai-usage/sessions/) are not
@@ -29,10 +31,29 @@ def replace_block(text, begin, end, body):
     return text[:start] + "\n" + body.rstrip("\n") + "\n" + text[stop:]
 
 
+def table_rows(text):
+    return [l for l in text.splitlines() if l.startswith("|")]
+
+
+def prompt_count(row):
+    m = re.search(r"\b(\d+) prompts?\b", row)
+    return int(m.group(1)) if m else None
+
+
 def appendix_a():
-    lines = [l for l in (ROOT / "ai-usage" / "AI_LOG.md").read_text().splitlines() if l.startswith("|")]
-    table = "\n".join(lines)
-    return re.sub(r"\]\(sessions/", "](" + REPO + "ai-usage/sessions/", table), len(lines) - 2
+    full_text, _, short_text = (ROOT / "ai-usage" / "AI_LOG.md").read_text().partition(
+        "## Short version for the PDF (Appendix A)")
+    full, short = table_rows(full_text), table_rows(short_text)
+    assert short, "no short table in ai-usage/AI_LOG.md"
+    ids = lambda rows: [r.split("|")[1].strip() for r in rows[2:]]  # noqa: E731
+    assert ids(full) == ids(short), "short and full tables have different rows"
+    for f, sh in zip(full[2:], short[2:]):
+        assert prompt_count(f) == prompt_count(sh), "row %s: %s prompts in the full table, %s in the short one" % (
+            ids([None, None, f])[0], prompt_count(f), prompt_count(sh))
+    table = "\n".join(short)
+    tree = REPO.replace("/blob/main/", "/tree/main/")
+    table = re.sub(r"\]\(sessions/\)", "](" + tree + "ai-usage/sessions)", table)
+    return re.sub(r"\]\(sessions/", "](" + REPO + "ai-usage/sessions/", table), len(short) - 2
 
 
 def files():
@@ -75,14 +96,15 @@ def open_places():
 def main():
     text = DOC.read_text()
     table, rows = appendix_a()
-    text = replace_block(text, "<!-- BEGIN APPENDIX A (copied from ai-usage/AI_LOG.md by src/fill_report_content.py) -->",
+    text = replace_block(text, "<!-- BEGIN APPENDIX A (short table copied from ai-usage/AI_LOG.md by src/fill_report_content.py) -->",
                          "<!-- END APPENDIX A -->", table)
     DOC.write_text(text)  # write first, so the list below sees the final text
     places, total = open_places()
     text = replace_block(DOC.read_text(), "<!-- BEGIN OPEN PLACES (made by src/fill_report_content.py) -->",
                          "<!-- END OPEN PLACES -->", places)
     DOC.write_text(text)
-    print("Appendix A: %d rows copied from ai-usage/AI_LOG.md" % rows)
+    print("Appendix A: %d rows of the short table copied from ai-usage/AI_LOG.md; "
+          "rows and prompt counts equal to the full table" % rows)
     print("Open places: %d lines" % total)
     print(places)
 

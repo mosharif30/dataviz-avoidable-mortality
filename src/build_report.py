@@ -55,6 +55,8 @@ def A(tag):
 # Colours and sizes of the template
 TEXT, HEAD, LINK, DRAFT_RED, TINT = "121C2A", "0F3D6E", "0F3D6E", "B3261E", "E7ECF2"
 MIN_PT = 12
+TABLE_MIN_PT = 10                   # Appendix A table: smaller text only if it then fits one slide
+CHART_W = 8.3                       # chart width on a slide (inches): 62% of the 13.33-in slide
 BODY_PT, HEAD_PT, CELL_PT = 13, 12, 12
 EMU_IN = 914400
 
@@ -78,7 +80,7 @@ FRAME = {"Rectangle 1", "Rectangle 2", "TextBox 3", "TextBox 4", "TextBox 5", "T
 COL_WIDTHS = {  # inches, per table (sum 12.33)
     "Dataset": [2.45, 1.15, 5.45, 3.28],
     "Exercise": [3.00, 1.45, 5.30, 2.58],
-    "#": [0.42, 1.30, 2.50, 3.36, 2.15, 2.60],
+    "#": [0.42, 1.25, 2.40, 2.70, 3.90, 1.66],
 }
 
 
@@ -100,8 +102,10 @@ class Fonts:
                                               capture_output=True, text=True).stdout
         self.f = {b: ImageFont.truetype(path, 1000) for b, path in self.files.items()}
         asc, desc = self.f[False].getmetrics()
-        # LibreOffice draws lines about 3% taller than ascent + descent (measured on a render)
-        self.em_height = (asc + desc) / 1000 * 1.035
+        # LibreOffice draws DejaVu Sans lines about 3% taller than ascent + descent (measured
+        # on a render); Inter lines at ascent + descent: 13 pt text with spacing 1.1 measured
+        # 17.18 pt apart in the PDF (pdftotext -bbox-layout), this model gives 17.31 pt
+        self.em_height = (asc + desc) / 1000 * (1.035 if family == "DejaVu Sans" else 1.0)
 
     def width(self, text, size, bold):  # points
         return self.f[bool(bold)].getlength(text.replace("\u200b", "")) * size / 1000
@@ -282,6 +286,7 @@ class Box:
 class Table:
     rows: list               # list of rows, each a list of runs; row 0 is the header
     head: list = None        # runs of a heading line above the table
+    size: float = CELL_PT    # text size in the cells
 
 
 # ---------- markdown ----------
@@ -423,7 +428,7 @@ class Deck:
             body.append(para_el(para, slide))
         return tb
 
-    def add_table(self, slide, rows, widths, x, y, heights):
+    def add_table(self, slide, rows, widths, x, y, heights, size=CELL_PT):
         el = copy.deepcopy(self.table_model)
         xfrm = el.find("p:xfrm", NS)
         xfrm.find("a:off", NS).set("x", str(emu(x)))
@@ -445,7 +450,7 @@ class Deck:
                 body = tc.find("a:txBody", NS)
                 for p in body.findall("a:p", NS):
                     body.remove(p)
-                body.append(para_el(Para(runs, "p", CELL_PT, 0, 1.0), slide))
+                body.append(para_el(Para(runs, "p", size, 0, 1.0), slide))
                 tc.find("a:tcPr", NS).set("anchor", "ctr" if r == 0 else "t")
                 tr.append(tc)
         el.find("p:nvGraphicFramePr/p:cNvPr", NS).set("name", "Table")
@@ -475,8 +480,10 @@ class Deck:
             for el in slide._element.iter(A("latin")):
                 el.set("typeface", family)
             for el in slide._element.iter(A("rPr"), A("endParaRPr"), A("defRPr")):
-                if el.get("sz") and int(el.get("sz")) < MIN_PT * 100:
-                    el.set("sz", str(MIN_PT * 100))
+                in_table = any(a.tag == A("tbl") for a in el.iterancestors())
+                floor = TABLE_MIN_PT if in_table else MIN_PT
+                if el.get("sz") and int(el.get("sz")) < floor * 100:
+                    el.set("sz", str(floor * 100))
 
 
 def place(el, x, y, w, h):
@@ -583,11 +590,11 @@ class Flow:
         head_h = 0.0
         if table.head:
             head_h = FONTS.line(HEAD_PT, 1.1) * len(wrap(table.head, W0, HEAD_PT)) + 0.08
-        hh = row_height(header, widths)
+        hh = row_height(header, widths, table.size)
         first = True
         while body:
             top = self.y + (head_h if first else 0)
-            if top + hh + min(row_height(body[0], widths), 1.0) > BOTTOM:
+            if top + hh + min(row_height(body[0], widths, table.size), 1.0) > BOTTOM:
                 if self.y == TOP:
                     raise RuntimeError("table does not fit")
                 self.new()
@@ -596,42 +603,56 @@ class Flow:
                 self.deck.add_text(self.slide, [heading(table.head)], X0, self.y, W0, head_h)
             rows, heights, y = [header], [hh], top + hh
             while body:
-                rh = row_height(body[0], widths)
+                rh = row_height(body[0], widths, table.size)
                 if y + rh <= BOTTOM:
                     rows.append(body.pop(0))
                     heights.append(rh)
                     y += rh
                     continue
-                part, rest = split_row(body[0], widths, BOTTOM - y)
+                part, rest = split_row(body[0], widths, BOTTOM - y, table.size)
                 if part is not None:
                     rows.append(part)
-                    heights.append(row_height(part, widths))
+                    heights.append(row_height(part, widths, table.size))
                     body[0] = rest
                 break
-            self.deck.add_table(self.slide, rows, widths, X0, top, heights)
+            self.deck.add_table(self.slide, rows, widths, X0, top, heights, table.size)
             self.y = top + sum(heights) + GAP
             first = False
             if body:
                 self.new()
 
 
+def fit_one_slide(items):
+    """Appendix A: the largest text size (12 to 10 pt) with which the table and the
+    boxes fit on one slide; 12 pt (and a second slide) if none does."""
+    table = next(i for i in items if isinstance(i, Table))
+    widths = COL_WIDTHS[plain(table.rows[0][0])]
+    boxes = sum(i.height(W0) + GAP for i in items if isinstance(i, Box))
+    for size in (12, 11, 10.5, 10):
+        h = sum(row_height(r, widths, size) for r in table.rows) + GAP + boxes
+        if TOP + h <= BOTTOM:
+            table.size = size
+            return
+    table.size = CELL_PT
+
+
 def plain(runs):
     return "".join(t for t, _ in runs)
 
 
-def row_height(row, widths):
-    return max(len(wrap(runs, w - 2 * CELL_X, CELL_PT)) for runs, w in zip(row, widths)) \
-        * FONTS.line(CELL_PT, 1.0) + 2 * CELL_Y + 0.05
+def row_height(row, widths, size=CELL_PT):
+    return max(len(wrap(runs, w - 2 * CELL_X, size)) for runs, w in zip(row, widths)) \
+        * FONTS.line(size, 1.0) + 2 * CELL_Y + 0.05
 
 
-def split_row(row, widths, avail):
+def split_row(row, widths, avail, size=CELL_PT):
     """Split a table row by lines; the rest goes on the next slide, its first cell marked."""
-    k = int((avail - 2 * CELL_Y - 0.05) // FONTS.line(CELL_PT, 1.0))
+    k = int((avail - 2 * CELL_Y - 0.05) // FONTS.line(size, 1.0))
     if k < 3:
         return None, None
     part, rest = [], []
     for c, (runs, w) in enumerate(zip(row, widths)):
-        lines = wrap(runs, w - 2 * CELL_X, CELL_PT)
+        lines = wrap(runs, w - 2 * CELL_X, size)
         part.append(merge(sum(lines[:k], [])))
         rest.append(merge(sum(lines[k:], [])))
     rest[0] = [(plain(row[0]), {})]
@@ -639,8 +660,8 @@ def split_row(row, widths, avail):
     return part, rest
 
 
-def split_box(box, avail):
-    width = W0 - 2 * INS_X
+def split_box(box, avail, box_w=W0):
+    width = box_w - 2 * INS_X
     head_paras = [heading(box.head)] if box.head else []
     used = 2 * INS_Y + sum(p.height(width) for p in head_paras)
     taken = []
@@ -709,6 +730,8 @@ def cover(deck, lines, alts, private):
 
 
 def charts(deck, lines, alts):
+    """One slide per chart: the title, the chart CHART_W wide on the left, and next to it the
+    Data/licence/tool line and the text; text that does not fit goes to a continuation slide."""
     text = "\n".join(lines)
     intro, *parts = re.split(r"^### Chart \d+\s*$", text, flags=re.M)
     intro = [l for l in intro.splitlines() if l.strip()]
@@ -717,7 +740,7 @@ def charts(deck, lines, alts):
         ls = [l for l in part.splitlines() if l.strip()]
         title = re.match(r"^\*\*(.+)\*\*$", ls[0]).group(1)
         image = FIGURES / re.search(r"`report/figures/final/(chart\d\.png)`", part).group(1)
-        get = lambda lead: next(l for l in ls if l.startswith(lead + ":"))
+        get = lambda lead: next(l for l in ls if l.startswith(lead + ":"))  # noqa: E731
         slide = deck.frame(10, "Section 6 · Chart %d" % n)
         tbox = deck.shape(slide, "TextBox 6")
         size = 26
@@ -727,22 +750,34 @@ def charts(deck, lines, alts):
         set_text(tbox._element, title, size)
         title_h = nlines * FONTS.line(size, 1.0)
         tbox.height = emu(title_h)
-        top = max(TOP, tbox.top / EMU_IN + title_h + 0.2)
-        # left: the chart and its Data/licence/tool line; right: answers, text, limits
-        left_w, right_x = 5.0, 5.85
-        data = Para(para_runs(get("Data")), "p", MIN_PT, 0, 1.1)
-        data_h = data.height(left_w)
-        img_h = BOTTOM - top - data_h - 0.12
-        w, h = deck.add_picture(slide, image, alts[n], X0, top, left_w, img_h, center=False)
-        deck.add_text(slide, [data], X0, top + h + 0.1, left_w, data_h)
-        paras = ([Para(para_runs(l)) for l in intro] if n == 1 else []) + \
+        top = tbox.top / EMU_IN + title_h + 0.12
+        w, h = deck.add_picture(slide, image, alts[n], X0, top, CHART_W, BOTTOM - top, center=False)
+        assert w >= 0.6 * deck.prs.slide_width / EMU_IN, "chart %d narrower than 60%% of the slide" % n
+        right_x = X0 + w + 0.2
+        bw = X0 + W0 - right_x
+        paras = [Para(para_runs(get("Data")), "p", MIN_PT, 6, 1.1)] + \
+                ([Para(para_runs(l)) for l in intro] if n == 1 else []) + \
                 [Para(para_runs(get(k))) for k in ("Answers", "What to see", "Limits")]
         box = Box(None, paras)
-        bw = X0 + W0 - right_x
-        bh = box.height(bw)
-        assert top + bh <= BOTTOM, "chart %d text does not fit" % n
-        deck.add_box(slide, box, right_x, top, bw, bh)
+        if top + box.height(bw) <= BOTTOM:
+            deck.add_box(slide, box, right_x, top, bw, box.height(bw))
+            slides.append(slide)
+            continue
+        # whole paragraphs stay together: those that fit next to the chart, the rest after it
+        k = 1
+        while k < len(paras) and top + Box(None, paras[:k + 1]).height(bw) <= BOTTOM:
+            k += 1
+        first, rest = Box(None, paras[:k]), Box(None, paras[k:])
+        assert top + first.height(bw) <= BOTTOM, "chart %d: the Data line does not fit" % n
+        deck.add_box(slide, first, right_x, top, bw, first.height(bw))
         slides.append(slide)
+        cont = deck.frame(10, "Section 6 · Chart %d · continued" % n)
+        set_text(deck.shape(cont, "TextBox 6")._element, title, size)
+        deck.shape(cont, "TextBox 6").height = emu(title_h)
+        ctop = top
+        assert ctop + rest.height(W0) <= BOTTOM, "chart %d text does not fit on two slides" % n
+        deck.add_box(cont, rest, X0, ctop, W0, rest.height(W0))
+        slides.append(cont)
     return slides
 
 
@@ -770,6 +805,8 @@ def build(template, out_dir, name, private=None):
                 items[0].tint = True
                 for p in items[0].paras:
                     p.size = 14
+            if sec.startswith("A "):
+                fit_one_slide(items)
             flow = Flow(deck, proto_i)
             for item in items:
                 flow.add(item)

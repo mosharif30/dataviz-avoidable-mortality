@@ -28,7 +28,7 @@ import sys
 import tempfile
 import traceback
 
-FORMAT_VERSION = 6  # bump to force every session file to be regenerated
+FORMAT_VERSION = 7  # bump to force every session file to be regenerated
 MAX_TOOL_INPUT_CHARS = 3000
 MAX_TOOL_OUTPUT_CHARS = 3000
 ERROR_LOG = os.path.join(tempfile.gettempdir(), "claude-ai-usage-hook.log")
@@ -86,14 +86,71 @@ def _system_home():
 
 _HOME_PATTERNS = home_patterns(_system_home())
 
+EMAIL_USER_REPLACEMENT = "[email-user]"
 
-def redact(text, home_pats=None):
+
+def email_user_patterns(email):
+    """Patterns that hide the part before the @ of an e-mail address when it appears on
+    its own (not inside a longer word or name): as written, with its dots or other separators
+    escaped with a backslash (as in a regular expression), and its first 6 or more
+    characters (a search for a piece of it). The longest form is tried first.
+    A part before the @ shorter than 4 characters is ignored (too common)."""
+    local = (email or "").strip().split("@")[0]
+    if len(local) < 4:
+        return []
+    def form(text):  # every non-alphanumeric character may be escaped with a backslash
+        return "".join(re.escape(c) if c.isalnum() else r"\\?" + re.escape(c) for c in text)
+    prefixes = [local[:n] for n in range(len(local), min(6, len(local)) - 1, -1)]
+    pattern = r"(?<![A-Za-z0-9._%+\\-])(?:" + "|".join(form(x) for x in prefixes) + r")(?![A-Za-z0-9_])(?!\\?[._%+-][A-Za-z0-9])"
+    return [(re.compile(pattern), EMAIL_USER_REPLACEMENT)]
+
+
+def _git_config(*args):
+    try:
+        result = subprocess.run(
+            ["git", "config"] + list(args), cwd=PROJECT_ROOT, stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5,
+        )
+        return result.stdout.decode("utf-8", errors="replace").splitlines()
+    except Exception:
+        return []
+
+
+def _git_email():
+    """The git e-mail address (user.email), read at run time; never written in this file."""
+    lines = _git_config("user.email")
+    return lines[0].strip() if lines else ""
+
+
+def redact_emails():
+    """The addresses whose part before the @ is hidden: the git user.email and every value
+    of the git config key ai-usage.redact-email (for another address of the same person,
+    added by the user with: git config --global --add ai-usage.redact-email ADDRESS)."""
+    found = [_git_email()] + [x.strip() for x in _git_config("--get-all", "ai-usage.redact-email")]
+    return [e for i, e in enumerate(found) if e and e not in found[:i]]
+
+
+_EMAIL_USER_PATTERNS = None
+
+
+def _email_user_patterns():
+    global _EMAIL_USER_PATTERNS
+    if _EMAIL_USER_PATTERNS is None:
+        _EMAIL_USER_PATTERNS = [p for e in redact_emails() for p in email_user_patterns(e)]
+    return _EMAIL_USER_PATTERNS
+
+
+def redact(text, home_pats=None, email_user_pats=None):
     """Replace the home folder with ~ (or -home-[user] in Claude Code folder
-    names), and emails and plain-text passwords/secrets with [redacted]."""
+    names), emails and plain-text passwords/secrets with [redacted], and the part
+    before the @ of the git e-mail address (and of the addresses in the git config
+    key ai-usage.redact-email) with [email-user]."""
     for pattern, replacement in (_HOME_PATTERNS if home_pats is None else home_pats):
         text = pattern.sub(lambda _m, r=replacement: r, text)
     text = _URL_CREDENTIALS.sub(r"\1:" + REDACTED + "@", text)
     text = _EMAIL.sub(REDACTED, text)
+    for pattern, replacement in (_email_user_patterns() if email_user_pats is None else email_user_pats):
+        text = pattern.sub(lambda _m, r=replacement: r, text)
     text = _SECRET_ASSIGNMENT.sub(r"\1" + REDACTED, text)
     text = _BEARER.sub(r"\1" + REDACTED, text)
     return text
@@ -456,8 +513,9 @@ def render_session(transcript_path, session_id, user):
         "- Prompts: %d\n\n"
         "> Generated automatically by `.claude/hooks/ai_usage_log.py` from the local Claude Code\n"
         "> transcript. Claude's internal reasoning is not included, long tool inputs and outputs\n"
-        "> are shortened, emails and passwords are replaced with [redacted], and the home\n"
-        "> folder is replaced with ~ (-home-[user] in Claude Code folder names).\n"
+        "> are shortened, emails and passwords are replaced with [redacted], the part before\n"
+        "> the @ of the git e-mail address with [email-user], and the home folder with ~\n"
+        "> (-home-[user] in Claude Code folder names).\n"
     ) % (
         ", ".join(models) or "unknown",
         format_time(first_ts) if first_ts else "unknown",

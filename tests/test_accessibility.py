@@ -44,7 +44,8 @@ def test_every_failed_pair_has_a_reason():
 
 
 def test_final_charts_are_the_chosen_versions():
-    chosen = {1: "chart1_matplotlib", 2: "chart2_altair", 3: "chart3_altair", 4: "chart4_matplotlib_axis80"}
+    chosen = {1: "chart1_matplotlib_landscape", 2: "chart2_altair_landscape", 3: "chart3_altair_landscape",
+              4: "chart4_matplotlib_axis80_landscape"}  # landscape versions, D15
     for n, name in chosen.items():
         assert filecmp.cmp(FINAL / ("chart%d.png" % n), TESTS / ("%s.png" % name), shallow=False)
         for kind in ("deuteranopia", "protanopia", "tritanopia"):
