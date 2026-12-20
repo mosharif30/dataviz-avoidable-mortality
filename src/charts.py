@@ -40,6 +40,9 @@ DATA = ROOT / "report" / "figures" / "data"
 # Okabe-Ito colours (colourblind-safe); grey for everything else. No green is used.
 ORANGE, BLUE, VERMILLION = "#E69F00", "#0072B2", "#D55E00"
 GREY, DARK_GREY, BAND_GREY, TEXT = "#BBBBBB", "#595959", "#E8E8E8", "#222222"
+# Exercise 11: the orange fill has only 2.25:1 contrast on white (src/contrast.py), so the
+# triangles get a dark outline (7:1 on white) and keep the Okabe-Ito orange inside.
+TRIANGLE_EDGE = DARK_GREY
 
 WIDTH_IN = 6.3  # final width in the report (16 cm)
 DPI = 200
@@ -437,10 +440,11 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
         ax.text(r["mpl_label_x"], r["mpl_label_y"], r["geo"], ha=r["mpl_label_align"], va="center",
                 fontsize=PT["text"], fontweight="bold" if r["bold"] else "normal", color=TEXT, zorder=2)
     sizes = {"circle": ("o", 46), "triangle": ("^", 62)}
+    edge = {"circle": ("white", 0.6), "triangle": (TRIANGLE_EDGE, 0.9)}
     for shape, (marker, size) in sizes.items():
         s = df[df["shape"] == shape]
-        ax.scatter(s[x], s["treatable_rate"], marker=marker, s=size,
-                   color=color[shape], edgecolor="white", linewidth=0.6, zorder=3)
+        ax.scatter(s[x], s["treatable_rate"], marker=marker, s=size, color=color[shape],
+                   edgecolor=edge[shape][0], linewidth=edge[shape][1], zorder=3)
     ax.set_xlim(0, xmax)
     ax.set_ylim(0, ymax)
     ax.set_xlabel(xlabel, fontsize=PT["text"], color=TEXT)
@@ -466,9 +470,10 @@ def scatter(df, x, xlabel, xmax, ymax, spec, highlight, shape_col, files):
                     "x": alt.X("label_x:Q", scale=xscale), "y": alt.Y("label_y:Q", scale=yscale),
                     "text": "geo:N"}, align=align, baseline="middle", fontSize=px(PT["text"]),
                     color=TEXT, fontWeight="bold" if bold else "normal")
-    layers.append(alt.Chart(df).mark_point(filled=True, size=70, stroke="white", strokeWidth=0.6,
-                                           opacity=1).encode(
+    layers.append(alt.Chart(df).mark_point(filled=True, size=70, opacity=1).encode(
         x=xs, y=ys,
+        stroke=alt.condition("datum.shape == 'triangle'", alt.value(TRIANGLE_EDGE), alt.value("white")),
+        strokeWidth=alt.condition("datum.shape == 'triangle'", alt.value(1.0), alt.value(0.6)),
         shape=alt.Shape("shape:N", legend=None, scale=alt.Scale(
             domain=["circle", "triangle"], range=["circle", "triangle-up"])),
         color=alt.Color("shape:N", legend=None, scale=alt.Scale(

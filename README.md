@@ -22,7 +22,7 @@ Two Eurostat datasets, downloaded with `src/download_eurostat.py` on 2026-12-19 
 | `src/` | Python scripts for downloading, cleaning and plotting |
 | `notebooks/` | Jupyter notebooks for exploration |
 | `docs/` | Project documentation and the decision log (`decisions.md`, `decisions_detail.md`) |
-| `report/` | Final report and figures (`report/figures/tests/`: test charts; `report/figures/final/`: the chosen chart for each question, copied from `tests/`; `report/figures/data/`: the data of each chart) |
+| `report/` | Final report and figures (`report/figures/tests/`: test charts; `report/figures/final/`: the chosen chart for each question, copied from `tests/`, and their alternative texts in `alt_texts.md`; `report/figures/data/`: the data of each chart) |
 | `exercises/` | Course exercises (e.g. Exercise 1, the personal statement) |
 | `tests/` | Automated tests (pytest) |
 | `logs/` | Run logs from scripts |
@@ -44,7 +44,10 @@ mkdir -p report/figures/final                            # the chosen versions (
 cp report/figures/tests/chart1_matplotlib.png report/figures/final/chart1.png
 cp report/figures/tests/chart2_altair.png report/figures/final/chart2.png
 cp report/figures/tests/chart3_altair.png report/figures/final/chart3.png
-cp report/figures/tests/chart4_matplotlib.png report/figures/final/chart4.png   # chart 4 still open: y from 0 or from 80
+cp report/figures/tests/chart4_matplotlib_axis80.png report/figures/final/chart4.png
+python src/contrast.py | tee logs/contrast_output.txt         # WCAG contrast of the colour pairs (Exercise 11)
+python src/colourblind.py | tee logs/colourblind_output.txt   # colour-blind simulations and checks -> exercises/11-accessibility
+python src/alt_texts.py | tee logs/alt_texts_output.txt       # alternative texts -> report/figures/final/alt_texts.md
 python -m pytest tests/
 ```
 

@@ -1,0 +1,53 @@
+Colours used in each final chart (CIELCh: lightness, chroma, hue in degrees)
+ chart          name     hex    L    C     h        hue class
+     1    VERMILLION #D55E00 54.2 76.7  55.6 red / red-orange
+     1          BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     1          GREY #BBBBBB 75.9  0.0 302.0   neutral (grey)
+     1          TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     1     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+     2          BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     2        ORANGE #E69F00 70.6 76.5  77.6  orange / yellow
+     2 TRIANGLE_EDGE #595959 37.8  0.0 302.0   neutral (grey)
+     2          TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     2     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+     3          BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     3          TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     3     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+     4          BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     4     BAND_GREY #E8E8E8 92.0  0.0 302.0   neutral (grey)
+     4          TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     4     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+  chart 1: green used: False; red and green together: False
+  chart 2: green used: False; red and green together: False
+  chart 3: green used: False; red and green together: False
+  chart 4: green used: False; red and green together: False
+
+Colour difference (CAM02-UCS delta E) of the pairs that tell groups apart
+ chart                                   pair colour 1 colour 2  normal vision  deuteranopia  protanopia  tritanopia
+     1     highest country (RO) vs other bars  #D55E00  #BBBBBB           40.1          33.7        38.6        42.4
+     1      lowest country (LU) vs other bars  #0072B2  #BBBBBB           41.1          42.1        36.0        34.9
+     1            highest (RO) vs lowest (LU)  #D55E00  #0072B2           62.4          56.2        49.1        59.4
+     2 AT and CY (flagged) vs other countries  #E69F00  #0072B2           64.7          64.4        56.9        53.5
+     4   COVID-19 years (band) vs other years  #E8E8E8  #FFFFFF            6.8           6.8         6.8         6.8
+
+Is colour ever the only cue? (checked in report/figures/data and the run log)
+  Chart 1: coloured bars = highest and lowest: yes; second cue: bold country code and value (code: bold if highlight != other); the note names LU and RO
+  Chart 1: note names both highlighted countries: yes; second cue: note line in logs/charts_output.txt
+  Chart 2: orange = triangle = flagged AT and CY: yes; second cue: shape (triangle vs circle) and the note 'Triangles: AT and CY'
+  Chart 3: one colour for all points: yes; second cue: colour carries no information; RO is marked by a bold label
+  Chart 4: grey band = COVID-19 years 2020-2022: yes; second cue: text 'COVID-19 years' on the band and the note 'Grey band: 2020-2022'
+
+Simulated images:
+  -> wrote exercises/11-accessibility/chart1_deuteranopia.png
+  -> wrote exercises/11-accessibility/chart1_protanopia.png
+  -> wrote exercises/11-accessibility/chart1_tritanopia.png
+  -> wrote exercises/11-accessibility/chart2_deuteranopia.png
+  -> wrote exercises/11-accessibility/chart2_protanopia.png
+  -> wrote exercises/11-accessibility/chart2_tritanopia.png
+  -> wrote exercises/11-accessibility/chart3_deuteranopia.png
+  -> wrote exercises/11-accessibility/chart3_protanopia.png
+  -> wrote exercises/11-accessibility/chart3_tritanopia.png
+  -> wrote exercises/11-accessibility/chart4_deuteranopia.png
+  -> wrote exercises/11-accessibility/chart4_protanopia.png
+  -> wrote exercises/11-accessibility/chart4_tritanopia.png
+  -> wrote exercises/11-accessibility/colourblind_pairs.csv

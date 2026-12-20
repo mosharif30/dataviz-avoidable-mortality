@@ -1,0 +1,67 @@
+
+Chart 1 (matplotlib)
+                                    element    kind foreground background  ratio  threshold result                                                                     if failed
+                         Title (13 pt bold)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                              
+                           Subtitle (11 pt)    text    #595959    #FFFFFF   7.00        4.5   pass                                                                              
+              Notes and source line (10 pt)    text    #595959    #FFFFFF   7.00        4.5   pass                                                                              
+     Country codes and axis numbers (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                              
+Value on each bar, on its white box (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                              
+           Label 'EU-27: 86.8' (10 pt bold)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                              
+               Highlighted bar RO (highest) graphic    #D55E00    #FFFFFF   3.87        3.0   pass                                                                              
+                Highlighted bar LU (lowest) graphic    #0072B2    #FFFFFF   5.19        3.0   pass                                                                              
+                                 Other bars graphic    #BBBBBB    #FFFFFF   1.92        3.0   FAIL                    kept: the value is written next to every bar, in dark text
+      RO bar against the next grey bar (LV) graphic    #D55E00    #BBBBBB   2.01        3.0   FAIL kept: RO is also bold and named in the note; bars are separated by white gaps
+      LU bar against the next grey bar (SE) graphic    #0072B2    #BBBBBB   2.70        3.0   FAIL kept: LU is also bold and named in the note; bars are separated by white gaps
+                 EU-27 dashed line on white graphic    #222222    #FFFFFF  15.91        3.0   pass                                                                              
+           EU-27 dashed line over grey bars graphic    #222222    #BBBBBB   8.29        3.0   pass                                                                              
+          EU-27 dashed line over the RO bar graphic    #222222    #D55E00   4.11        3.0   pass                                                                              
+                        Axis line and ticks graphic    #000000    #FFFFFF  21.00        3.0   pass                                                                              
+
+Chart 2 (Altair)
+                          element    kind foreground background  ratio  threshold result                                                         if failed
+               Title (13 pt bold)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                  
+                 Subtitle (11 pt)    text    #595959    #FFFFFF   7.00        4.5   pass                                                                  
+    Notes and source line (10 pt)    text    #595959    #FFFFFF   7.00        4.5   pass                                                                  
+            Country codes (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                  
+  Axis numbers and titles (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                  
+                 Points (circles) graphic    #0072B2    #FFFFFF   5.19        3.0   pass                                                                  
+                     Leader lines graphic    #595959    #FFFFFF   7.00        3.0   pass                                                                  
+             Axis lines and ticks graphic    #888888    #FFFFFF   3.54        3.0   pass                                                                  
+       Triangles AT and CY (fill) graphic    #E69F00    #FFFFFF   2.25        3.0   FAIL                  kept: the triangle has a dark outline (next row)
+        Triangle next to a circle graphic    #E69F00    #0072B2   2.30        3.0   FAIL kept: the shape (triangle or circle) and the note tell them apart
+        Triangle outline on white graphic    #595959    #FFFFFF   7.00        3.0   pass                                                                  
+Triangle outline against its fill graphic    #595959    #E69F00   3.11        3.0   pass                                                                  
+
+Chart 3 (Altair)
+                        element    kind foreground background  ratio  threshold result if failed
+             Title (13 pt bold)    text    #222222    #FFFFFF  15.91        4.5   pass          
+               Subtitle (11 pt)    text    #595959    #FFFFFF   7.00        4.5   pass          
+  Notes and source line (10 pt)    text    #595959    #FFFFFF   7.00        4.5   pass          
+          Country codes (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass          
+Axis numbers and titles (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass          
+               Points (circles) graphic    #0072B2    #FFFFFF   5.19        3.0   pass          
+                   Leader lines graphic    #595959    #FFFFFF   7.00        3.0   pass          
+           Axis lines and ticks graphic    #888888    #FFFFFF   3.54        3.0   pass          
+
+Chart 4 (matplotlib)
+                                             element    kind foreground background  ratio  threshold result                                                                              if failed
+                                  Title (13 pt bold)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                                       
+                                    Subtitle (11 pt)    text    #595959    #FFFFFF   7.00        4.5   pass                                                                                       
+                       Notes and source line (10 pt)    text    #595959    #FFFFFF   7.00        4.5   pass                                                                                       
+                      Axis numbers and title (10 pt)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                                       
+Values 103.4, 89.2, 86.8 (10 pt bold, white outline)    text    #222222    #FFFFFF  15.91        4.5   pass                                                                                       
+ Value 93.3 (2021) inside the grey band (10 pt bold)    text    #222222    #E8E8E8  12.98        4.5   pass                                                                                       
+          Label 'COVID-19 years' on the band (10 pt)    text    #595959    #E8E8E8   5.72        4.5   pass                                                                                       
+                      EU-27 line and points on white graphic    #0072B2    #FFFFFF   5.19        3.0   pass                                                                                       
+                 EU-27 line inside the COVID-19 band graphic    #0072B2    #E8E8E8   4.23        3.0   pass                                                                                       
+                         COVID-19 band against white graphic    #E8E8E8    #FFFFFF   1.23        3.0   FAIL kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022)
+                                 Axis line and ticks graphic    #000000    #FFFFFF  21.00        3.0   pass                                                                                       
+
+Pairs: 46; pass: 40; FAIL: 6; FAIL without a reason to keep it: 0
+
+Alternative checked: the lightest grey with 3:1 on white is #949494 (3.03:1).
+  as bar colour:  RO bar 1.27:1, LU bar 1.71:1 against it (now 2.01 and 2.70 against #BBBBBB)
+  as band colour: EU line 1.71:1, 'COVID-19 years' text 2.31:1, value text 5.24:1 on it (now 4.23, 5.72 and 12.98 on #E8E8E8)
+Alternative checked: vermillion #D55E00 instead of orange for the triangles: 3.87:1 on white, 1.34:1 against the blue circles (orange: 2.25 and 2.30)
+
+-> wrote exercises/11-accessibility/contrast_pairs.csv

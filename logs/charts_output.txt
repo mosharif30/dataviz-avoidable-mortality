@@ -16,8 +16,8 @@ Chart 2
   note:     Triangles: AT and CY. Eurostat flags their out-of-pocket values 'd' (definition differs). Without them: Spearman rho = 0.56, n = 25.
   note:     Country codes: Eurostat (EL = Greece).
   numbers from data/analysis: {'rho': np.float64(0.5397), 'n': 27, 'rho_without_at_cy': np.float64(0.5569), 'n_without_at_cy': 25, 'label check': {'matplotlib': {'labels': 27, 'countries': 27, 'not exactly one label': {}, 'labels for no country': [], 'smallest label-to-point gap (pt)': np.float64(2.5), 'labels closer than 1.5 pt to a point': [], 'overlapping label pairs': []}, 'Altair': {'labels': 27, 'countries': 27, 'not exactly one label': {}, 'labels for no country': []}}}
-  -> wrote report/figures/tests/chart2_matplotlib.png (165957 bytes)
-  -> wrote report/figures/tests/chart2_altair.png (393731 bytes)
+  -> wrote report/figures/tests/chart2_matplotlib.png (166254 bytes)
+  -> wrote report/figures/tests/chart2_altair.png (394367 bytes)
   -> wrote report/figures/data/chart2_data.csv (4584 bytes)
 
 Chart 3

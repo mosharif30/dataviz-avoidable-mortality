@@ -1,0 +1,6 @@
+chart,pair,colour 1,colour 2,normal vision,deuteranopia,protanopia,tritanopia
+1,highest country (RO) vs other bars,#D55E00,#BBBBBB,40.1,33.7,38.6,42.4
+1,lowest country (LU) vs other bars,#0072B2,#BBBBBB,41.1,42.1,36.0,34.9
+1,highest (RO) vs lowest (LU),#D55E00,#0072B2,62.4,56.2,49.1,59.4
+2,AT and CY (flagged) vs other countries,#E69F00,#0072B2,64.7,64.4,56.9,53.5
+4,COVID-19 years (band) vs other years,#E8E8E8,#FFFFFF,6.8,6.8,6.8,6.8

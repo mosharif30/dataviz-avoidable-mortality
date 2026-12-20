@@ -124,7 +124,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - `chart1.png`: matplotlib. Its axis ticks are sparser and more readable.
   - `chart2.png`: Altair. The country labels do not overlap.
   - `chart3.png`: Altair. The labels do not overlap and no label is drawn twice.
-  - `chart4.png`: matplotlib, y axis from 0, **for now**. Chart 4 stays open: the student will choose between it and `chart4_matplotlib_axis80.png` (y axis from 80 to 110, with the note "Y-axis starts at 80.") after seeing both.
+  - `chart4.png`: matplotlib, the axis80 version (`chart4_matplotlib_axis80.png`: y axis from 80 to 110, with the note "Y-axis starts at 80."). Chosen by the student after seeing both versions. The EU values stay between 86.8 and 103.4, so with the axis from 80 the change that Q4 asks about is visible. On a line chart the slope carries the message, and the note under the chart says the y axis starts at 80.
 
   The versions not chosen stay in `report/figures/tests/`.
 - **Reason:** The student's sketches take precedence. Where a sketch leaves out labels to save space by hand, the description keeps the charts readable without colour alone. Hand-set label offsets broke in the first test run (overlaps, labels next to the wrong point), and automatic placement gives the same positions in both libraries.
@@ -136,4 +136,26 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Chart 1 in Altair: dropped, because the matplotlib axis ticks are sparser and more readable.
   - Charts 2 and 3 in matplotlib: dropped, because in the first test run labels overlapped (for example FI and DK) and some looked as if drawn twice. These problems were fixed afterwards and the fixed versions pass the label check, but the choice stays with Altair.
   - Chart 4 in Altair: dropped; chart 4 is drawn with matplotlib.
+  - Chart 4 with the y axis from 0: dropped. With values between 86.8 and 103.4, the change asked about in Q4 is hard to see on an axis from 0.
   - Rho in both the title and the subtitle of charts 2 and 3: it was shown twice.
+
+## D11: Accessibility check of the final charts (Exercise 11)
+
+- **Date:** 2026-12-20
+- **Decision:** The four final charts are checked with code:
+  - `src/contrast.py`: WCAG contrast of every text and graphic colour pair. Thresholds: 4.5:1 for text, 3:1 for graphical parts.
+  - `src/colourblind.py`: colorspacious 1.1.2 simulations of deuteranopia, protanopia and tritanopia; the hue of each colour; and data checks that colour is never the only cue.
+  - `src/alt_texts.py`: alternative texts with numbers read from `data/analysis`.
+
+  One failing pair was fixed. The orange triangles of chart 2 (2.25:1 on white) now have a dark grey outline (`TRIANGLE_EDGE` = #595959, 7.00:1 on white, 3.11:1 against the orange), in both libraries.
+
+  Five failing pairs were kept on purpose; the reason for each is in `src/contrast.py`:
+  - The grey bars of chart 1 (1.92:1 on white): the value is written next to every bar.
+  - The RO and LU bars against the grey bars (2.01:1 and 2.70:1): these bars are also bold and named in the note.
+  - The orange triangle next to a blue circle (2.30:1): the shape and the note tell them apart.
+  - The COVID-19 band of chart 4 (1.23:1 on white): it is named by text on the band and in the note.
+- **Reason:** Each kept pair has a second cue that is not colour. A darker grey would break other pairs. The lightest grey with 3:1 on white, #949494, would leave only 1.27:1 and 1.71:1 between it and the RO and LU bars. As the band colour, it would leave 1.71:1 for the EU line and 2.31:1 for the "COVID-19 years" text. The outline keeps the Okabe-Ito orange, so the colours stay the same across charts.
+- **Rejected options:**
+  - A darker grey for the bars or the band: numbers above.
+  - Vermillion instead of orange for the triangles: 3.87:1 on white, but only 1.34:1 against the blue circles, and vermillion already means "highest" in chart 1.
+  - Checking contrast by eye only: the student adds a manual check with a contrast checker in the report.
