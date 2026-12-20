@@ -34,6 +34,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Rejected options:**
   - Saving or exporting conversations by hand: easy to forget, and the logs would be inconsistent.
   - Writing a new logging script from scratch: the existing hooks already work, so a new script would add work and risk.
+- **Note (2026-12-20):** Session `2da4cc1c` was run from the home folder, not the repo root, so the hooks did not run. Its file `ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_2da4cc1c.md` was built manually from the complete transcript with the hook's own function (`save_session` in `.claude/hooks/ai_usage_log.py`). Home-folder paths were then replaced with `~`, because the hook redacts only emails and passwords. The file has 1 `## Prompt` heading, which matches the 1 real user message in the transcript.
 
 ## D4: Quoting tool outputs safely in the session logs
 
