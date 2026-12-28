@@ -13,7 +13,7 @@ PASS  one repository link, the same everywhere: 20 link targets on github.com, a
 PASS  the cover gives that link
 PASS  each source: licence, terms of use, written permission: 2 sources
 PASS  each chart: Data/licence/tool line, answer, text, limits, image: 4 charts on 8 slides
-PASS  each chart image is at least 60% of the page width: chart 1: 62.2%, chart 2: 62.2%, chart 3: 62.2%, chart 4: 61.1%
+PASS  each chart image is at least 60% of the page width: chart 1: 62.2%, chart 2: 62.2%, chart 3: 62.2%, chart 4: 62.2%
 PASS  at least two different tools in the chart lines (Python libraries together count as one): matplotlib, Altair, Altair, Datawrapper -> 2 tools: Datawrapper, Python
 PASS  at least one final chart made with a tool that is not a Python library: 1 of 4 charts: Datawrapper
 PASS  each chart image has its alternative text in the tagged PDF: 4 of 4 texts of alt_texts.md found as /Alt; 5 images with /Alt (4 charts + the cover image)

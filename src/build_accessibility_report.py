@@ -35,6 +35,9 @@ LINK = (ROOT / "report/figures/datawrapper/link.txt").read_text().strip()
 DW = ct.datawrapper_colours()
 BAND = DW["band label"][1]
 YAX, SRC = DW["y axis numbers"], DW["source line"]
+W4, H4 = ct.datawrapper_layout()[2]["size"]
+SC = min(ct.SLIDE_ROOM[0] / W4, ct.SLIDE_ROOM[1] / H4)  # inches per pixel on the slide
+PT4 = {k: px * SC * 72 for k, px in ct.datawrapper_text_sizes().items()}
 q = {1: "Q2", 2: "Q1", 3: "Q3", 4: "Q4"}
 r = lambda a, b: "%.2f:1" % ct.contrast(a, b)
 g3, g45 = ct.lightest_grey_for(3.0), ct.lightest_grey_for(4.5)
@@ -61,9 +64,12 @@ changes = {
  4: ("**Rebuilt with another tool.** The final chart 4 was first drawn with matplotlib. It was rebuilt by hand in Datawrapper from the same data "
      "(`report/figures/data/chart4_data.csv`), because Python libraries used together count as one tool (decision D19). The checks above were run again on the new image; "
      "the matplotlib version stays in `report/figures/tests/`. The numbers are the same, so the alternative text did not change.\n\n"
-     f"**Open.** Two text pairs are below 4.5:1: the y axis numbers ({YAX[0]}, {r(*YAX)}) and the line with the author, source and tool ({SRC[0]}, {r(*SRC)}). "
-     f"In the matplotlib version every text pair passed. The lightest grey with 4.5:1 on white is {g45} ({r(g45, ct.WHITE)}). "
-     "The image was not edited: a darker colour can only be set in Datawrapper. What I do about these two pairs: TO DECIDE BY STUDENT\n\n"
+     "**Contrast fixed.** In the first Datawrapper export the y axis numbers (#A2A2A2, 2.55:1) and the line with the author, source and tool (#888888, 3.54:1) were below 4.5:1. "
+     "Layout changed to \"Datawrapper (high contrast)\" and the export width reduced from 800 to 640 px, to fix the contrast of the axis numbers and the source line and the text size on the slide. "
+     "At 640 px wide the image was too tall for the slide (1320 × 1000 px, 47.8% of the slide width), so the export size in the end became 630 × 350. "
+     f"The contrast is fixed: the axis numbers are now {YAX[0]} ({r(*YAX)}) and the source line {SRC[0]} ({r(*SRC)}), and every text pair passes.\n\n"
+     f"**Text size on the slide: {'fixed' if min(PT4.values()) >= 9.95 else 'not fixed'}.** The final image is {W4} × {H4} px; in the {ct.SLIDE_ROOM[0]} × {ct.SLIDE_ROOM[1]} in of the slide it is {W4 * SC:.2f} in wide "
+     f"({100 * W4 * SC / 13.333:.1f}% of the slide width; decision D15 asks for at least 60%), and its smallest text is {min(PT4.values()):.1f} pt (D15 asks for at least 10 pt).\n\n"
      f"**Kept.** Two graphical pairs are below 3:1. The COVID-19 band on white ({r(BAND, ct.WHITE)}, lighter than the {r(C.BAND_GREY, ct.WHITE)} of the matplotlib version) "
      f"is a background zone. It is named by the text \"COVID-19 years\" on it ({r(*DW['band label'])}) and by the note (\"Grey band: 2020–2022\"). "
      f"The gridlines ({r(*DW['gridline'])}) are guide lines only: the values 103.4, 89.2, 93.3 and 86.8 are written next to the line.\n\n"
@@ -80,11 +86,11 @@ out = ["# Exercise 11 · Accessibility check",
  "",
  "The four final charts in `report/figures/final/` are checked with code. Each section follows the order of the exercise: the chart, contrast, colour-blind safety, the alternative text, and what was changed.",
  "",
- "- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: in a box around each part, the most common colour is the background and the darkest one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).",
+ "- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: the parts are found in the image at any size; in the box of each part the most common colour is the background and the next one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).",
  "- **Colour-blind safety:** `python src/colourblind.py` uses colorspacious 1.1.2 (the Machado et al. 2009 model, severity 100) to simulate deuteranopia, protanopia and tritanopia for each final chart. It also lists the hue of every colour used (CIELCh), computes the colour difference (CAM02-UCS ΔE) of each pair of colours that tells two groups apart, and checks in the chart data that every such group also has a cue that is not colour. Results: `exercises/11-accessibility/`, `logs/colourblind_output.txt`.",
  "- **Alternative texts:** `python src/alt_texts.py` writes `report/figures/final/alt_texts.md`. Every number is read from `data/analysis`.",
  "",
- f"Overall: {len(pairs)} colour pairs, {(pairs['result']=='pass').sum()} pass, {(pairs['result']=='FAIL').sum()} below the threshold. One failing pair was fixed (chart 2, not counted here), {kept} are kept with a reason (charts 1, 2 and 4), and {still_open} are open: two text pairs of chart 4. All the other text pairs pass. No chart uses green, so red and green are never next to each other. See decisions D11 and D19.",
+ f"Overall: {len(pairs)} colour pairs, {(pairs['result']=='pass').sum()} pass, {(pairs['result']=='FAIL').sum()} below the threshold. {kept} are kept with a reason (charts 1, 2 and 4) and {still_open} are open. Every text pair passes. Three failing pairs were fixed: one in chart 2 and two in chart 4. No chart uses green, so red and green are never next to each other. See decisions D11 and D19.",
 ]
 for n in range(1, 5):
     p = pairs[pairs["chart"] == f"Chart {n}"]
@@ -116,10 +122,15 @@ for n in range(1, 5):
     out.append("- Simulations: " + ", ".join(f"[{k}](11-accessibility/chart{n}_{k}.png)" for k in ("deuteranopia", "protanopia", "tritanopia")) + ".")
     if n == 4:
         out[-1] = out[-1].replace("- Simulations:", "- Simulations of the new image with colorspacious:")
-        out.append("- Datawrapper's own check: the chart in the editor with the \"Colorblind check\" on "
-                   "([screenshot](11-accessibility/chart4_datawrapper_colourblind.png)). In this view the line, the grey band, "
-                   "its label and the four values can still be seen and told apart. The screenshot does not name the type of colour "
-                   "blindness; its line colour (#3C6DB2) is closest to our deuteranopia simulation (#3B67B1). It shows one type only.")
+        out.append("- Datawrapper's own check, in the editor with the \"Colorblind check\" on and the high-contrast layout. "
+                   "The screenshots show which icon is selected but not its name, so the type is inferred from the colour of the line, "
+                   "compared with our colorspacious simulations of the same blue:")
+        out.append("  - [Screenshot 1](11-accessibility/chart4_datawrapper_colourblind.png), first icon after \"None\": "
+                   "line #3C6DB2, closest to deuteranopia (our simulation: #3B67B1).")
+        out.append("  - [Screenshot 2](11-accessibility/chart4_datawrapper_colourblind_2.png), second icon after \"None\": "
+                   "line #536AAB, closest to protanopia (our simulation: #5375B5).")
+        out.append("  - In both, the line, the grey band, its label and the four values can still be seen and told apart. "
+                   "The editor preview is 600 × 494 px, so its shape differs from the 630 × 350 export; tritanopia is covered only by our simulation.")
     body = alts[n].strip().split("\n\n")
     text_parts = [b for b in body if b.startswith("**")]
     out += ["", "### 4. Alternative text" + (" and long description" if n in (2, 3) else ""), "", *sum(([t, ""] for t in text_parts), [])][:-1]

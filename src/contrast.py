@@ -34,44 +34,136 @@ _spec.loader.exec_module(charts)
 WHITE = "#FFFFFF"
 MPL_AXIS = matplotlib.colors.to_hex(matplotlib.rcParams["axes.edgecolor"]).upper()  # spines
 ALT_AXIS = "#888888"  # Vega default axis line and tick colour, measured in the Altair PNGs
-# A pair below the threshold that is neither fixed nor kept with a reason
-OPEN = "open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT)"
 THRESHOLD = {"text": 4.5, "large text": 3.0, "graphic": 3.0}
 
 
-# Chart 4 (Datawrapper): where to read each colour in the exported image, as (left, top, right,
-# bottom) in pixels. The boxes fit this image size only; after an export of another size they
-# have to be set again.
+# Chart 4 (Datawrapper): the parts are found in the exported image itself, at any size.
 DW_IMAGE = charts.FINAL_FROM[4]
-DW_SIZE = (1640, 972)
-DW_BOXES = {
-    "title": (15, 20, 1600, 120), "subtitle": (15, 140, 960, 175),
-    "y axis numbers": (15, 195, 64, 820), "x axis numbers": (60, 820, 1630, 850),
-    "values": (1060, 640, 1125, 668), "value in band": (1305, 490, 1370, 518),
-    "band label": (1250, 295, 1450, 325), "note": (15, 885, 1600, 918),
-    "source line": (15, 925, 1300, 955), "line": (100, 345, 1050, 625),
-    "line in band": (1225, 520, 1460, 620), "gridline": (200, 200, 1200, 215),
-}
-MIN_PIXELS = 20  # a colour counts only with at least this many pixels (not a single stray one)
+SLIDE_ROOM = (8.3, 4.83)  # inches for the image on the chart 4 slide (src/build_report.py)
+ROBOTO_CAP = 0.711  # height of a Roboto capital or digit, as a share of the font size
+
+
+def _hex(rgb):
+    return "#%02X%02X%02X" % tuple(int(v) for v in rgb)
+
+
+def _runs(flags, join=1):
+    """[(start, end)] of the True runs in a 1-D array; gaps shorter than `join` are closed."""
+    idx = np.flatnonzero(flags)
+    if not len(idx):
+        return []
+    return [(int(g[0]), int(g[-1]) + 1) for g in np.split(idx, np.flatnonzero(np.diff(idx) > join) + 1)]
+
+
+def _colours(pixels):
+    """[(hex colour, count)] of an array of pixels, the most common first."""
+    values, counts = np.unique(pixels.reshape(-1, 3), axis=0, return_counts=True)
+    return [(_hex(values[k]), int(counts[k])) for k in np.argsort(-counts)]
+
+
+def datawrapper_layout(path=DW_IMAGE):
+    """Find the parts of the Datawrapper image. Returns (pixels, boxes, geometry).
+
+    The line is the only strong colour, the band the largest light area after the background,
+    the gridlines the rows with one colour across the plot. Texts are the groups of rows above
+    and below the plot, and the dark pixels inside it. boxes: {part: (left, top, right, bottom)}.
+    """
+    a = np.asarray(Image.open(path).convert("RGB")).astype(int)
+    height, width = a.shape[:2]
+    common = _colours(a)
+    background, band = common[0][0], common[1][0]
+    rgb = lambda h: np.array([int(h[k:k + 2], 16) for k in (1, 3, 5)])  # noqa: E731
+    ink = (a != rgb(background)).any(axis=2)
+    is_band = (a == rgb(band)).all(axis=2)
+    band_cols = _runs(is_band.sum(axis=0) > 0.3 * height)
+    band_rows = _runs(is_band.sum(axis=1) > 0, join=4)
+    assert len(band_cols) >= 1, "no band found"
+    bx0, bx1 = band_cols[0][0], band_cols[-1][1]
+    band_rows = max(band_rows, key=lambda r: r[1] - r[0])
+    line = (a.max(axis=2) - a.min(axis=2)) > 60
+    lx, ly = np.flatnonzero(line.any(axis=0)), np.flatnonzero(line.any(axis=1))
+
+    # gridlines: one colour in more than half of the row
+    grid_colour, grid_rows = None, np.zeros(height, dtype=bool)
+    for y in range(band_rows[0] - 4, band_rows[1] + 5):
+        row = [c for c in _colours(a[y]) if c[0] not in (background, band)]
+        if row and row[0][1] > 0.5 * width:
+            grid_colour, grid_rows[y] = row[0][0], True
+    grid = _runs(grid_rows)
+    top, bottom = grid[0][0], grid[-1][1]
+    on_grid = np.flatnonzero((a[grid[-1][0]] == rgb(grid_colour)).all(axis=1))
+    gx0, gx1 = int(on_grid[0]), int(on_grid[-1]) + 1
+
+    # text above and below the plot, line by line
+    above = _runs(ink[:top - 12].any(axis=1))
+    below = _runs(ink[bottom + 3:].any(axis=1))
+    below = [(y0 + bottom + 3, y1 + bottom + 3) for y0, y1 in below]
+    below = [r for r in below if r[1] - r[0] > 5]
+    # the note and the source line can each take several lines; their text colours differ
+    row_colour = [_colours(a[y0:y1])[1][0] for y0, y1 in below]
+    first_source = next(k for k in range(1, len(below)) if row_colour[k] == row_colour[-1])
+    assert first_source > 1, "note and source line have the same colour"
+    boxes = {"title": (0, above[0][0], width, above[-2][1]), "subtitle": (0, above[-1][0], width, above[-1][1]),
+             "x axis numbers": (0, below[0][0], width, below[0][1]),
+             "note": (0, below[1][0], width, below[first_source - 1][1]),
+             "source line": (0, below[first_source][0], width, below[-1][1])}
+    # the lowest y axis number reaches below the last gridline: keep it out of the row of years
+    label_h = below[0][1] - below[0][0]
+    boxes["y axis numbers"] = (0, top - label_h // 2, gx0 - 8, bottom + label_h // 2 - 1)
+
+    # dark text inside the plot
+    dark = (a.max(axis=2) < 0x70) & ~line
+    dark[:, :gx0 - 8] = False
+    dark[:top] = dark[bottom:] = False
+    inside = _runs(dark[:, bx0:bx1].any(axis=1), join=8)
+    assert len(inside) == 2, "expected the band label and one value in the band"
+    boxes["band label"] = (bx0, inside[0][0], bx1, inside[0][1])
+    boxes["value in band"] = (bx0, inside[1][0], bx1, inside[1][1])
+    outside = dark.copy()
+    outside[:, bx0 - 12:bx1 + 12] = False
+    vx = _runs(outside.any(axis=0), join=20)
+    assert len(vx) == 3, "expected three values outside the band"
+    vy = np.flatnonzero(outside[:, vx[1][0]:vx[1][1]].any(axis=1))
+    boxes["values"] = (vx[1][0], int(vy[0]), vx[1][1], int(vy[-1]) + 1)
+
+    boxes["line"] = (int(lx[0]), int(ly[0]), bx0, int(ly[-1]) + 1)
+    in_band = np.flatnonzero(line[:, bx0:bx1].any(axis=1))
+    boxes["line in band"] = (bx0, int(in_band[0]), bx1, int(in_band[-1]) + 1)
+    boxes["gridline"] = (gx0, top - 6, bx0, top + 6)
+    geometry = {"size": (width, height), "gridlines": [(y0 + y1) / 2 for y0, y1 in grid], "band x": (bx0, bx1),
+                "line x": (int(lx[0]), int(lx[-1]) + 1), "line": line, "grid colour": grid_colour}
+    return a, boxes, geometry
 
 
 def datawrapper_colours(path=DW_IMAGE):
-    """{box name: (foreground, background)} read from the pixels of the Datawrapper image.
+    """{part: (foreground, background)} read from the pixels of the Datawrapper image.
 
-    Background: the most common colour in the box. Foreground: the darkest colour in the box
-    with at least MIN_PIXELS pixels, which is the full colour of the text or line; the lighter
-    colours between the two are the smoothed edges.
+    Background: the most common colour in the box of the part. Foreground: the next most common
+    one, which is the full colour of the text or line (the smoothed edges have many different
+    colours); the gridlines that cross a box do not count.
     """
-    image = Image.open(path).convert("RGB")
-    if image.size != DW_SIZE:
-        raise ValueError("%s is %s px, DW_BOXES are set for %s" % (path, image.size, DW_SIZE))
+    a, boxes, geometry = datawrapper_layout(path)
     found = {}
-    for name, box in DW_BOXES.items():
-        colours, counts = np.unique(np.asarray(image.crop(box)).reshape(-1, 3), axis=0, return_counts=True)
-        hexes = ["#%02X%02X%02X" % tuple(int(v) for v in c) for c in colours]
-        background = hexes[int(counts.argmax())]
-        found[name] = (min((h for h, n in zip(hexes, counts) if n >= MIN_PIXELS), key=luminance), background)
+    for name, (x0, y0, x1, y1) in boxes.items():
+        colours = [c for c, _ in _colours(a[y0:y1, x0:x1]) if name == "gridline" or c != geometry["grid colour"]]
+        found[name] = (colours[1], colours[0])
     return found
+
+
+def datawrapper_text_sizes(path=DW_IMAGE):
+    """{part: font size in image pixels}, from the height of the first letter or digit (Roboto)."""
+    a, boxes, _ = datawrapper_layout(path)
+    colours, sizes = datawrapper_colours(path), {}
+    for name in ("title", "subtitle", "y axis numbers", "x axis numbers", "values", "value in band",
+                 "band label", "note", "source line"):
+        x0, y0, x1, y1 = boxes[name]
+        fg, bg = (int(c[1:3], 16) for c in colours[name])
+        ink = a[y0:y1, x0:x1, 0] < (fg + bg) / 2
+        rows = _runs(ink.any(axis=1), join=3)[0]
+        first = _runs(ink[rows[0]:rows[1]].any(axis=0))[0]
+        ys = np.flatnonzero(ink[rows[0]:rows[1], first[0]:first[1]].any(axis=1))
+        sizes[name] = (int(ys[-1]) - int(ys[0]) + 1) / ROBOTO_CAP
+    return sizes
 
 
 def luminance(hex_colour):
@@ -140,13 +232,13 @@ def pairs():
     add("Chart 4", "Datawrapper", [
         ("Title (bold)", "text", *dw["title"]),
         ("Subtitle", "text", *dw["subtitle"]),
-        ("Y axis numbers", "text", *dw["y axis numbers"], OPEN),
+        ("Y axis numbers", "text", *dw["y axis numbers"]),
         ("X axis numbers (years)", "text", *dw["x axis numbers"]),
         ("Values 103.4, 89.2, 86.8", "text", *dw["values"]),
         ("Value 93.3 inside the grey band", "text", *dw["value in band"]),
         ("Label 'COVID-19 years' on the band", "text", *dw["band label"]),
         ("Note under the chart (italic)", "text", *dw["note"]),
-        ("Author, source and tool line", "text", *dw["source line"], OPEN),
+        ("Author, source and tool line", "text", *dw["source line"]),
         ("EU-27 line on white", "graphic", *dw["line"]),
         ("EU-27 line inside the COVID-19 band", "graphic", *dw["line in band"]),
         ("COVID-19 band against white", "graphic", dw["band label"][1], dw["subtitle"][1],
@@ -204,6 +296,12 @@ def main():
           "%.2f:1 against the blue circles (orange: %.2f and %.2f)"
           % (charts.VERMILLION, contrast(charts.VERMILLION, WHITE), contrast(charts.VERMILLION, charts.BLUE),
              contrast(charts.ORANGE, WHITE), contrast(charts.ORANGE, charts.BLUE)))
+    width, height = datawrapper_layout()[2]["size"]
+    scale = min(SLIDE_ROOM[0] / width, SLIDE_ROOM[1] / height)
+    print("\nChart 4 on its slide: image %d x %d px, drawn %.2f x %.2f in (%.1f%% of the slide width)"
+          % (width, height, width * scale, height * scale, 100 * width * scale / 13.333))
+    for name, px in datawrapper_text_sizes().items():
+        print("  %-16s %4.1f px = %4.1f pt" % (name, px, px * scale * 72))
     print("\n-> wrote %s" % (OUT / "contrast_pairs.csv").relative_to(ROOT))
 
 

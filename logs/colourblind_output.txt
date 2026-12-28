@@ -17,11 +17,11 @@ Colours used in each final chart (CIELCh: lightness, chroma, hue in degrees)
      4              band #F3F3F3 95.8  0.0 302.0   neutral (grey)
      4             title #000000  0.0  0.0   0.0   neutral (grey)
      4 values and labels #181818  8.2  0.0 302.0   neutral (grey)
-     4             years #747474 48.8  0.0 302.0   neutral (grey)
+     4             years #333333 21.2  0.0 302.0   neutral (grey)
      4              note #656565 42.8  0.0 302.0   neutral (grey)
-     4       source line #888888 56.7  0.0 302.0   neutral (grey)
-     4    y axis numbers #A2A2A2 66.6  0.0 302.0   neutral (grey)
-     4         gridlines #E7E7E7 91.6  0.0 302.0   neutral (grey)
+     4       source line #545454 35.7  0.0 302.0   neutral (grey)
+     4    y axis numbers #5A5A5A 38.2  0.0 302.0   neutral (grey)
+     4         gridlines #D8D8D8 86.3  0.0 302.0   neutral (grey)
   chart 1: green used: False; red and green together: False
   chart 2: green used: False; red and green together: False
   chart 3: green used: False; red and green together: False

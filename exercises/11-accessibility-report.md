@@ -2,11 +2,11 @@
 
 The four final charts in `report/figures/final/` are checked with code. Each section follows the order of the exercise: the chart, contrast, colour-blind safety, the alternative text, and what was changed.
 
-- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: in a box around each part, the most common colour is the background and the darkest one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).
+- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: the parts are found in the image at any size; in the box of each part the most common colour is the background and the next one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).
 - **Colour-blind safety:** `python src/colourblind.py` uses colorspacious 1.1.2 (the Machado et al. 2009 model, severity 100) to simulate deuteranopia, protanopia and tritanopia for each final chart. It also lists the hue of every colour used (CIELCh), computes the colour difference (CAM02-UCS ΔE) of each pair of colours that tells two groups apart, and checks in the chart data that every such group also has a cue that is not colour. Results: `exercises/11-accessibility/`, `logs/colourblind_output.txt`.
 - **Alternative texts:** `python src/alt_texts.py` writes `report/figures/final/alt_texts.md`. Every number is read from `data/analysis`.
 
-Overall: 48 colour pairs, 39 pass, 9 below the threshold. One failing pair was fixed (chart 2, not counted here), 7 are kept with a reason (charts 1, 2 and 4), and 2 are open: two text pairs of chart 4. All the other text pairs pass. No chart uses green, so red and green are never next to each other. See decisions D11 and D19.
+Overall: 48 colour pairs, 41 pass, 7 below the threshold. 7 are kept with a reason (charts 1, 2 and 4) and 0 are open. Every text pair passes. Three failing pairs were fixed: one in chart 2 and two in chart 4. No chart uses green, so red and green are never next to each other. See decisions D11 and D19.
 
 ## Chart 1 (Q2)
 
@@ -191,23 +191,23 @@ Tool: `src/contrast.py` (WCAG 2.x formula).
 |---|---|---|---|---|---|---|---|
 | Title (bold) | text | `#000000` | `#FFFFFF` | 21.00:1 | 4.5:1 | pass | – |
 | Subtitle | text | `#181818` | `#FFFFFF` | 17.76:1 | 4.5:1 | pass | – |
-| Y axis numbers | text | `#A2A2A2` | `#FFFFFF` | 2.55:1 | 4.5:1 | FAIL | open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT) |
-| X axis numbers (years) | text | `#747474` | `#FFFFFF` | 4.67:1 | 4.5:1 | pass | – |
+| Y axis numbers | text | `#5A5A5A` | `#FFFFFF` | 6.90:1 | 4.5:1 | pass | – |
+| X axis numbers (years) | text | `#333333` | `#FFFFFF` | 12.63:1 | 4.5:1 | pass | – |
 | Values 103.4, 89.2, 86.8 | text | `#181818` | `#FFFFFF` | 17.76:1 | 4.5:1 | pass | – |
 | Value 93.3 inside the grey band | text | `#181818` | `#F3F3F3` | 16.00:1 | 4.5:1 | pass | – |
 | Label 'COVID-19 years' on the band | text | `#181818` | `#F3F3F3` | 16.00:1 | 4.5:1 | pass | – |
 | Note under the chart (italic) | text | `#656565` | `#FFFFFF` | 5.83:1 | 4.5:1 | pass | – |
-| Author, source and tool line | text | `#888888` | `#FFFFFF` | 3.54:1 | 4.5:1 | FAIL | open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT) |
+| Author, source and tool line | text | `#545454` | `#FFFFFF` | 7.57:1 | 4.5:1 | pass | – |
 | EU-27 line on white | graphic | `#0072B2` | `#FFFFFF` | 5.19:1 | 3.0:1 | pass | – |
 | EU-27 line inside the COVID-19 band | graphic | `#0072B2` | `#F3F3F3` | 4.67:1 | 3.0:1 | pass | – |
 | COVID-19 band against white | graphic | `#F3F3F3` | `#FFFFFF` | 1.11:1 | 3.0:1 | FAIL | kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022) |
-| Horizontal gridlines on white | graphic | `#E7E7E7` | `#FFFFFF` | 1.24:1 | 3.0:1 | FAIL | kept: guide lines only; the four values named in the text are written next to the line |
+| Horizontal gridlines on white | graphic | `#D8D8D8` | `#FFFFFF` | 1.43:1 | 3.0:1 | FAIL | kept: guide lines only; the four values named in the text are written next to the line |
 
 Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
 
 ### 3. Colour-blind safety
 
-Colours in this chart: line `#0072B2` (blue / purple, hue 266°); band `#F3F3F3` (neutral (grey)); title `#000000` (neutral (grey)); values and labels `#181818` (neutral (grey)); years `#747474` (neutral (grey)); note `#656565` (neutral (grey)); source line `#888888` (neutral (grey)); y axis numbers `#A2A2A2` (neutral (grey)); gridlines `#E7E7E7` (neutral (grey)).
+Colours in this chart: line `#0072B2` (blue / purple, hue 266°); band `#F3F3F3` (neutral (grey)); title `#000000` (neutral (grey)); values and labels `#181818` (neutral (grey)); years `#333333` (neutral (grey)); note `#656565` (neutral (grey)); source line `#545454` (neutral (grey)); y axis numbers `#5A5A5A` (neutral (grey)); gridlines `#D8D8D8` (neutral (grey)).
 
 - Red and green next to each other: **no**. Green is used: no; red or red-orange is used: no.
 - Colour difference (CAM02-UCS ΔE) of the colours that tell groups apart, in normal vision and in the three simulations:
@@ -219,7 +219,10 @@ Colours in this chart: line `#0072B2` (blue / purple, hue 266°); band `#F3F3F3`
 - Colour as the only cue: checked in the chart data by `src/colourblind.py` (output in `logs/colourblind_output.txt`):
   - grey band = COVID-19 years 2020-2022: yes; second cue: text 'COVID-19 years' on the band and the note 'Grey band: 2020-2022'.
 - Simulations of the new image with colorspacious: [deuteranopia](11-accessibility/chart4_deuteranopia.png), [protanopia](11-accessibility/chart4_protanopia.png), [tritanopia](11-accessibility/chart4_tritanopia.png).
-- Datawrapper's own check: the chart in the editor with the "Colorblind check" on ([screenshot](11-accessibility/chart4_datawrapper_colourblind.png)). In this view the line, the grey band, its label and the four values can still be seen and told apart. The screenshot does not name the type of colour blindness; its line colour (#3C6DB2) is closest to our deuteranopia simulation (#3B67B1). It shows one type only.
+- Datawrapper's own check, in the editor with the "Colorblind check" on and the high-contrast layout. The screenshots show which icon is selected but not its name, so the type is inferred from the colour of the line, compared with our colorspacious simulations of the same blue:
+  - [Screenshot 1](11-accessibility/chart4_datawrapper_colourblind.png), first icon after "None": line #3C6DB2, closest to deuteranopia (our simulation: #3B67B1).
+  - [Screenshot 2](11-accessibility/chart4_datawrapper_colourblind_2.png), second icon after "None": line #536AAB, closest to protanopia (our simulation: #5375B5).
+  - In both, the line, the grey band, its label and the four values can still be seen and told apart. The editor preview is 600 × 494 px, so its shape differs from the 630 × 350 export; tritanopia is covered only by our simulation.
 
 ### 4. Alternative text
 
@@ -229,9 +232,11 @@ Colours in this chart: line `#0072B2` (blue / purple, hue 266°); band `#F3F3F3`
 
 **Rebuilt with another tool.** The final chart 4 was first drawn with matplotlib. It was rebuilt by hand in Datawrapper from the same data (`report/figures/data/chart4_data.csv`), because Python libraries used together count as one tool (decision D19). The checks above were run again on the new image; the matplotlib version stays in `report/figures/tests/`. The numbers are the same, so the alternative text did not change.
 
-**Open.** Two text pairs are below 4.5:1: the y axis numbers (#A2A2A2, 2.55:1) and the line with the author, source and tool (#888888, 3.54:1). In the matplotlib version every text pair passed. The lightest grey with 4.5:1 on white is #767676 (4.54:1). The image was not edited: a darker colour can only be set in Datawrapper. What I do about these two pairs: TO DECIDE BY STUDENT
+**Contrast fixed.** In the first Datawrapper export the y axis numbers (#A2A2A2, 2.55:1) and the line with the author, source and tool (#888888, 3.54:1) were below 4.5:1. Layout changed to "Datawrapper (high contrast)" and the export width reduced from 800 to 640 px, to fix the contrast of the axis numbers and the source line and the text size on the slide. At 640 px wide the image was too tall for the slide (1320 × 1000 px, 47.8% of the slide width), so the export size in the end became 630 × 350. The contrast is fixed: the axis numbers are now #5A5A5A (6.90:1) and the source line #545454 (7.57:1), and every text pair passes.
 
-**Kept.** Two graphical pairs are below 3:1. The COVID-19 band on white (1.11:1, lighter than the 1.23:1 of the matplotlib version) is a background zone. It is named by the text "COVID-19 years" on it (16.00:1) and by the note ("Grey band: 2020–2022"). The gridlines (1.24:1) are guide lines only: the values 103.4, 89.2, 93.3 and 86.8 are written next to the line.
+**Text size on the slide: fixed.** The final image is 1300 × 740 px; in the 8.3 × 4.83 in of the slide it is 8.30 in wide (62.3% of the slide width; decision D15 asks for at least 60%), and its smallest text is 10.3 pt (D15 asks for at least 10 pt).
+
+**Kept.** Two graphical pairs are below 3:1. The COVID-19 band on white (1.11:1, lighter than the 1.23:1 of the matplotlib version) is a background zone. It is named by the text "COVID-19 years" on it (16.00:1) and by the note ("Grey band: 2020–2022"). The gridlines (1.43:1) are guide lines only: the values 103.4, 89.2, 93.3 and 86.8 are written next to the line.
 
 A darker band was checked: with #949494, the lightest grey with 3:1 on white, the EU line would drop to 1.71:1 (now 4.67:1), below 3:1.
 

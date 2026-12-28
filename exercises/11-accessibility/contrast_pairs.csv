@@ -36,14 +36,14 @@ Chart 3,Altair,Leader lines,graphic,#595959,#FFFFFF,7.0,3.0,pass,
 Chart 3,Altair,Axis lines and ticks,graphic,#888888,#FFFFFF,3.54,3.0,pass,
 Chart 4,Datawrapper,Title (bold),text,#000000,#FFFFFF,21.0,4.5,pass,
 Chart 4,Datawrapper,Subtitle,text,#181818,#FFFFFF,17.76,4.5,pass,
-Chart 4,Datawrapper,Y axis numbers,text,#A2A2A2,#FFFFFF,2.55,4.5,FAIL,"open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT)"
-Chart 4,Datawrapper,X axis numbers (years),text,#747474,#FFFFFF,4.67,4.5,pass,
+Chart 4,Datawrapper,Y axis numbers,text,#5A5A5A,#FFFFFF,6.9,4.5,pass,
+Chart 4,Datawrapper,X axis numbers (years),text,#333333,#FFFFFF,12.63,4.5,pass,
 Chart 4,Datawrapper,"Values 103.4, 89.2, 86.8",text,#181818,#FFFFFF,17.76,4.5,pass,
 Chart 4,Datawrapper,Value 93.3 inside the grey band,text,#181818,#F3F3F3,16.0,4.5,pass,
 Chart 4,Datawrapper,Label 'COVID-19 years' on the band,text,#181818,#F3F3F3,16.0,4.5,pass,
 Chart 4,Datawrapper,Note under the chart (italic),text,#656565,#FFFFFF,5.83,4.5,pass,
-Chart 4,Datawrapper,"Author, source and tool line",text,#888888,#FFFFFF,3.54,4.5,FAIL,"open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT)"
+Chart 4,Datawrapper,"Author, source and tool line",text,#545454,#FFFFFF,7.57,4.5,pass,
 Chart 4,Datawrapper,EU-27 line on white,graphic,#0072B2,#FFFFFF,5.19,3.0,pass,
 Chart 4,Datawrapper,EU-27 line inside the COVID-19 band,graphic,#0072B2,#F3F3F3,4.67,3.0,pass,
 Chart 4,Datawrapper,COVID-19 band against white,graphic,#F3F3F3,#FFFFFF,1.11,3.0,FAIL,kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022)
-Chart 4,Datawrapper,Horizontal gridlines on white,graphic,#E7E7E7,#FFFFFF,1.24,3.0,FAIL,kept: guide lines only; the four values named in the text are written next to the line
+Chart 4,Datawrapper,Horizontal gridlines on white,graphic,#D8D8D8,#FFFFFF,1.43,3.0,FAIL,kept: guide lines only; the four values named in the text are written next to the line

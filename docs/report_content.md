@@ -131,7 +131,7 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
   5. Q4: EU27_2020 treatable rate 2011–2023 from the clean file; changes 2011→2019, 2019→highest of 2020–2022, 2019→2023 (difference and %); each country 2023 against 2019 (lower, higher, equal).
   6. Charts (`src/charts.py`): reads only `data/analysis`; writes the data of each chart to `report/figures/data/` and the images to `report/figures/tests/`; the chosen versions are copied to `report/figures/final/`. Chart 4 was made manually in Datawrapper from the same CSV (`chart4_data.csv`).
 - **Analytical techniques:** descriptive statistics only: ranking, difference and ratio, Spearman's rank correlation with n (computed with pandas as the Pearson correlation of average ranks, no p-values; decision D9), change over time as a difference and a percentage, counts of countries.
-- **Reproducibility, in the repository:** raw data `data/raw/` (with `MANIFEST.csv`); cleaning `src/clean.py` and `data/clean/`; analysis `src/analysis.py` and `data/analysis/`; data of each chart `report/figures/data/`; charts `report/figures/final/` (tests in `report/figures/tests/`); run logs `logs/`; tests `tests/` (45 pass); the commands, in order, in `README.md`: https://github.com/mosharif30/dataviz-avoidable-mortality
+- **Reproducibility, in the repository:** raw data `data/raw/` (with `MANIFEST.csv`); cleaning `src/clean.py` and `data/clean/`; analysis `src/analysis.py` and `data/analysis/`; data of each chart `report/figures/data/`; charts `report/figures/final/` (tests in `report/figures/tests/`); run logs `logs/`; tests `tests/` (46 pass); the commands, in order, in `README.md`: https://github.com/mosharif30/dataviz-avoidable-mortality
 
 **One number, followed back: Romania, 199.7 (chart 1, first bar)**
 
@@ -141,7 +141,7 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
 
 - Every chart was drawn with matplotlib and with Altair, chart 4 also in Datawrapper, from the paper sketches (log of tests, Exercise 7). Kept: chart 1 in matplotlib (axis ticks sparser and more readable); charts 2 and 3 in Altair (country labels do not overlap); chart 4 in Datawrapper, as a second tool (decision D19), with the y axis from 80 (the EU values stay between 86.8 and 103.4; the note under the chart says the y axis starts at 80). The versions not chosen stay in `report/figures/tests/`.
 - Labels on every bar and point; the title ratio 3.9 from the data, not the sketch's "4×"; titles that say "associated", not a cause (decision D10).
-- After the accessibility check (Exercise 11), the orange triangles of chart 2 got a dark outline (2.25:1 → 7.00:1 on white); pairs with a cue that is not colour were kept (D11). In chart 4, two text pairs are below 4.5:1 (D19).
+- After the accessibility check (Exercise 11), the orange triangles of chart 2 got a dark outline (2.25:1 → 7.00:1 on white); pairs with a cue that is not colour were kept (D11). Chart 4 uses Datawrapper's high-contrast layout (D19).
 - For the slides, the charts were drawn again in landscape (8.3 × 4.75 in, text at least 10 pt), so that each fills at least 60% of the slide width: chart 1 became a column chart, charts 2 and 3 have their notes to the right of the plot; data, colours and labels are the same (decision D15).
 
 <!-- Sources: data/raw/MANIFEST.csv (download time, update date, SHA-256), docs/feasibility.md (eight requests), logs/third_party_licences.txt (versions), exercises/04-cleaning-report.md (cleaning log), docs/analysis_results.md and docs/decisions_detail.md D8, D9 (merge, techniques), README.md (commands, folders), logs/trace_number_output.txt (the trace), exercises/07-log-of-tests.md and docs/decisions_detail.md D10, D11 (choices), exercises/11-accessibility-report.md (contrast numbers). -->
@@ -275,7 +275,7 @@ Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not coun
 | 4 · Quality assessment and cleaning of your data | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/04-cleaning-report.md | The limits of section 2 come from here. |
 | 6 · Merge different datasets | optional | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/06-merge-log.md | 364 rows matched, 28 not (all 2024). |
 | 7 · Tests with several tools and libraries | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md | Sketches, matplotlib, Altair, Datawrapper. Final: matplotlib (1), Altair (2, 3), Datawrapper (4). |
-| 11 · Accessibility check | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md | Charts 1–4: 48 colour pairs (1 fixed, 7 kept, 2 open), colour-blind simulations, alternative texts. |
+| 11 · Accessibility check | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md | Charts 1–4: 48 colour pairs (3 fixed, 7 kept), colour-blind simulations, alternative texts. |
 
 Optional exercises not done (2, 3, 5, 8, 9, 10) have no row.
 
@@ -305,7 +305,7 @@ This work is shared with the following licence:
 | 3 | Find, 2026-12-19 | Claude Code (Opus 5.5): feasibility and download | 2 prompts: API checks, download script, manifest. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw at most 5 rows | [6a093a24](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-19_6a093a24.md) |
 | 4 | Clean, 2026-12-19 to 2026-12-20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw rows of the data | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 5 | Analyze, 2026-12-20 and 2026-12-28 | Claude Code (Opus 5.5, 5.6): merge, Q1–Q4 numbers, merge log (Ex. 6) | 2 prompts: merge and Q1–Q4 numbers; merge log. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw the output tables | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
-| 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 4 prompts: charts, fixes, checks, Datawrapper. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw the charts | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
+| 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 6 prompts: charts, fixes, checks, Datawrapper. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw the charts | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 7 | Present, 2026-12-20 | Claude Code (Opus 5.5): report text, slides, PDF | 5 prompts: report text, slides, checks, fixes. | TO FILL BY STUDENT (verification, outcome, why AI) · Interpretation left to me | [efed358c](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_efed358c.md) |
 <!-- END APPENDIX A -->
 
@@ -320,11 +320,11 @@ Full text: https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/a
 The list is made by `python src/fill_report_content.py`, which searches the repository for the labels TO WRITE BY STUDENT, TO FILL, TO DECIDE BY STUDENT and ADDED ONLY IN THE UPLOADED COPY, and for unticked boxes (`- [ ]`) in the exercises. The session logs in `ai-usage/sessions/` are not searched: they quote the prompts.
 
 <!-- BEGIN OPEN PLACES (made by src/fill_report_content.py) -->
-66 lines in 7 files.
+62 lines in 7 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
-- [`docs/decisions_detail.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/decisions_detail.md): 9
+- [`docs/decisions_detail.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/decisions_detail.md): 8
   - line 170 (TO WRITE BY STUDENT): - **Rejected options:** [TO WRITE BY STUDENT: the other Creative Commons licences you considered, if any, and why you did not choose them.]
   - line 177 (TO WRITE BY STUDENT): - **Rejected options:** filling the template by hand (the text and the PDF would drift apart); copying the template into the repository (it is the course's file…
   - line 185 (TO WRITE BY STUDENT): - **Rejected options:** rewriting the git history and force-pushing (the user's instruction: not done); writing the address in the hook's code or in a file of t…
@@ -332,7 +332,6 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 199 (TO WRITE BY STUDENT): - **Rejected options:** shortening the full table in `AI_LOG.md` (the full text is the record of how AI was used); text under 10 pt. [TO WRITE BY STUDENT: anyth…
   - line 206 (TO WRITE BY STUDENT): - **Rejected options:** adding the log to `src/analysis.py` (it would mix the exercise with the numbers of Q1–Q4); calling the merge function of `src/analysis.p…
   - line 213 (TO WRITE BY STUDENT): - **Rejected options:** leaving every slash command out of the count (a skill command asks the AI for work, so its use must be declared); only a list of command…
-  - line 220 (TO DECIDE BY STUDENT): - **Checked on the image:** the title, the four values, the y axis (80 to 110), the band label, the COVID-19 note and the source and tool line agree with `data/…
   - line 221 (TO WRITE BY STUDENT): - **Rejected options:** keeping chart 4 in matplotlib (Python libraries only, one tool). [TO WRITE BY STUDENT: other tools you considered, if any, and why you c…
 - [`docs/report_content.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/report_content.md): 18
   - line 22 (ADDED ONLY IN THE UPLOADED COPY): - Student ID: [ADDED ONLY IN THE UPLOADED COPY]
@@ -373,15 +372,12 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 84 (TO FILL): - Same as the numbers above (yes or no, and any difference): TO FILL BY STUDENT
   - line 85 (TO FILL): - Date: TO FILL BY STUDENT
 - [`exercises/07-log-of-tests.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md): 1
-  - line 21 (TO FILL): Before uploading, I read Datawrapper's terms: TO FILL BY STUDENT (where the data go, what the free plan lets me export).
-- [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 7
+  - line 22 (TO FILL): Before uploading, I read Datawrapper's terms: TO FILL BY STUDENT (where the data go, what the free plan lets me export).
+- [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 4
   - line 42 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 103 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 156 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-  - line 194 (TO DECIDE BY STUDENT): | Y axis numbers | text | `#A2A2A2` | `#FFFFFF` | 2.55:1 | 4.5:1 | FAIL | open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT) |
-  - line 200 (TO DECIDE BY STUDENT): | Author, source and tool line | text | `#888888` | `#FFFFFF` | 3.54:1 | 4.5:1 | FAIL | open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE …
   - line 206 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-  - line 232 (TO DECIDE BY STUDENT): **Open.** Two text pairs are below 4.5:1: the y axis numbers (#A2A2A2, 2.55:1) and the line with the author, source and tool (#888888, 3.54:1). In the matplotli…
 - [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 14
   - line 12 (TO FILL): | 1 | All phases, from 2026-12-19 | Claude Opus 5.5 on claude.ai. Purpose: translating my Persian prompts for Claude Code into English. | One translation for ea…
   - line 13 (TO FILL): | 2 | Setup of the repository, 2026-12-19 to 2026-12-20, and 2026-12-28 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-…
@@ -395,6 +391,6 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 28 (TO FILL): | 3 | Find, 2026-12-19 | Claude Code (Opus 5.5): feasibility and download | 2 prompts: API checks, download script, manifest. | TO FILL BY STUDENT (verification…
   - line 29 (TO FILL): | 4 | Clean, 2026-12-19 to 2026-12-20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | TO FILL BY STUDENT …
   - line 30 (TO FILL): | 5 | Analyze, 2026-12-20 and 2026-12-28 | Claude Code (Opus 5.5, 5.6): merge, Q1–Q4 numbers, merge log (Ex. 6) | 2 prompts: merge and Q1–Q4 numbers; merge log.…
-  - line 31 (TO FILL): | 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 4 prompts: charts, fixes, checks, Datawrapper. | TO FILL BY ST…
+  - line 31 (TO FILL): | 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 6 prompts: charts, fixes, checks, Datawrapper. | TO FILL BY ST…
   - line 32 (TO FILL): | 7 | Present, 2026-12-20 | Claude Code (Opus 5.5): report text, slides, PDF | 5 prompts: report text, slides, checks, fixes. | TO FILL BY STUDENT (verification…
 <!-- END OPEN PLACES -->

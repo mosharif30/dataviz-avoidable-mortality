@@ -10,6 +10,7 @@ import importlib.util
 from pathlib import Path
 
 import pandas as pd
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 FINAL = ROOT / "report" / "figures" / "final"
@@ -39,12 +40,7 @@ def test_every_failed_pair_has_a_reason():
     pairs = pd.read_csv(ACCESS / "contrast_pairs.csv", keep_default_na=False)
     fails = pairs[pairs["result"] == "FAIL"]
     assert (fails["if failed"] != "").all(), fails[["chart", "element"]]
-    # Text below 4.5:1 is allowed only for these two parts of the Datawrapper chart, which are
-    # reported as open (the student decides). A new failing text, or a fixed one, fails this test.
-    text = fails[fails["kind"] == "text"]
-    assert list(zip(text["chart"], text["element"])) == [
-        ("Chart 4", "Y axis numbers"), ("Chart 4", "Author, source and tool line")]
-    assert text["if failed"].str.startswith("open:").all()
+    assert (pairs.loc[pairs["kind"] == "text", "result"] == "pass").all()
 
 
 def test_datawrapper_colours_are_read_from_the_image():
@@ -52,6 +48,14 @@ def test_datawrapper_colours_are_read_from_the_image():
     assert colours["line"] == ("#0072B2", "#FFFFFF")  # the blue of the other charts
     assert colours["line in band"] == ("#0072B2", colours["band label"][1])
     assert colours["title"] == ("#000000", "#FFFFFF")
+
+
+def test_datawrapper_colours_do_not_depend_on_the_image_size(tmp_path):
+    image = Image.open(contrast.DW_IMAGE).convert("RGB")
+    larger = Image.new("RGB", (image.width + 90, image.height + 70), "white")
+    larger.paste(image, (40, 30))
+    larger.save(tmp_path / "larger.png")
+    assert contrast.datawrapper_colours(tmp_path / "larger.png") == contrast.datawrapper_colours()
 
 
 def test_final_charts_are_the_chosen_versions():
