@@ -230,3 +230,10 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Exception, 2026-12-28 (session `862ac692`, prompt 4): Claude Code printed the first 300 characters of the two raw JSON files, with 10 values of `hlth_cd_apr` and 11 of `hlth_sha11_hf`, more than the 5 rows allowed by `CLAUDE.md`.
   - Tables computed from the data were shown in full: for example the 2023 ranking of the 27 countries and the EU-27 series 2011–2023 (13 rows). They come from `data/analysis` and `report/figures/data`, and are declared in the Find, Clean and Analyze rows of the AI log.
 - **Rejected options:** [TO WRITE BY STUDENT: anything you considered instead.]
+
+## D21: Exercise 5 compares the two Eurostat metadata pages
+
+- **Date:** 2026-12-28
+- **Decision:** The two sets of quality criteria are Eurostat's reference metadata pages for causes of death (`hlth_cdeath`, which covers `hlth_cd_apr`) and for health care expenditure (`hlth_sha11`, which covers `hlth_sha11_hf`). `src/build_exercise_pdf.py` builds the PDF from the Markdown file with pandoc and headless Chrome.
+- **Reason:** Each page is about one of the two datasets of this project, and both use the same main criteria, so they can be compared line by line. pandoc and Chrome were already installed, and Chrome repeats the table header on a new page and keeps the links.
+- **Rejected options:** the OECD and Eurostat document on the list of causes of death (the task offered it as an alternative to the expenditure page; it was not used, so that both datasets are covered); LibreOffice (suggested in the task; not tested). [TO WRITE BY STUDENT: anything else you considered.]

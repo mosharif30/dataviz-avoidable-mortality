@@ -45,6 +45,7 @@ python src/contrast.py | tee logs/contrast_output.txt         # WCAG contrast of
 python src/colourblind.py | tee logs/colourblind_output.txt   # colour-blind simulations and checks -> exercises/11-accessibility
 python src/alt_texts.py | tee logs/alt_texts_output.txt       # alternative texts -> report/figures/final/alt_texts.md
 python src/build_accessibility_report.py                       # builds exercises/11-accessibility-report.md from the results
+python src/build_exercise_pdf.py                               # exercises/05-quality-comparison.md -> .pdf (Exercise 5; needs pandoc and Google Chrome or Chromium)
 python src/trace_number.py | tee logs/trace_number_output.txt               # one chart number followed back to data/raw (report, section 4)
 python src/third_party_licences.py | tee logs/third_party_licences.txt      # versions and licences of libraries and font (report, section 3)
 python src/fill_report_content.py | tee logs/fill_report_content_output.txt # Appendix A and the list of open places in docs/report_content.md
