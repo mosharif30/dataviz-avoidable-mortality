@@ -10,6 +10,7 @@ Chart 1
   -> wrote report/figures/tests/chart1_altair.png (419234 bytes)
   -> wrote report/figures/tests/chart1_matplotlib_landscape.png (167555 bytes)
   -> wrote report/figures/data/chart1_data.csv (1078 bytes)
+  -> final: report/figures/final/chart1.png, copied from report/figures/tests/chart1_matplotlib_landscape.png
 
 Chart 2
   title:    A higher out-of-pocket share is associated with higher treatable mortality (Spearman rho = 0.54)
@@ -21,6 +22,7 @@ Chart 2
   -> wrote report/figures/tests/chart2_altair.png (394367 bytes)
   -> wrote report/figures/tests/chart2_altair_landscape.png (394409 bytes)
   -> wrote report/figures/data/chart2_data.csv (4584 bytes)
+  -> final: report/figures/final/chart2.png, copied from report/figures/tests/chart2_altair_landscape.png
 
 Chart 3
   title:    Higher health spending per person is associated with lower treatable mortality (Spearman rho = −0.79)
@@ -32,6 +34,7 @@ Chart 3
   -> wrote report/figures/tests/chart3_altair.png (404069 bytes)
   -> wrote report/figures/tests/chart3_altair_landscape.png (403450 bytes)
   -> wrote report/figures/data/chart3_data.csv (4447 bytes)
+  -> final: report/figures/final/chart3.png, copied from report/figures/tests/chart3_altair_landscape.png
 
 Chart 4
   title:    EU treatable mortality fell 13.8% in 2011–2019, rose 4.6% by 2021, and in 2023 was 2.6% below 2019
@@ -43,3 +46,4 @@ Chart 4
   -> wrote report/figures/tests/chart4_matplotlib_axis80_landscape.png (157053 bytes)
   -> wrote report/figures/tests/chart4_altair.png (332687 bytes)
   -> wrote report/figures/data/chart4_data.csv (677 bytes)
+  -> final: report/figures/final/chart4.png, copied from report/figures/datawrapper/chart4_datawrapper.png

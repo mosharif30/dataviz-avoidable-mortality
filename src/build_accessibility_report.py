@@ -30,10 +30,14 @@ alt_md = (ROOT / "report/figures/final/alt_texts.md").read_text()
 alts = {int(n): body for n, body in re.findall(r"^## Chart (\d)\n(.*?)(?=^## Chart|\Z)", alt_md, re.M | re.S)}
 alt_short = {n: re.search(r"\*\*Alternative text\.\*\* (.*)", b).group(1) for n, b in alts.items()}
 before = (ROOT / "logs/contrast_before_fix.txt").read_text()
-lib = {1: "matplotlib 3.11.2", 2: "Altair 6.4.0", 3: "Altair 6.4.0", 4: "matplotlib 3.11.2 (y axis from 80)"}
+lib = {1: "matplotlib 3.11.2", 2: "Altair 6.4.0", 3: "Altair 6.4.0", 4: "Datawrapper by hand, from `report/figures/data/chart4_data.csv` (y axis from 80; decision D19)"}
+LINK = (ROOT / "report/figures/datawrapper/link.txt").read_text().strip()
+DW = ct.datawrapper_colours()
+BAND = DW["band label"][1]
+YAX, SRC = DW["y axis numbers"], DW["source line"]
 q = {1: "Q2", 2: "Q1", 3: "Q3", 4: "Q4"}
 r = lambda a, b: "%.2f:1" % ct.contrast(a, b)
-g3 = ct.lightest_grey_for(3.0)
+g3, g45 = ct.lightest_grey_for(3.0), ct.lightest_grey_for(4.5)
 
 changes = {
  1: ("No colour was changed. Three pairs are below 3:1 and were kept on purpose:\n\n"
@@ -54,29 +58,39 @@ changes = {
      f"Vermillion instead of orange was also checked: {r(C.VERMILLION, ct.WHITE)} on white, but only {r(C.VERMILLION, C.BLUE)} against the blue circles, "
      "and vermillion already means \"highest\" in chart 1."),
  3: "Nothing to change: all pairs pass, and the chart uses one colour for all points.",
- 4: ("No colour was changed. One pair is below 3:1 and was kept on purpose: the COVID-19 band on white "
-     f"({r(C.BAND_GREY, ct.WHITE)}). The band is a background zone. It is named by the text \"COVID-19 years\" on it "
-     f"({r(C.DARK_GREY, C.BAND_GREY)}) and by the note (\"Grey band: 2020–2022\").\n\n"
-     f"A darker band was checked: with {g3}, the lightest grey with 3:1 on white, the EU line would drop to {r(C.BLUE, g3)} "
-     f"(now {r(C.BLUE, C.BAND_GREY)}) and the \"COVID-19 years\" text to {r(C.DARK_GREY, g3)} (now {r(C.DARK_GREY, C.BAND_GREY)}), so both would fail.\n\n"
+ 4: ("**Rebuilt with another tool.** The final chart 4 was first drawn with matplotlib. It was rebuilt by hand in Datawrapper from the same data "
+     "(`report/figures/data/chart4_data.csv`), because Python libraries used together count as one tool (decision D19). The checks above were run again on the new image; "
+     "the matplotlib version stays in `report/figures/tests/`. The numbers are the same, so the alternative text did not change.\n\n"
+     f"**Open.** Two text pairs are below 4.5:1: the y axis numbers ({YAX[0]}, {r(*YAX)}) and the line with the author, source and tool ({SRC[0]}, {r(*SRC)}). "
+     f"In the matplotlib version every text pair passed. The lightest grey with 4.5:1 on white is {g45} ({r(g45, ct.WHITE)}). "
+     "The image was not edited: a darker colour can only be set in Datawrapper. What I do about these two pairs: TO DECIDE BY STUDENT\n\n"
+     f"**Kept.** Two graphical pairs are below 3:1. The COVID-19 band on white ({r(BAND, ct.WHITE)}, lighter than the {r(C.BAND_GREY, ct.WHITE)} of the matplotlib version) "
+     f"is a background zone. It is named by the text \"COVID-19 years\" on it ({r(*DW['band label'])}) and by the note (\"Grey band: 2020–2022\"). "
+     f"The gridlines ({r(*DW['gridline'])}) are guide lines only: the values 103.4, 89.2, 93.3 and 86.8 are written next to the line.\n\n"
+     f"A darker band was checked: with {g3}, the lightest grey with 3:1 on white, the EU line would drop to {r(DW['line in band'][0], g3)} "
+     f"(now {r(*DW['line in band'])}), below 3:1.\n\n"
      "The y axis starts at 80, not 0. The note under the chart says so (\"Y-axis starts at 80.\"), and the alternative text says it too."),
 }
+
+fails = pairs[pairs["result"] == "FAIL"]
+kept = int(fails["if failed"].str.startswith("kept").sum())
+still_open = len(fails) - kept
 
 out = ["# Exercise 11 · Accessibility check",
  "",
  "The four final charts in `report/figures/final/` are checked with code. Each section follows the order of the exercise: the chart, contrast, colour-blind safety, the alternative text, and what was changed.",
  "",
- "- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. All text in the charts is 10–13 pt, below the size of large text (18 pt, or 14 pt bold), so every text pair is held to 4.5:1. Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).",
+ "- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: in a box around each part, the most common colour is the background and the darkest one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).",
  "- **Colour-blind safety:** `python src/colourblind.py` uses colorspacious 1.1.2 (the Machado et al. 2009 model, severity 100) to simulate deuteranopia, protanopia and tritanopia for each final chart. It also lists the hue of every colour used (CIELCh), computes the colour difference (CAM02-UCS ΔE) of each pair of colours that tells two groups apart, and checks in the chart data that every such group also has a cue that is not colour. Results: `exercises/11-accessibility/`, `logs/colourblind_output.txt`.",
  "- **Alternative texts:** `python src/alt_texts.py` writes `report/figures/final/alt_texts.md`. Every number is read from `data/analysis`.",
  "",
- f"Overall: {len(pairs)} colour pairs, {(pairs['result']=='pass').sum()} pass, {(pairs['result']=='FAIL').sum()} below the threshold. Every text pair passes. One failing pair was fixed (chart 2) and five were kept with a reason (charts 1, 2 and 4). No chart uses green, so red and green are never next to each other. See decision D11.",
+ f"Overall: {len(pairs)} colour pairs, {(pairs['result']=='pass').sum()} pass, {(pairs['result']=='FAIL').sum()} below the threshold. One failing pair was fixed (chart 2, not counted here), {kept} are kept with a reason (charts 1, 2 and 4), and {still_open} are open: two text pairs of chart 4. All the other text pairs pass. No chart uses green, so red and green are never next to each other. See decisions D11 and D19.",
 ]
 for n in range(1, 5):
     p = pairs[pairs["chart"] == f"Chart {n}"]
     out += ["", f"## Chart {n} ({q[n]})", "", "### 1. The chart and its title", "",
             f"![{alt_short[n]}](../report/figures/final/chart{n}.png)", "",
-            f"Title: **{titles[n-1]}**  ", f"File: [`report/figures/final/chart{n}.png`](../report/figures/final/chart{n}.png), made with {lib[n]}.",
+            f"Title: **{titles[n-1]}**  ", f"File: [`report/figures/final/chart{n}.png`](../report/figures/final/chart{n}.png), made with {lib[n]}." + (f" Public chart: {LINK}" if n == 4 else ""),
             "", "### 2. Contrast", "",
             "Tool: `src/contrast.py` (WCAG 2.x formula).", "",
             "| Element | Kind | Foreground | Background | Ratio | Threshold | Result | If below the threshold |",
@@ -100,6 +114,12 @@ for n in range(1, 5):
     out.append("- Colour as the only cue: checked in the chart data by `src/colourblind.py` (output in `logs/colourblind_output.txt`):")
     out += [f"  - {c}." for c in cues]
     out.append("- Simulations: " + ", ".join(f"[{k}](11-accessibility/chart{n}_{k}.png)" for k in ("deuteranopia", "protanopia", "tritanopia")) + ".")
+    if n == 4:
+        out[-1] = out[-1].replace("- Simulations:", "- Simulations of the new image with colorspacious:")
+        out.append("- Datawrapper's own check: the chart in the editor with the \"Colorblind check\" on "
+                   "([screenshot](11-accessibility/chart4_datawrapper_colourblind.png)). In this view the line, the grey band, "
+                   "its label and the four values can still be seen and told apart. The screenshot does not name the type of colour "
+                   "blindness; its line colour (#3C6DB2) is closest to our deuteranopia simulation (#3B67B1). It shows one type only.")
     body = alts[n].strip().split("\n\n")
     text_parts = [b for b in body if b.startswith("**")]
     out += ["", "### 4. Alternative text" + (" and long description" if n in (2, 3) else ""), "", *sum(([t, ""] for t in text_parts), [])][:-1]

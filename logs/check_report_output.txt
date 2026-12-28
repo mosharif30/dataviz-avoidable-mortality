@@ -13,15 +13,16 @@ PASS  one repository link, the same everywhere: 20 link targets on github.com, a
 PASS  the cover gives that link
 PASS  each source: licence, terms of use, written permission: 2 sources
 PASS  each chart: Data/licence/tool line, answer, text, limits, image: 4 charts on 8 slides
-PASS  each chart image is at least 60% of the page width: chart 1: 62.2%, chart 2: 62.2%, chart 3: 62.2%, chart 4: 62.2%
-PASS  at least two different tools in the chart lines: matplotlib, Altair, Altair, matplotlib
+PASS  each chart image is at least 60% of the page width: chart 1: 62.2%, chart 2: 62.2%, chart 3: 62.2%, chart 4: 61.1%
+PASS  at least two different tools in the chart lines (Python libraries together count as one): matplotlib, Altair, Altair, Datawrapper -> 2 tools: Datawrapper, Python
+PASS  at least one final chart made with a tool that is not a Python library: 1 of 4 charts: Datawrapper
 PASS  each chart image has its alternative text in the tagged PDF: 4 of 4 texts of alt_texts.md found as /Alt; 5 images with /Alt (4 charts + the cover image)
 PASS  each finding says which question it answers: 5 findings
 PASS  section 7 answers Q1-Q4
 PASS  section 8 links every mandatory exercise: 4 of 4
-PASS  slides are numbered: Slide 1 to Slide 28
+PASS  slides are numbered: Slide 1 to Slide 29
 PASS  no text under 12 pt, Appendix A table not under 10 pt (in project_work_draft.pptx): smallest 12.0 pt; Appendix A table 10.0 pt
 PASS  Appendix A is at most two pages: 1 page
-INFO  pages: 28 in all, 27 without the appendices (Appendix A: 1)
-PASS  every link opens (HTTP 200): 15 links
-22 of 22 checks passed
+INFO  pages: 29 in all, 28 without the appendices (Appendix A: 1)
+PASS  every link opens (HTTP 200): 17 links
+23 of 23 checks passed

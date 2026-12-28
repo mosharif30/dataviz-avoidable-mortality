@@ -9,7 +9,9 @@ Checks, on the PDF (and on the .pptx next to it for the font sizes):
   4. one repository link, the same everywhere (text and link targets)
   5. each source has its licence, terms of use with a link, and the written-permission line
   6. each chart has a title, a Data/licence/tool line, a text and its limits (the text may go
-     on to a continuation slide); at least two different tools appear in the chart lines;
+     on to a continuation slide); at least two different tools appear in the chart lines, where all
+     Python libraries together count as one tool (course FAQ), so at least one chart must be
+     made with a tool that is not a Python library;
      each chart has an image with alternative text, at least 60% of the page width
   7. each finding and each chart says which question it answers; section 7 answers Q1-Q4
   8. section 8 links every mandatory exercise (1, 4, 7, 11)
@@ -43,12 +45,22 @@ SECTIONS = [("Cover", None), ("1 · Research questions", "Research questions"),
 MANDATORY = ["01-personal-statement.md", "04-cleaning-report.md", "07-log-of-tests.md",
              "11-accessibility-report.md"]
 
+# Course FAQ: Python libraries used together count as one tool.
+PYTHON_LIBRARIES = {"python", "matplotlib", "altair", "seaborn", "plotly", "bokeh", "plotnine", "pandas",
+                    "geopandas", "cartopy", "folium", "holoviews", "hvplot", "pygal", "vl-convert-python"}
+
 results = []
 
 
 def check(name, ok, detail=""):
     results.append(ok)
     print("%s  %s%s" % ("PASS" if ok else "FAIL", name, (": " + detail) if detail else ""))
+
+
+def count_tools(tools):
+    """(sorted tools with every Python library counted as "Python", charts per tool outside Python)."""
+    counted = ["Python" if t.lower() in PYTHON_LIBRARIES else t for t in tools]
+    return sorted(set(counted)), [t for t in counted if t != "Python"]
 
 
 def flat(text):
@@ -199,7 +211,11 @@ def main():
                                         ("; " + "; ".join(problems)) if problems else ""))
     check("each chart image is at least 60% of the page width", len(widths) == 4 and min(widths) >= 0.6,
           ", ".join("chart %d: %.1f%%" % (n, w * 100) for n, w in zip(sorted(charts), widths)))
-    check("at least two different tools in the chart lines", len(set(tools)) >= 2, ", ".join(tools))
+    distinct, outside = count_tools(tools)
+    check("at least two different tools in the chart lines (Python libraries together count as one)",
+          len(distinct) >= 2, "%s -> %d tools: %s" % (", ".join(tools), len(distinct), ", ".join(distinct)))
+    check("at least one final chart made with a tool that is not a Python library", len(outside) >= 1,
+          "%d of %d charts%s" % (len(outside), len(tools), (": " + ", ".join(outside)) if outside else ""))
     alts = [flat(a) for a in alt_texts(reader) if a.strip()]
     md = (ROOT / "report" / "figures" / "final" / "alt_texts.md").read_text()
     wanted = [flat(t) for t in re.findall(r"^\*\*Alternative text\.\*\* (.+)$", md, flags=re.M)]

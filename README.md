@@ -22,7 +22,7 @@ Two Eurostat datasets, downloaded with `src/download_eurostat.py` on 2026-12-19 
 | `src/` | Python scripts for downloading, cleaning and plotting |
 | `notebooks/` | Jupyter notebooks for exploration |
 | `docs/` | Project documentation, the decision log (`decisions.md`, `decisions_detail.md`) and the text of the report (`report_content.md`) |
-| `report/` | Final report and figures (`report/figures/tests/`: test charts; `report/figures/final/`: the chosen chart for each question, copied from `tests/`, and their alternative texts in `alt_texts.md`; `report/figures/data/`: the data of each chart) |
+| `report/` | Final report and figures (`report/figures/tests/`: test charts; `report/figures/final/`: the chosen chart for each question, copied from `tests/` (charts 1–3) and `datawrapper/` (chart 4), and their alternative texts in `alt_texts.md`; `report/figures/data/`: the data of each chart) |
 | `exercises/` | Course exercises (e.g. Exercise 1, the personal statement) |
 | `tests/` | Automated tests (pytest) |
 | `logs/` | Run logs from scripts |
@@ -40,12 +40,7 @@ python -m pip install -r requirements.txt
 python src/clean.py | tee logs/clean_output.txt   # clean data/raw -> data/clean (Exercise 4)
 python src/analysis.py | tee logs/analysis_output.txt   # merge data/clean and compute Q1-Q4 -> data/analysis
 python src/merge_log.py                                  # full merge log, compared with the analysis merge -> logs/merge_log_output.txt (Exercise 6)
-python src/charts.py | tee logs/charts_output.txt       # test charts for Q1-Q4 (matplotlib and Altair) -> report/figures (Exercise 7)
-mkdir -p report/figures/final                            # the chosen versions, landscape (Exercise 7 and decision D15)
-cp report/figures/tests/chart1_matplotlib_landscape.png report/figures/final/chart1.png
-cp report/figures/tests/chart2_altair_landscape.png report/figures/final/chart2.png
-cp report/figures/tests/chart3_altair_landscape.png report/figures/final/chart3.png
-cp report/figures/tests/chart4_matplotlib_axis80_landscape.png report/figures/final/chart4.png
+python src/charts.py | tee logs/charts_output.txt       # test charts for Q1-Q4 (matplotlib and Altair) and copies of the chosen versions -> report/figures (Exercise 7, decisions D15 and D19)
 python src/contrast.py | tee logs/contrast_output.txt         # WCAG contrast of the colour pairs (Exercise 11)
 python src/colourblind.py | tee logs/colourblind_output.txt   # colour-blind simulations and checks -> exercises/11-accessibility
 python src/alt_texts.py | tee logs/alt_texts_output.txt       # alternative texts -> report/figures/final/alt_texts.md
@@ -55,8 +50,13 @@ python src/third_party_licences.py | tee logs/third_party_licences.txt      # ve
 python src/fill_report_content.py | tee logs/fill_report_content_output.txt # Appendix A and the list of open places in docs/report_content.md
 python src/build_report.py | tee logs/build_report_output.txt   # slides and draft PDF -> report/project_work_draft.pptx/.pdf (needs the course template, see below)
 python src/check_report.py --links | tee logs/check_report_output.txt   # the template's final checklist, checked on the PDF
+python src/count_ai_log_prompts.py | tee logs/ai_log_prompt_count_output.txt   # prompts in the session logs, compared with ai-usage/AI_LOG.md
 python -m pytest tests/
 ```
+
+### Chart 4 (Datawrapper)
+
+Chart 4 was made manually in [Datawrapper](https://www.datawrapper.de/), not by a script (decision D19). Input data: `report/figures/data/chart4_data.csv` (written by `src/charts.py`). Public chart: https://datawrapper.dwcdn.net/mp6Kh/. The exported image is `report/figures/datawrapper/chart4_datawrapper.png`; `src/charts.py` copies it to `report/figures/final/chart4.png`. After a new export, put the file there and run the commands above again from `src/charts.py`.
 
 ### Report (slides and PDF)
 

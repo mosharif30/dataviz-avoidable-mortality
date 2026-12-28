@@ -34,14 +34,16 @@ Chart 3,Altair,Axis numbers and titles (10 pt),text,#222222,#FFFFFF,15.91,4.5,pa
 Chart 3,Altair,Points (circles),graphic,#0072B2,#FFFFFF,5.19,3.0,pass,
 Chart 3,Altair,Leader lines,graphic,#595959,#FFFFFF,7.0,3.0,pass,
 Chart 3,Altair,Axis lines and ticks,graphic,#888888,#FFFFFF,3.54,3.0,pass,
-Chart 4,matplotlib,Title (13 pt bold),text,#222222,#FFFFFF,15.91,4.5,pass,
-Chart 4,matplotlib,Subtitle (11 pt),text,#595959,#FFFFFF,7.0,4.5,pass,
-Chart 4,matplotlib,Notes and source line (10 pt),text,#595959,#FFFFFF,7.0,4.5,pass,
-Chart 4,matplotlib,Axis numbers and title (10 pt),text,#222222,#FFFFFF,15.91,4.5,pass,
-Chart 4,matplotlib,"Values 103.4, 89.2, 86.8 (10 pt bold, white outline)",text,#222222,#FFFFFF,15.91,4.5,pass,
-Chart 4,matplotlib,Value 93.3 (2021) inside the grey band (10 pt bold),text,#222222,#E8E8E8,12.98,4.5,pass,
-Chart 4,matplotlib,Label 'COVID-19 years' on the band (10 pt),text,#595959,#E8E8E8,5.72,4.5,pass,
-Chart 4,matplotlib,EU-27 line and points on white,graphic,#0072B2,#FFFFFF,5.19,3.0,pass,
-Chart 4,matplotlib,EU-27 line inside the COVID-19 band,graphic,#0072B2,#E8E8E8,4.23,3.0,pass,
-Chart 4,matplotlib,COVID-19 band against white,graphic,#E8E8E8,#FFFFFF,1.23,3.0,FAIL,kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022)
-Chart 4,matplotlib,Axis line and ticks,graphic,#000000,#FFFFFF,21.0,3.0,pass,
+Chart 4,Datawrapper,Title (bold),text,#000000,#FFFFFF,21.0,4.5,pass,
+Chart 4,Datawrapper,Subtitle,text,#181818,#FFFFFF,17.76,4.5,pass,
+Chart 4,Datawrapper,Y axis numbers,text,#A2A2A2,#FFFFFF,2.55,4.5,FAIL,"open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT)"
+Chart 4,Datawrapper,X axis numbers (years),text,#747474,#FFFFFF,4.67,4.5,pass,
+Chart 4,Datawrapper,"Values 103.4, 89.2, 86.8",text,#181818,#FFFFFF,17.76,4.5,pass,
+Chart 4,Datawrapper,Value 93.3 inside the grey band,text,#181818,#F3F3F3,16.0,4.5,pass,
+Chart 4,Datawrapper,Label 'COVID-19 years' on the band,text,#181818,#F3F3F3,16.0,4.5,pass,
+Chart 4,Datawrapper,Note under the chart (italic),text,#656565,#FFFFFF,5.83,4.5,pass,
+Chart 4,Datawrapper,"Author, source and tool line",text,#888888,#FFFFFF,3.54,4.5,FAIL,"open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT)"
+Chart 4,Datawrapper,EU-27 line on white,graphic,#0072B2,#FFFFFF,5.19,3.0,pass,
+Chart 4,Datawrapper,EU-27 line inside the COVID-19 band,graphic,#0072B2,#F3F3F3,4.67,3.0,pass,
+Chart 4,Datawrapper,COVID-19 band against white,graphic,#F3F3F3,#FFFFFF,1.11,3.0,FAIL,kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022)
+Chart 4,Datawrapper,Horizontal gridlines on white,graphic,#E7E7E7,#FFFFFF,1.24,3.0,FAIL,kept: guide lines only; the four values named in the text are written next to the line

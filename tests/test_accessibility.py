@@ -13,7 +13,6 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 FINAL = ROOT / "report" / "figures" / "final"
-TESTS = ROOT / "report" / "figures" / "tests"
 ACCESS = ROOT / "exercises" / "11-accessibility"
 
 
@@ -40,14 +39,28 @@ def test_every_failed_pair_has_a_reason():
     pairs = pd.read_csv(ACCESS / "contrast_pairs.csv", keep_default_na=False)
     fails = pairs[pairs["result"] == "FAIL"]
     assert (fails["if failed"] != "").all(), fails[["chart", "element"]]
-    assert (pairs.loc[pairs["kind"] == "text", "result"] == "pass").all()
+    # Text below 4.5:1 is allowed only for these two parts of the Datawrapper chart, which are
+    # reported as open (the student decides). A new failing text, or a fixed one, fails this test.
+    text = fails[fails["kind"] == "text"]
+    assert list(zip(text["chart"], text["element"])) == [
+        ("Chart 4", "Y axis numbers"), ("Chart 4", "Author, source and tool line")]
+    assert text["if failed"].str.startswith("open:").all()
+
+
+def test_datawrapper_colours_are_read_from_the_image():
+    colours = contrast.datawrapper_colours()
+    assert colours["line"] == ("#0072B2", "#FFFFFF")  # the blue of the other charts
+    assert colours["line in band"] == ("#0072B2", colours["band label"][1])
+    assert colours["title"] == ("#000000", "#FFFFFF")
 
 
 def test_final_charts_are_the_chosen_versions():
-    chosen = {1: "chart1_matplotlib_landscape", 2: "chart2_altair_landscape", 3: "chart3_altair_landscape",
-              4: "chart4_matplotlib_axis80_landscape"}  # landscape versions, D15
+    chosen = {1: "tests/chart1_matplotlib_landscape.png", 2: "tests/chart2_altair_landscape.png",
+              3: "tests/chart3_altair_landscape.png",
+              4: "datawrapper/chart4_datawrapper.png"}  # landscape versions, D15; chart 4, D19
     for n, name in chosen.items():
-        assert filecmp.cmp(FINAL / ("chart%d.png" % n), TESTS / ("%s.png" % name), shallow=False)
+        assert contrast.charts.FINAL_FROM[n] == FINAL.parent / name
+        assert filecmp.cmp(FINAL / ("chart%d.png" % n), FINAL.parent / name, shallow=False)
         for kind in ("deuteranopia", "protanopia", "tritanopia"):
             assert (ACCESS / ("chart%d_%s.png" % (n, kind))).exists()
 

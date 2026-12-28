@@ -1,22 +1,27 @@
 Colours used in each final chart (CIELCh: lightness, chroma, hue in degrees)
- chart          name     hex    L    C     h        hue class
-     1    VERMILLION #D55E00 54.2 76.7  55.6 red / red-orange
-     1          BLUE #0072B2 46.0 41.5 266.2    blue / purple
-     1          GREY #BBBBBB 75.9  0.0 302.0   neutral (grey)
-     1          TEXT #222222 13.2  0.0 302.0   neutral (grey)
-     1     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
-     2          BLUE #0072B2 46.0 41.5 266.2    blue / purple
-     2        ORANGE #E69F00 70.6 76.5  77.6  orange / yellow
-     2 TRIANGLE_EDGE #595959 37.8  0.0 302.0   neutral (grey)
-     2          TEXT #222222 13.2  0.0 302.0   neutral (grey)
-     2     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
-     3          BLUE #0072B2 46.0 41.5 266.2    blue / purple
-     3          TEXT #222222 13.2  0.0 302.0   neutral (grey)
-     3     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
-     4          BLUE #0072B2 46.0 41.5 266.2    blue / purple
-     4     BAND_GREY #E8E8E8 92.0  0.0 302.0   neutral (grey)
-     4          TEXT #222222 13.2  0.0 302.0   neutral (grey)
-     4     DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+ chart              name     hex    L    C     h        hue class
+     1        VERMILLION #D55E00 54.2 76.7  55.6 red / red-orange
+     1              BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     1              GREY #BBBBBB 75.9  0.0 302.0   neutral (grey)
+     1              TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     1         DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+     2              BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     2            ORANGE #E69F00 70.6 76.5  77.6  orange / yellow
+     2     TRIANGLE_EDGE #595959 37.8  0.0 302.0   neutral (grey)
+     2              TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     2         DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+     3              BLUE #0072B2 46.0 41.5 266.2    blue / purple
+     3              TEXT #222222 13.2  0.0 302.0   neutral (grey)
+     3         DARK_GREY #595959 37.8  0.0 302.0   neutral (grey)
+     4              line #0072B2 46.0 41.5 266.2    blue / purple
+     4              band #F3F3F3 95.8  0.0 302.0   neutral (grey)
+     4             title #000000  0.0  0.0   0.0   neutral (grey)
+     4 values and labels #181818  8.2  0.0 302.0   neutral (grey)
+     4             years #747474 48.8  0.0 302.0   neutral (grey)
+     4              note #656565 42.8  0.0 302.0   neutral (grey)
+     4       source line #888888 56.7  0.0 302.0   neutral (grey)
+     4    y axis numbers #A2A2A2 66.6  0.0 302.0   neutral (grey)
+     4         gridlines #E7E7E7 91.6  0.0 302.0   neutral (grey)
   chart 1: green used: False; red and green together: False
   chart 2: green used: False; red and green together: False
   chart 3: green used: False; red and green together: False
@@ -28,7 +33,7 @@ Colour difference (CAM02-UCS delta E) of the pairs that tell groups apart
      1      lowest country (LU) vs other bars  #0072B2  #BBBBBB           41.1          42.1        36.0        34.9
      1            highest (RO) vs lowest (LU)  #D55E00  #0072B2           62.4          56.2        49.1        59.4
      2 AT and CY (flagged) vs other countries  #E69F00  #0072B2           64.7          64.4        56.9        53.5
-     4   COVID-19 years (band) vs other years  #E8E8E8  #FFFFFF            6.8           6.8         6.8         6.8
+     4   COVID-19 years (band) vs other years  #F3F3F3  #FFFFFF            3.5           3.5         3.5         3.5
 
 Is colour ever the only cue? (checked in report/figures/data and the run log)
   Chart 1: coloured bars = highest and lowest: yes; second cue: bold country code and value (code: bold if highlight != other); the note names LU and RO

@@ -17,12 +17,19 @@ at least 10 pt at 100% zoom. They are written as report/figures/tests/*_landscap
 chart 1 as columns (27 horizontal bars do not fit in 4.75 in at 10 pt), chart 2 and 3 in
 Altair with the notes to the right of the plot, chart 4 with the y axis from 80.
 
+The final charts, report/figures/final/chartN.png, are copies of the files in FINAL_FROM:
+charts 1-3 from report/figures/tests. Chart 4 is made by hand in Datawrapper from
+report/figures/data/chart4_data.csv (decision D19), so its final version is the exported image
+report/figures/datawrapper/chart4_datawrapper.png; its matplotlib and Altair versions stay
+in report/figures/tests.
+
 Usage:
     python src/charts.py              # all four charts
     python src/charts.py --charts 1   # only chart 1 (quick test)
 """
 
 import argparse
+import shutil
 import textwrap
 from contextlib import contextmanager
 from importlib.metadata import version
@@ -43,6 +50,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "data" / "analysis"
 TESTS = ROOT / "report" / "figures" / "tests"
 DATA = ROOT / "report" / "figures" / "data"
+FINAL = ROOT / "report" / "figures" / "final"
+DATAWRAPPER = ROOT / "report" / "figures" / "datawrapper"
+FINAL_FROM = {1: TESTS / "chart1_matplotlib_landscape.png", 2: TESTS / "chart2_altair_landscape.png",
+              3: TESTS / "chart3_altair_landscape.png", 4: DATAWRAPPER / "chart4_datawrapper.png"}
 
 # Okabe-Ito colours (colourblind-safe); grey for everything else. No green is used.
 ORANGE, BLUE, VERMILLION = "#E69F00", "#0072B2", "#D55E00"
@@ -759,6 +770,14 @@ def chart4():
 CHARTS = {1: chart1, 2: chart2, 3: chart3, 4: chart4}
 
 
+def copy_final(number):
+    """Copy the chosen version of a chart onto report/figures/final/chartN.png."""
+    target = FINAL / ("chart%d.png" % number)
+    FINAL.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(FINAL_FROM[number], target)
+    return target
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--charts", type=int, nargs="+", choices=sorted(CHARTS), default=sorted(CHARTS))
@@ -776,6 +795,8 @@ def main():
         print("  numbers from data/analysis: %s" % numbers)
         for f in files:
             print("  -> wrote %s (%d bytes)" % (f.relative_to(ROOT), f.stat().st_size))
+        print("  -> final: %s, copied from %s"
+              % (copy_final(number).relative_to(ROOT), FINAL_FROM[number].relative_to(ROOT)))
 
 
 if __name__ == "__main__":

@@ -1,13 +1,14 @@
 """Exercise 11: WCAG contrast ratios of the colour pairs in the four final charts.
 
 The colours are imported from src/charts.py, so this check always uses the colours
-the charts are drawn with. Each pair is a text colour on its background, or a
+the charts are drawn with. Chart 4 is made in Datawrapper, so its colours are read from the
+pixels of the exported image (datawrapper_colours). Each pair is a text colour on its background, or a
 graphical part (bar, line, point, band, axis) next to the colour it touches.
 
 WCAG 2.x formula: contrast = (L1 + 0.05) / (L2 + 0.05), L1 the lighter relative
 luminance. Thresholds: 4.5:1 for normal text; 3:1 for large text (at least 18 pt,
 or 14 pt bold) and for graphical parts needed to understand the chart (WCAG 1.4.11).
-All text in the charts is 10-13 pt, so all text is normal text here.
+All text is held to 4.5:1: it is 10-13 pt in charts 1-3, and smaller than 18 pt in chart 4.
 
 Writes exercises/11-accessibility/contrast_pairs.csv.
 
@@ -19,7 +20,9 @@ import importlib.util
 from pathlib import Path
 
 import matplotlib
+import numpy as np
 import pandas as pd
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "exercises" / "11-accessibility"
@@ -31,7 +34,44 @@ _spec.loader.exec_module(charts)
 WHITE = "#FFFFFF"
 MPL_AXIS = matplotlib.colors.to_hex(matplotlib.rcParams["axes.edgecolor"]).upper()  # spines
 ALT_AXIS = "#888888"  # Vega default axis line and tick colour, measured in the Altair PNGs
+# A pair below the threshold that is neither fixed nor kept with a reason
+OPEN = "open: a darker colour in Datawrapper, or a reason to keep it (TO DECIDE BY STUDENT)"
 THRESHOLD = {"text": 4.5, "large text": 3.0, "graphic": 3.0}
+
+
+# Chart 4 (Datawrapper): where to read each colour in the exported image, as (left, top, right,
+# bottom) in pixels. The boxes fit this image size only; after an export of another size they
+# have to be set again.
+DW_IMAGE = charts.FINAL_FROM[4]
+DW_SIZE = (1640, 972)
+DW_BOXES = {
+    "title": (15, 20, 1600, 120), "subtitle": (15, 140, 960, 175),
+    "y axis numbers": (15, 195, 64, 820), "x axis numbers": (60, 820, 1630, 850),
+    "values": (1060, 640, 1125, 668), "value in band": (1305, 490, 1370, 518),
+    "band label": (1250, 295, 1450, 325), "note": (15, 885, 1600, 918),
+    "source line": (15, 925, 1300, 955), "line": (100, 345, 1050, 625),
+    "line in band": (1225, 520, 1460, 620), "gridline": (200, 200, 1200, 215),
+}
+MIN_PIXELS = 20  # a colour counts only with at least this many pixels (not a single stray one)
+
+
+def datawrapper_colours(path=DW_IMAGE):
+    """{box name: (foreground, background)} read from the pixels of the Datawrapper image.
+
+    Background: the most common colour in the box. Foreground: the darkest colour in the box
+    with at least MIN_PIXELS pixels, which is the full colour of the text or line; the lighter
+    colours between the two are the smoothed edges.
+    """
+    image = Image.open(path).convert("RGB")
+    if image.size != DW_SIZE:
+        raise ValueError("%s is %s px, DW_BOXES are set for %s" % (path, image.size, DW_SIZE))
+    found = {}
+    for name, box in DW_BOXES.items():
+        colours, counts = np.unique(np.asarray(image.crop(box)).reshape(-1, 3), axis=0, return_counts=True)
+        hexes = ["#%02X%02X%02X" % tuple(int(v) for v in c) for c in colours]
+        background = hexes[int(counts.argmax())]
+        found[name] = (min((h for h, n in zip(hexes, counts) if n >= MIN_PIXELS), key=luminance), background)
+    return found
 
 
 def luminance(hex_colour):
@@ -96,16 +136,23 @@ def pairs():
                       ("Triangle outline against its fill", "graphic", C.TRIANGLE_EDGE, C.ORANGE)]
     add("Chart 2", "Altair", text + scatter + triangles)
     add("Chart 3", "Altair", text + scatter)
-    add("Chart 4", "matplotlib", text + [
-        ("Axis numbers and title (10 pt)", "text", C.TEXT, WHITE),
-        ("Values 103.4, 89.2, 86.8 (10 pt bold, white outline)", "text", C.TEXT, WHITE),
-        ("Value 93.3 (2021) inside the grey band (10 pt bold)", "text", C.TEXT, C.BAND_GREY),
-        ("Label 'COVID-19 years' on the band (10 pt)", "text", C.DARK_GREY, C.BAND_GREY),
-        ("EU-27 line and points on white", "graphic", C.BLUE, WHITE),
-        ("EU-27 line inside the COVID-19 band", "graphic", C.BLUE, C.BAND_GREY),
-        ("COVID-19 band against white", "graphic", C.BAND_GREY, WHITE,
+    dw = datawrapper_colours()
+    add("Chart 4", "Datawrapper", [
+        ("Title (bold)", "text", *dw["title"]),
+        ("Subtitle", "text", *dw["subtitle"]),
+        ("Y axis numbers", "text", *dw["y axis numbers"], OPEN),
+        ("X axis numbers (years)", "text", *dw["x axis numbers"]),
+        ("Values 103.4, 89.2, 86.8", "text", *dw["values"]),
+        ("Value 93.3 inside the grey band", "text", *dw["value in band"]),
+        ("Label 'COVID-19 years' on the band", "text", *dw["band label"]),
+        ("Note under the chart (italic)", "text", *dw["note"]),
+        ("Author, source and tool line", "text", *dw["source line"], OPEN),
+        ("EU-27 line on white", "graphic", *dw["line"]),
+        ("EU-27 line inside the COVID-19 band", "graphic", *dw["line in band"]),
+        ("COVID-19 band against white", "graphic", dw["band label"][1], dw["subtitle"][1],
          "kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022)"),
-        ("Axis line and ticks", "graphic", MPL_AXIS, WHITE),
+        ("Horizontal gridlines on white", "graphic", *dw["gridline"],
+         "kept: guide lines only; the four values named in the text are written next to the line"),
     ])
     return rows
 
@@ -137,9 +184,10 @@ def main():
         print(part.drop(columns=["chart", "library"]).to_string(index=False))
     fails = df[df["result"] == "FAIL"]
     print("\nPairs: %d; pass: %d; FAIL: %d; FAIL without a reason to keep it: %d"
-          % (len(df), (df["result"] == "pass").sum(), len(fails), (fails["if failed"] == "").sum()))
+          % (len(df), (df["result"] == "pass").sum(), len(fails), (~fails["if failed"].str.startswith("kept")).sum()))
 
     # What a darker grey would cost, for the fails that are kept
+    dw = datawrapper_colours()
     g3 = lightest_grey_for(3.0)
     print("\nAlternative checked: the lightest grey with 3:1 on white is %s (%.2f:1)." % (g3, contrast(g3, WHITE)))
     print("  as bar colour:  RO bar %.2f:1, LU bar %.2f:1 against it (now %.2f and %.2f against %s)"
@@ -147,9 +195,11 @@ def main():
              contrast(charts.VERMILLION, charts.GREY), contrast(charts.BLUE, charts.GREY), charts.GREY))
     print("  as band colour: EU line %.2f:1, 'COVID-19 years' text %.2f:1, value text %.2f:1 on it"
           " (now %.2f, %.2f and %.2f on %s)"
-          % (contrast(charts.BLUE, g3), contrast(charts.DARK_GREY, g3), contrast(charts.TEXT, g3),
-             contrast(charts.BLUE, charts.BAND_GREY), contrast(charts.DARK_GREY, charts.BAND_GREY),
-             contrast(charts.TEXT, charts.BAND_GREY), charts.BAND_GREY))
+          % (contrast(dw["line in band"][0], g3), contrast(dw["band label"][0], g3),
+             contrast(dw["value in band"][0], g3), contrast(*dw["line in band"]),
+             contrast(*dw["band label"]), contrast(*dw["value in band"]), dw["band label"][1]))
+    print("Alternative checked: the lightest grey with 4.5:1 on white, for the text of chart 4: %s (%.2f:1)."
+          % (lightest_grey_for(4.5), contrast(lightest_grey_for(4.5), WHITE)))
     print("Alternative checked: vermillion %s instead of orange for the triangles: %.2f:1 on white, "
           "%.2f:1 against the blue circles (orange: %.2f and %.2f)"
           % (charts.VERMILLION, contrast(charts.VERMILLION, WHITE), contrast(charts.VERMILLION, charts.BLUE),

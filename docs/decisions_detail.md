@@ -105,7 +105,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 
 ## D10: Test charts: sketches first, then the written description; final versions
 
-- **Date:** 2026-12-20 (updated 2026-12-20 with the final choices)
+- **Date:** 2026-12-20 (updated 2026-12-20 with the final choices, and 2026-12-28: chart 4 in Datawrapper)
 - **Decision:** `src/charts.py` draws the four charts in matplotlib and Altair, following the paper sketches (`exercises/07-sketches/`). Where a sketch and the written description differ:
   - Every bar has its value and every point its country code, as in the description. The countries the sketch labels (RO and LU in chart 1, RO in charts 2–3) are in bold. Student's choice.
   - The chart 1 title uses the ratio from `data/analysis`, 3.86, as "3.9 times"; the sketch says "4×". Student's choice.
@@ -126,6 +126,8 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - `chart3.png`: Altair. The labels do not overlap and no label is drawn twice.
   - `chart4.png`: matplotlib, the axis80 version (`chart4_matplotlib_axis80.png`: y axis from 80 to 110, with the note "Y-axis starts at 80."). Chosen by the student after seeing both versions. The EU values stay between 86.8 and 103.4, so with the axis from 80 the change that Q4 asks about is visible. On a line chart the slope carries the message, and the note under the chart says the y axis starts at 80.
 
+  **Update 2026-12-28:** `chart4.png` is now the Datawrapper version (decision D19). The y axis from 80 stays; the matplotlib version is no longer the final one.
+
   The versions not chosen stay in `report/figures/tests/`.
 - **Reason:** The student's sketches take precedence. Where a sketch leaves out labels to save space by hand, the description keeps the charts readable without colour alone. Hand-set label offsets broke in the first test run (overlaps, labels next to the wrong point), and automatic placement gives the same positions in both libraries.
 - **Rejected options:**
@@ -135,7 +137,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - A label-repelling package (adjustText): a new dependency that works only for matplotlib, not Altair.
   - Chart 1 in Altair: dropped, because the matplotlib axis ticks are sparser and more readable.
   - Charts 2 and 3 in matplotlib: dropped, because in the first test run labels overlapped (for example FI and DK) and some looked as if drawn twice. These problems were fixed afterwards and the fixed versions pass the label check, but the choice stays with Altair.
-  - Chart 4 in Altair: dropped; chart 4 is drawn with matplotlib.
+  - Chart 4 in Altair: dropped; chart 4 was drawn with matplotlib (since 2026-12-28 with Datawrapper, D19).
   - Chart 4 with the y axis from 0: dropped. With values between 86.8 and 103.4, the change asked about in Q4 is hard to see on an axis from 0.
   - Rho in both the title and the subtitle of charts 2 and 3: it was shown twice.
 
@@ -209,3 +211,11 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Decision:** `.claude/hooks/ai_usage_log.py` no longer numbers a command that Claude Code runs itself, or its output, as a prompt. Such a command is recognised by its output, which is the next entry of the transcript; `/clear`, `/login` and `/logout` are also recognised by name. Both stay in the session file, under the headings "Command /login, not a prompt" and "Command output, not a prompt". A skill command such as `/code-review` still counts. The session files are rebuilt, and tests cover the cases.
 - **Reason:** `/login` and its output were numbered as prompts 1 and 2 of session `bcd639b5`, although neither is a request to the AI, so the log did not agree with the prompt count in `ai-usage/AI_LOG.md`.
 - **Rejected options:** leaving every slash command out of the count (a skill command asks the AI for work, so its use must be declared); only a list of command names (a command missing from the list would be counted); removing the commands from the log (the log should stay complete). [TO WRITE BY STUDENT: anything you would add.]
+
+## D19: Final chart 4 is made in Datawrapper
+
+- **Date:** 2026-12-28
+- **Decision:** The student rebuilt chart 4 by hand in Datawrapper from `report/figures/data/chart4_data.csv` (public chart: https://datawrapper.dwcdn.net/mp6Kh/). The final charts now use two tools: Python libraries (matplotlib for chart 1, Altair for charts 2 and 3), which count as one tool, and Datawrapper (chart 4). The exported image, the link and a screenshot of Datawrapper's colour-blind check are in `report/figures/datawrapper/`. `src/charts.py` copies the final versions itself (before, they were copied with `cp` commands in the README): charts 1–3 from `report/figures/tests/`, chart 4 from the Datawrapper image. `src/check_report.py` counts all Python libraries as one tool and asks for at least one final chart made with another tool. The matplotlib and Altair versions of chart 4 stay in `report/figures/tests/`.
+- **Reason:** The course rules (section 3) ask for two visualization tools, and the course FAQ counts Python libraries used together as one tool, so matplotlib and Altair were not enough.
+- **Checked on the image:** the title, the four values, the y axis (80 to 110), the band label, the COVID-19 note and the source and tool line agree with `data/analysis`, and the public chart holds the same 13 values as the CSV. Differences from the matplotlib version, none of them in the numbers: the band runs from the 2020 tick to the 2022 tick (before: half a year wider on each side), every year is on the x axis, the label "93.3" has no "(2021)", and there are no dots on the labelled years. Two text pairs are below 4.5:1, the y axis numbers (2.55:1) and the source line (3.54:1), and at the slide width (8.3 in) the axis numbers, the note and the source line are about 8–9 pt, below the 10 pt of D15. The image was not edited; whether to change these in Datawrapper is open: TO DECIDE BY STUDENT.
+- **Rejected options:** keeping chart 4 in matplotlib (Python libraries only, one tool). [TO WRITE BY STUDENT: other tools you considered, if any, and why you chose Datawrapper.]
