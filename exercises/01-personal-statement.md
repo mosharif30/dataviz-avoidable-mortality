@@ -9,18 +9,31 @@
 
 | AI tool (and model, if known) | Phase | Task | Level in the Learning Agreement |
 |-------------------------------|-------|------|---------------------------------|
-| Claude Code (model Claude Opus 5.5, `claude-opus-5-5`) | Find | Querying the Eurostat API, checking the structure and the licence of the datasets | Encouraged. Row: Searching for data with AI tools connected to data portals. Its condition (the source exists, it opens, what its licence is) was done in `docs/feasibility.md`. |
-| Claude Code (model Claude Opus 5.5, `claude-opus-5-5`) | Clean | Writing and running the cleaning scripts and the cleaning report | Allowed for the code. Row: Asking AI to suggest cleaning steps, formulas or code. Encouraged for the report. Row: Documenting your transformations with AI. |
-| Claude Code (model Claude Opus 5.5, `claude-opus-5-5`) | Analyze | Writing the code that merges the datasets and computes the numbers | Allowed. Row: Asking AI to write the code of your analysis. I will recompute the numbers myself in LibreOffice Calc. |
-| Claude Code (model Claude Opus 5.5, `claude-opus-5-5`) | Visualize | Writing the code of the charts | Allowed. Row: Asking AI to write chart code or to help with the layout. |
-| Claude Opus 5.5 on claude.ai | All phases | Translating my prompts from Persian into English | Encouraged. Row: Correcting the grammar and making clearer a text that you wrote. The content is my own. |
-| Claude Code (model Claude Opus 5.5, `claude-opus-5-5`) | Find, Clean | Reading the structure and at most 5 rows of the Eurostat data files | Restricted. Row: Giving a dataset, or part of it, to an external AI service. |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Find | Querying the Eurostat API, checking the structure and the licence of the datasets | Encouraged. Row: Searching for data with AI tools connected to data portals. Its condition (the source exists, it opens, what its licence is) was done in `docs/feasibility.md`. |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Clean | Writing and running the cleaning scripts and the cleaning report | Allowed for the code. Row: Asking AI to suggest cleaning steps, formulas or code. Encouraged for the report. Row: Documenting your transformations with AI. |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Analyze | Writing the code that merges the datasets and computes the numbers | Allowed. Row: Asking AI to write the code of your analysis. I will recompute the numbers myself in LibreOffice Calc. |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Analyze | Running the analysis code and reporting the numbers | Restricted. Row: Using numbers computed by AI. |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Visualize | Writing the code of the charts | Allowed. Row: Asking AI to write chart code or to help with the layout. |
+| Claude Opus 5.5 on claude.ai | All phases | Translating my prompts from Persian into English | Allowed |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Find, Clean | Reading the structure and at most 5 rows of the Eurostat data files | Restricted. Row: Giving a dataset, or part of it, to an external AI service. |
 
 Added on 2026-12-28, after reading the Learning Agreement.
 
-The condition of the Restricted use was met: the licence was checked before the work (`docs/feasibility.md`; reuse with source acknowledgement is allowed), according to `CLAUDE.md` only the structure and at most 5 rows are read, and the data are public country statistics and contain no personal data.
+The condition of the Restricted use "Giving a dataset, or part of it, to an external AI service" was met: the licence was checked before the work (`docs/feasibility.md`; reuse with source acknowledgement is allowed), according to `CLAUDE.md` only the structure and at most 5 rows are read, and the data are public country statistics and contain no personal data.
+
+Exception: on 2026-12-28, while preparing a search script, Claude Code printed the first 300 characters of both raw JSON files (10 values of `hlth_cd_apr` and 11 of `hlth_sha11_hf`). Tables of results computed from the data (the 27-country ranking, the 13-year EU series) were also shown in full. All of them are public aggregate statistics with no personal data. This is declared in `ai-usage/AI_LOG.md` and in decision D20 (`docs/decisions_detail.md`).
+
+The condition of the Restricted use "Using numbers computed by AI": every number in the report comes from a script in the repository, and I recompute the main ones myself in LibreOffice Calc.
+
+Level of the translation: the Learning Agreement has no row for translation. "Correcting the grammar and making clearer a text that you wrote" is about my own text, so I use the default level (AI is allowed in every phase).
 
 Plan changed on 2026-12-20: AI also used in the Present phase, declared in Appendix A.
+
+Added on 2026-12-28:
+
+| AI tool (and model, if known) | Phase | Task | Level in the Learning Agreement |
+|-------------------------------|-------|------|---------------------------------|
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Present | Building the slides and the PDF from my texts, structuring the report | Allowed. Row: Asking AI to write or structure your texts. |
 
 I do not plan to use AI in the Present phase. If my plan changes, I declare what I really do in the appendix of my project work.
 
