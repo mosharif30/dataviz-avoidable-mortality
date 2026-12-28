@@ -23,3 +23,4 @@ One line per decision. Full entries (reason, rejected options) are in [decisions
 | D17 | 2026-12-28 | Exercise 6: `src/merge_log.py` writes the merge again on its own, with all years (2011–2024) on copies in memory, and compares it with the analysis merge; the analysis table stays 2014–2023 (D8). | Final |
 | D18 | 2026-12-28 | The logging hook does not count commands that Claude Code runs itself (such as `/login`) or their output as prompts; they stay in the log. Skill commands (such as `/code-review`) still count. | Final |
 | D19 | 2026-12-28 | Final chart 4 is made in Datawrapper, so the final charts use two tools: Python libraries (matplotlib, Altair), which count as one tool, and Datawrapper. | Final |
+| D20 | 2026-12-28 | Reading the structure and at most 5 rows of the data counts as the Restricted use "Giving a dataset, or part of it, to an external AI service"; it is declared in Exercise 1 and in Appendix A. | Final |

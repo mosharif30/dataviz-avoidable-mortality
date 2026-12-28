@@ -1,0 +1,23 @@
+6a093a24 prompt 7: 10 rows, 0 raw cells
+    call:  **Tool: Bash** - command: `.venv/bin/python src/inspect_raw.py` - description: `Show structure, 5 rows and counts for each raw file`
+    first: {'freq': 'A', 'mortalit': 'TOTAL', 'sex': 'T', 'icd10': 'TOTAL', 'unit': 'RT', 'geo': 'EU27_2020', 'time': '2011'} value=281.35 flag=''
+6a093a24 prompt 8: 8 rows, 0 raw cells (output shortened)
+    call:  **Tool: Bash** - command: ```bash sha256sum data/raw/*.json > /tmp/claude-1000/s/997970659175/scratchpad/raw_before.sha && .venv/bin/python src/inspect_raw.py > logs/inspect_raw_output.txt 2>&1; echo "exit $?"; wc -l logs/inspect_raw_output.txt; cat logs/inspect_raw_output.txt; sha256sum -c /tmp/claude-1000/s/997970659175/scratc
+    first: PRVT/RT: min 89.7 (CY 2023), max 459.97 (BG 2021)
+efed358c prompt 3: 13 rows, 0 raw cells (output shortened)
+    call:  **Tool: Bash** - command: `source .venv/bin/activate && python -B src/analysis.py | tee logs/analysis_output.txt; echo "exit=${pipestatus[1]}"` - description: `Run the full analysis and save the run log`
+    first: 1  RO   RO     Romania          199.70                112.89
+efed358c prompt 8: 11 rows, 0 raw cells (output shortened)
+    call:  **Tool: Bash** - command: ```bash grep -E "^Chart|title:|subtitle:|note:|axis80" logs/charts_output.txt | cut -c1-260; grep -n "Spearman\|direction\|lower\|higher" logs/analysis_output.txt | head -20; cat data/analysis/q4_countries_direction_counts.csv ``` - description: `Show chart titles, notes and Q4 counts`
+    first: numbers from data/analysis: {'axis80 version': 'y 80-110, extra note: Y-axis starts at 80.', '2011': np.float64(103.39), '2019': np.float64(
+862ac692 prompt 1: 29 rows, 0 raw cells
+    call:  **Tool: Bash** - command: `cat docs/report_content.md; cat README.md ai-usage/AI_LOG.md` - description: `Read report content, README and AI log`
+    first: 2011,pre_covid,103.39,True,103.4,0.06,110.59,False
+862ac692 prompt 1: 6 rows, 0 raw cells (output shortened)
+    call:  **Tool: Bash** - command: `sed -n '/D10/,/D11/p' docs/decisions_detail.md; tail -30 docs/decisions_detail.md; cat src/fill_report_content.py; cat tests/test_accessibility.py; ls .venv venv 2>/dev/null | head -4; which python` - description: `Read decision details, fill script and tests`
+    first: | 2011 to 2019 | 103.39 (2011) | 89.16 (2019) | −14.23 | −13.76 |
+862ac692 prompt 1: 13 rows, 0 raw cells
+    call:  **Tool: Bash** - command: ```bash cd /tmp/claude-1000/s/832599067812/scratchpad; curl -sS -L -o dw2.html -w '%{http_code}\n' https://datawrapper.dwcdn.net/mp6Kh/2/; wc -c dw2.html; grep -o 'font-family:[^;}]\{0,50\}' dw2.html | sort | uniq -c | sort -rn | head -5; grep -o '"\?\(typography\|fontSize\|labelFontSize\)"\?:[^,]\{0,40
+    first: 2011,103.39
+
+556 tool outputs searched, 112 of them shortened in the log; 7 with 6 or more data rows or cells

@@ -51,6 +51,7 @@ python src/fill_report_content.py | tee logs/fill_report_content_output.txt # Ap
 python src/build_report.py | tee logs/build_report_output.txt   # slides and draft PDF -> report/project_work_draft.pptx/.pdf (needs the course template, see below)
 python src/check_report.py --links | tee logs/check_report_output.txt   # the template's final checklist, checked on the PDF
 python src/count_ai_log_prompts.py | tee logs/ai_log_prompt_count_output.txt   # prompts in the session logs, compared with ai-usage/AI_LOG.md
+python src/check_rows_shown.py | tee logs/check_rows_shown_output.txt   # tool outputs in the session logs that show more than 5 data rows (decision D20)
 python -m pytest tests/
 ```
 
