@@ -1,14 +1,14 @@
 row 1: no Claude Code prompts (One translation for each Claude Code prompt.)
-row 2: states 8 prompts, lists 8
+row 2: states 9 prompts, lists 9
 row 3: states 2 prompts, lists 2
 row 4: states 3 prompts, lists 3
 row 5: states 2 prompts, lists 2
 row 6: states 3 prompts, lists 3
 row 7: states 5 prompts, lists 5
 
-06c4bd98: 1 headings, 0 of them a slash command or its output; prompts: 1 (transcript: 1); assigned in AI_LOG: 1; each exactly once: True
-6a093a24: 9 headings, 0 of them a slash command or its output; prompts: 9 (transcript: 9); assigned in AI_LOG: 9; each exactly once: True
-2da4cc1c: 1 headings, 0 of them a slash command or its output; prompts: 1 (transcript: 1); assigned in AI_LOG: 1; each exactly once: True
-efed358c: 11 headings, 0 of them a slash command or its output; prompts: 11 (transcript: 11); assigned in AI_LOG: 11; each exactly once: True
-bcd639b5: 3 headings, 2 of them a slash command or its output; prompts: 1 (transcript: 1); assigned in AI_LOG: 1; each exactly once: True
-bcd639b5 prompt 3 -> row 5
+06c4bd98: 1 prompt headings; assigned in AI_LOG: 1; each exactly once: True
+6a093a24: 9 prompt headings; assigned in AI_LOG: 9; each exactly once: True
+2da4cc1c: 1 prompt headings; assigned in AI_LOG: 1; each exactly once: True
+efed358c: 11 prompt headings; assigned in AI_LOG: 11; each exactly once: True
+bcd639b5: 2 prompt headings; assigned in AI_LOG: 2; each exactly once: True
+bcd639b5 prompt -> row: {1: '5', 2: '2'}

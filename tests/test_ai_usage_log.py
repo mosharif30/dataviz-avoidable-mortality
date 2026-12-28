@@ -54,6 +54,41 @@ def test_render_does_not_number_clear(tmp_path):
     assert md.index("Write src/download_eurostat.py") > md.index("## Prompt 1 (")
 
 
+def command(name):
+    return "<command-name>%s</command-name>\n<command-message>%s</command-message>" % (name, name[1:])
+
+
+@pytest.mark.parametrize("name", ["/login", "/model"])  # /model: known only by its output
+@pytest.mark.parametrize("tag", ["local-command-stdout", "local-command-stderr"])
+def test_render_does_not_number_local_command_or_its_output(tmp_path, name, tag):
+    transcript = tmp_path / "t.jsonl"
+    entries = [
+        user("<local-command-caveat>caveat</local-command-caveat>", "2026-12-28T15:46:28Z", isMeta=True),
+        user(command(name), "2026-12-28T15:46:28Z"),
+        user("<%s>Finished</%s>" % (tag, tag), "2026-12-28T15:46:28Z"),
+        user("Write the merge log", "2026-12-28T15:46:43Z", origin={"kind": "human"}),
+        assistant("Done.", "2026-12-28T15:50:00Z"),
+    ]
+    transcript.write_text("\n".join(json.dumps(e) for e in entries) + "\n", encoding="utf-8")
+    md = hook.render_session(str(transcript), "abcd1234-0000", "tester")
+    assert "## Command %s, not a prompt (" % name in md
+    assert "## Command output, not a prompt (" in md and "Finished" in md  # still in the log
+    assert hook.prompt_heading_numbers(md) == [1]
+    assert "- Prompts: 1\n" in md
+    assert md.index("Write the merge log") > md.index("## Prompt 1 (")
+
+
+def test_render_numbers_a_skill_command(tmp_path):
+    transcript = tmp_path / "t.jsonl"
+    entries = [
+        user(command("/code-review"), "2026-12-28T15:46:28Z"),
+        user("Review the current diff", "2026-12-28T15:46:28Z", isMeta=True),
+        assistant("Reviewed.", "2026-12-28T15:50:00Z"),
+    ]
+    transcript.write_text("\n".join(json.dumps(e) for e in entries) + "\n", encoding="utf-8")
+    assert hook.prompt_heading_numbers(hook.render_session(str(transcript), "abcd1234-0000", "tester")) == [1]
+
+
 def test_session_with_only_clear_has_no_file(tmp_path):
     transcript = tmp_path / "t.jsonl"
     transcript.write_text(json.dumps(user(CLEAR, "2026-12-14T18:28:05Z")) + "\n", encoding="utf-8")

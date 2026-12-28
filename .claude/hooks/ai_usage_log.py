@@ -28,7 +28,7 @@ import sys
 import tempfile
 import traceback
 
-FORMAT_VERSION = 7  # bump to force every session file to be regenerated
+FORMAT_VERSION = 8  # bump to force every session file to be regenerated
 MAX_TOOL_INPUT_CHARS = 3000
 MAX_TOOL_OUTPUT_CHARS = 3000
 ERROR_LOG = os.path.join(tempfile.gettempdir(), "claude-ai-usage-hook.log")
@@ -425,8 +425,12 @@ def automatic_title(kind):
 
 # Claude Code commands that are not requests to Claude. In the transcript a
 # command is a user entry starting with "<command-name>/clear</command-name>";
-# the UserPromptSubmit hook may get the bare text "/clear".
-NOT_PROMPT_COMMANDS = {"/clear"}
+# the UserPromptSubmit hook may get the bare text "/clear". Any other command that
+# Claude Code runs itself is recognised by its output, the next user entry (see
+# local_command). A skill command such as /code-review has no such output: it is a
+# request to Claude and is numbered as a prompt.
+NOT_PROMPT_COMMANDS = {"/clear", "/login", "/logout"}
+_COMMAND_OUTPUT = re.compile(r"\s*<local-command-(?:stdout|stderr)>")
 _COMMAND_NAME = re.compile(r"\s*<command-name>\s*(/[^<\s]*)\s*</command-name>")
 
 
@@ -437,8 +441,27 @@ def not_prompt_command(text):
     return name if name in NOT_PROMPT_COMMANDS else None
 
 
+def is_command_output(text):
+    """True for the output of a command that Claude Code ran itself, such as /login."""
+    return bool(_COMMAND_OUTPUT.match(text))
+
+
+def local_command(text, next_entry):
+    """Name of a command that Claude Code ran itself, or None. `next_entry` is the
+    entry after it in the transcript: the command's output, if it had any."""
+    name = not_prompt_command(text)
+    match = _COMMAND_NAME.match(text)
+    if name or not match or not next_entry or next_entry["type"] != "user":
+        return name
+    following = user_prompt_text(next_entry["message"].get("content"))
+    return match.group(1) if following is not None and is_command_output(following) else None
+
+
 def command_title(name):
     return "Command %s, not a prompt" % name
+
+
+COMMAND_OUTPUT_TITLE = "Command output, not a prompt"
 
 
 def render_session(transcript_path, session_id, user):
@@ -452,7 +475,7 @@ def render_session(transcript_path, session_id, user):
     prompt_count = 0
     current_role = None
 
-    for entry in entries:
+    for index, entry in enumerate(entries):
         ts = parse_timestamp(entry.get("timestamp"))
         if ts:
             first_ts = first_ts or ts
@@ -465,13 +488,15 @@ def render_session(transcript_path, session_id, user):
             prompt = user_prompt_text(content)
             if prompt is not None:
                 auto = automatic_origin(entry, prompt)
-                command = not_prompt_command(prompt)
+                command = local_command(prompt, entries[index + 1] if index + 1 < len(entries) else None)
                 if entry.get("isCompactSummary"):
                     title = "Context summary (automatic)"  # not a prompt: not numbered
                 elif auto:
                     title = automatic_title(auto)  # not a prompt: not numbered
                 elif command:
                     title = command_title(command)  # not a prompt: not numbered
+                elif is_command_output(prompt):
+                    title = COMMAND_OUTPUT_TITLE  # not a prompt: not numbered
                 else:
                     prompt_count += 1
                     title = "Prompt %d" % prompt_count
