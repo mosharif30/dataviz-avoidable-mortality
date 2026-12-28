@@ -130,7 +130,7 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
   5. Q4: EU27_2020 treatable rate 2011–2023 from the clean file; changes 2011→2019, 2019→highest of 2020–2022, 2019→2023 (difference and %); each country 2023 against 2019 (lower, higher, equal).
   6. Charts (`src/charts.py`): reads only `data/analysis`; writes the data of each chart to `report/figures/data/` and the images to `report/figures/tests/`; the chosen versions are copied to `report/figures/final/`.
 - **Analytical techniques:** descriptive statistics only: ranking, difference and ratio, Spearman's rank correlation with n (computed with pandas as the Pearson correlation of average ranks, no p-values; decision D9), change over time as a difference and a percentage, counts of countries.
-- **Reproducibility, in the repository:** raw data `data/raw/` (with `MANIFEST.csv`); cleaning `src/clean.py` and `data/clean/`; analysis `src/analysis.py` and `data/analysis/`; data of each chart `report/figures/data/`; charts `report/figures/final/` (tests in `report/figures/tests/`); run logs `logs/`; tests `tests/` (29 pass); the commands, in order, in `README.md`: https://github.com/mosharif30/dataviz-avoidable-mortality
+- **Reproducibility, in the repository:** raw data `data/raw/` (with `MANIFEST.csv`); cleaning `src/clean.py` and `data/clean/`; analysis `src/analysis.py` and `data/analysis/`; data of each chart `report/figures/data/`; charts `report/figures/final/` (tests in `report/figures/tests/`); run logs `logs/`; tests `tests/` (37 pass); the commands, in order, in `README.md`: https://github.com/mosharif30/dataviz-avoidable-mortality
 
 **One number, followed back: Romania, 199.7 (chart 1, first bar)**
 
@@ -272,12 +272,13 @@ Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not coun
 |---|---|---|---|
 | 1 · Your Learning Agreement | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/01-personal-statement.md | Plan changed on 2026-12-20: AI also used in the Present phase (Appendix A). Places to fill remain (list at the end). |
 | 4 · Quality assessment and cleaning of your data | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/04-cleaning-report.md | The limits of section 2 come from here. |
+| 6 · Merge different datasets | optional | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/06-merge-log.md | 364 rows matched, 28 not (all 2024). |
 | 7 · Tests with several tools and libraries | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md | Paper sketches, then each chart in matplotlib and Altair. Kept: matplotlib (charts 1, 4), Altair (charts 2, 3). |
 | 11 · Accessibility check | mandatory | https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md | Charts 1–4: 46 colour pairs (1 fixed, 5 kept with a reason), colour-blind simulations, alternative texts. |
 
-Optional exercises not done (2, 3, 5, 6, 8, 9, 10) have no row.
+Optional exercises not done (2, 3, 5, 8, 9, 10) have no row.
 
-<!-- Sources: exercises/01-personal-statement.md, exercises/04-cleaning-report.md, exercises/07-log-of-tests.md, exercises/11-accessibility-report.md; the course template (mandatory exercises 1, 4, 7, 11; column names). -->
+<!-- Sources: exercises/01-personal-statement.md, exercises/04-cleaning-report.md, exercises/06-merge-log.md, exercises/07-log-of-tests.md, exercises/11-accessibility-report.md; the course template (mandatory exercises 1, 4, 7, 11; column names). -->
 
 ---
 
@@ -302,7 +303,7 @@ This work is shared with the following licence:
 | 2 | Setup, 2026-12-19 to 2026-12-20 | Claude Code (Opus 5.5): repository and documentation | 8 prompts: repository, hooks, CLAUDE.md, AI log. | TO FILL BY STUDENT (verification, outcome) | [3 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 3 | Find, 2026-12-19 | Claude Code (Opus 5.5): feasibility and download | 2 prompts: API checks, download script, manifest. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw at most 5 rows | [6a093a24](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-19_6a093a24.md) |
 | 4 | Clean, 2026-12-19 to 2026-12-20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw rows of the data | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
-| 5 | Analyze, 2026-12-20 | Claude Code (Opus 5.5): merge and Q1–Q4 numbers | 1 prompt: merge, ranking, correlations, changes. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw the output tables | [efed358c](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_efed358c.md) |
+| 5 | Analyze, 2026-12-20 and 2026-12-28 | Claude Code (Opus 5.5, 5.6): merge, Q1–Q4 numbers, merge log (Ex. 6) | 2 prompts: merge and Q1–Q4 numbers; merge log. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw the output tables | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 6 | Visualize, 2026-12-20 | Claude Code (Opus 5.5): charts, accessibility (Ex. 7, 11) | 3 prompts: charts from my sketches, fixes, checks. | TO FILL BY STUDENT (verification, outcome, why AI) · Restricted: the AI saw the charts | [efed358c](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_efed358c.md) |
 | 7 | Present, 2026-12-20 | Claude Code (Opus 5.5): report text, slides, PDF | 5 prompts: report text, slides, checks, fixes. | TO FILL BY STUDENT (verification, outcome, why AI) · Interpretation left to me | [efed358c](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_efed358c.md) |
 <!-- END APPENDIX A -->
@@ -318,16 +319,17 @@ Full text: https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/a
 The list is made by `python src/fill_report_content.py`, which searches the repository for the labels TO WRITE BY STUDENT, TO FILL, TO DECIDE BY STUDENT and ADDED ONLY IN THE UPLOADED COPY, and for unticked boxes (`- [ ]`) in the exercises. The session logs in `ai-usage/sessions/` are not searched: they quote the prompts.
 
 <!-- BEGIN OPEN PLACES (made by src/fill_report_content.py) -->
-52 lines in 5 files.
+59 lines in 6 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
-- [`docs/decisions_detail.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/decisions_detail.md): 5
+- [`docs/decisions_detail.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/decisions_detail.md): 6
   - line 168 (TO WRITE BY STUDENT): - **Rejected options:** [TO WRITE BY STUDENT: the other Creative Commons licences you considered, if any, and why you did not choose them.]
   - line 175 (TO WRITE BY STUDENT): - **Rejected options:** filling the template by hand (the text and the PDF would drift apart); copying the template into the repository (it is the course's file…
   - line 183 (TO WRITE BY STUDENT): - **Rejected options:** rewriting the git history and force-pushing (the user's instruction: not done); writing the address in the hook's code or in a file of t…
   - line 190 (TO WRITE BY STUDENT): - **Rejected options:** keeping the earlier charts and only scaling them (they would not fit the slide's height); landscape versions only on the slides (two dif…
   - line 197 (TO WRITE BY STUDENT): - **Rejected options:** shortening the full table in `AI_LOG.md` (the full text is the record of how AI was used); text under 10 pt. [TO WRITE BY STUDENT: anyth…
+  - line 204 (TO WRITE BY STUDENT): - **Rejected options:** adding the log to `src/analysis.py` (it would mix the exercise with the numbers of Q1–Q4); calling the merge function of `src/analysis.p…
 - [`docs/report_content.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/report_content.md): 18
   - line 22 (ADDED ONLY IN THE UPLOADED COPY): - Student ID: [ADDED ONLY IN THE UPLOADED COPY]
   - line 23 (ADDED ONLY IN THE UPLOADED COPY): - E-mail address: [ADDED ONLY IN THE UPLOADED COPY]
@@ -346,7 +348,7 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 249 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: Spearman rho = −0.791 (n = 27); spending 1,738 PPS (RO) to 5,381 PPS (DE); the five highest-mortality countries spend…
   - line 251 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: EU-27 103.39 (2011) → 89.16 (2019), −13.76%; highest of 2020–2022: 93.27 (2021), +4.61% against 2019; 86.81 (2023), −…
   - line 263 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: other data or other questions someone could take up next (for example other years, other indicators, or preventable mortality, which is in…
-  - line 288 (TO FILL): «[TO FILL BY STUDENT: the title chosen for the cover]» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+  - line 289 (TO FILL): «[TO FILL BY STUDENT: the title chosen for the cover]» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
 - [`exercises/01-personal-statement.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/01-personal-statement.md): 11
   - line 5 (unticked box): - [ ] I have read the fixed rules of the Learning Agreement.
   - line 6 (unticked box): - [ ] I have read the levels of use (Encouraged, Allowed, Restricted) for each phase: Find, Clean, Analyze, Visualize, Present.
@@ -359,6 +361,13 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 31 (unticked box): - [ ] I understand that the appendix is mandatory, even if I use no generative AI.
   - line 32 (unticked box): - [ ] I understand that the Learning Agreement may be revised during the course.
   - line 42 (TO FILL): - Version of the Learning Agreement that I read: TO FILL BY STUDENT
+- [`exercises/06-merge-log.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/06-merge-log.md): 6
+  - line 80 (TO FILL): - Tool and method used: TO FILL BY STUDENT
+  - line 81 (TO FILL): - Rows in `hlth_cd_apr_clean.csv` and in `hlth_sha11_hf_clean.csv`: TO FILL BY STUDENT
+  - line 82 (TO FILL): - Matched rows, and rows without a match, in the full merge: TO FILL BY STUDENT
+  - line 83 (TO FILL): - Rows in `merged_country_year.csv`: TO FILL BY STUDENT
+  - line 84 (TO FILL): - Same as the numbers above (yes or no, and any difference): TO FILL BY STUDENT
+  - line 85 (TO FILL): - Date: TO FILL BY STUDENT
 - [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 4
   - line 42 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 103 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
@@ -369,14 +378,14 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 13 (TO FILL): | 2 | Setup of the repository, 2026-12-19 to 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`). Purpose: setting up the repository and its documenta…
   - line 14 (TO FILL): | 3 | Find, 2026-12-19 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`). Purpose: feasibility check and download of the two Eurostat datasets (`src/feasibilit…
   - line 15 (TO FILL): | 4 | Clean, 2026-12-19 to 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`). Purpose: inspecting the raw data, drafting the cleaning plan and writi…
-  - line 16 (TO FILL): | 5 | Analyze, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`). Purpose: merging the two datasets and computing the numbers for Q1 to Q4 (`src/ana…
+  - line 16 (TO FILL): | 5 | Analyze, 2026-12-20 and 2026-12-28 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`) on 2026-12-20 and Claude Opus 5.6 (`claude-opus-5-6`) on 2026-12-28.…
   - line 17 (TO FILL): | 6 | Visualize, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`). Purpose: writing the chart code in matplotlib and Altair, and the accessibility …
   - line 18 (TO FILL, TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`). Purpose: collecting the text of the report from the repository files and building …
   - line 26 (TO FILL): | 1 | All phases, from 2026-12-19 | Claude Opus 5.5 (claude.ai): translating my prompts | One translation per Claude Code prompt. | TO FILL BY STUDENT (verifica…
   - line 27 (TO FILL): | 2 | Setup, 2026-12-19 to 2026-12-20 | Claude Code (Opus 5.5): repository and documentation | 8 prompts: repository, hooks, CLAUDE.md, AI log. | TO FILL BY STU…
   - line 28 (TO FILL): | 3 | Find, 2026-12-19 | Claude Code (Opus 5.5): feasibility and download | 2 prompts: API checks, download script, manifest. | TO FILL BY STUDENT (verification…
   - line 29 (TO FILL): | 4 | Clean, 2026-12-19 to 2026-12-20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | TO FILL BY STUDENT …
-  - line 30 (TO FILL): | 5 | Analyze, 2026-12-20 | Claude Code (Opus 5.5): merge and Q1–Q4 numbers | 1 prompt: merge, ranking, correlations, changes. | TO FILL BY STUDENT (verificatio…
+  - line 30 (TO FILL): | 5 | Analyze, 2026-12-20 and 2026-12-28 | Claude Code (Opus 5.5, 5.6): merge, Q1–Q4 numbers, merge log (Ex. 6) | 2 prompts: merge and Q1–Q4 numbers; merge log.…
   - line 31 (TO FILL): | 6 | Visualize, 2026-12-20 | Claude Code (Opus 5.5): charts, accessibility (Ex. 7, 11) | 3 prompts: charts from my sketches, fixes, checks. | TO FILL BY STUDEN…
   - line 32 (TO FILL): | 7 | Present, 2026-12-20 | Claude Code (Opus 5.5): report text, slides, PDF | 5 prompts: report text, slides, checks, fixes. | TO FILL BY STUDENT (verification…
 <!-- END OPEN PLACES -->

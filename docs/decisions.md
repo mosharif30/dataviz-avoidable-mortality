@@ -20,3 +20,4 @@ One line per decision. Full entries (reason, rejected options) are in [decisions
 | D14 | 2026-12-20 | The logging hook also replaces the part before the @ of my e-mail addresses with [email-user] (git user.email, plus the addresses I add to the git config key ai-usage.redact-email); session files rebuilt; git history not rewritten. | Final |
 | D15 | 2026-12-20 | The final charts are landscape versions (8.3 × 4.75 in), at least 60% of the slide width; chart 1 is a column chart; the chart's text goes on a continuation slide. | Final |
 | D16 | 2026-12-20 | Appendix A in the PDF is a short copy of the AI log table (one slide, table text 10–12 pt) with one link to the full `ai-usage/AI_LOG.md`. | Final |
+| D17 | 2026-12-28 | Exercise 6: `src/merge_log.py` writes the merge again on its own, with all years (2011–2024) on copies in memory, and compares it with the analysis merge; the analysis table stays 2014–2023 (D8). | Final |

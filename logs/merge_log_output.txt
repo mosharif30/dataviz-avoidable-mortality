@@ -1,0 +1,132 @@
+Merge log (Exercise 6): hlth_cd_apr and hlth_sha11_hf
+
+==============================================================================
+1. THE DATASETS AND THE KEY
+==============================================================================
+data/clean/hlth_cd_apr_clean.csv: 1092 rows, 17 columns, 28 geo codes, years 2011-2023 (13 years)
+data/clean/hlth_sha11_hf_clean.csv: 1568 rows, 16 columns, 28 geo codes, years 2011-2024 (14 years)
+Merge key: geo (country code) + year
+
+==============================================================================
+2. STEPS BEFORE THE MERGE (rows after each step)
+==============================================================================
+step                                                        hlth_cd_apr  hlth_sha11_hf
+clean file                                                         1092           1568
+select the series                                                   728            784
+   TRT / RT -> treatable_rate                                       364               
+   PRVT / RT -> preventable_rate                                    364               
+   HF3 / PC_CHE -> oop_share                                                       392
+   TOT_HF / PPS_HAB -> che_pps                                                     392
+separate EU27_2020: rows of the countries                           702            756
+separate EU27_2020: rows of EU27_2020                                26             28
+one row per country-year: countries                                 351            378
+one row per country-year: EU27_2020                                  13             14
+
+==============================================================================
+3. FULL (OUTER) MERGE ON A COPY, ALL YEARS OF BOTH FILES
+==============================================================================
+Counts:
+                                               27 countries  EU27_2020   both
+Matched rows                                            351         13    364
+Rows without a match, only in hlth_cd_apr                 0          0      0
+Rows without a match, only in hlth_sha11_hf              27          1     28
+All rows of the full merge                              378         14    392
+
+Codes without a match (country-year): 28
+      geo  year       only in                                                               reason
+       AT  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       BE  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       BG  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       CY  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       CZ  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       DE  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       DK  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       EE  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       EL  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       ES  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       FI  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       FR  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       HR  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       HU  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       IE  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       IT  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       LT  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       LU  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       LV  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       MT  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       NL  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       PL  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       PT  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       RO  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       SE  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       SI  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+       SK  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+EU27_2020  2024 hlth_sha11_hf hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+
+Reasons, with the number of rows:
+   28  hlth_cd_apr has no rows for 2024: its years are 2011-2023 (13 years)
+
+A match means that the row exists on both sides; its value can still be empty.
+Matched rows with at least one empty value, countries: 15 of 351
+  2011: EL, HR, IT, LV, MT, PL, SI, SK
+  2012: HR, LV, MT, PL, SI
+  2013: MT, SI
+  empty cells per column: treatable_rate 0, preventable_rate 0, oop_share 15, che_pps 14
+Matched rows with at least one empty value, EU27_2020: 3 of 13
+  2011: EU27_2020
+  2012: EU27_2020
+  2013: EU27_2020
+  empty cells per column: treatable_rate 0, preventable_rate 0, oop_share 3, che_pps 3
+
+==============================================================================
+4. ARE THE CODES AND NAMES WRITTEN THE SAME WAY?
+==============================================================================
+geo codes: 28 in hlth_cd_apr, 28 in hlth_sha11_hf, 28 in both
+only in hlth_cd_apr: none
+only in hlth_sha11_hf: none
+Greece in hlth_cd_apr: EL yes, GR no
+Greece in hlth_sha11_hf: EL yes, GR no
+codes with more than one name or ISO code inside hlth_cd_apr: 0
+codes with more than one name or ISO code inside hlth_sha11_hf: 0
+codes with a different country name in the two files: 0 of 28
+codes with a different ISO code in the two files: 0 of 28
+hlth_cd_apr: cells of geo or geo_name with extra spaces: 0; geo not in capitals: 0; empty keys: 0; type of year: int64
+hlth_sha11_hf: cells of geo or geo_name with extra spaces: 0; geo not in capitals: 0; empty keys: 0; type of year: int64
+
+==============================================================================
+5. CORRECTIONS ON THE COPY
+==============================================================================
+Rule: remove extra spaces, use capitals, GR -> EL (Eurostat code), year as an integer
+hlth_cd_apr              keys changed: 0
+hlth_sha11_hf            keys changed: 0
+hlth_cd_apr EU27_2020    keys changed: 0
+hlth_sha11_hf EU27_2020  keys changed: 0
+Rows without a match that a correction of the key could repair: 0
+RESULT: there is nothing to correct. No key is written in two forms, and every row
+without a match belongs to a year that the other file does not have.
+
+==============================================================================
+6. COUNTS AGAIN AFTER THE CORRECTIONS
+==============================================================================
+Counts:
+                                               27 countries  EU27_2020   both
+Matched rows                                            351         13    364
+Rows without a match, only in hlth_cd_apr                 0          0      0
+Rows without a match, only in hlth_sha11_hf              27          1     28
+All rows of the full merge                              378         14    392
+Same counts as before the corrections: yes
+Still without a match: 28 rows
+  only in hlth_sha11_hf, 2024 (28): AT, BE, BG, CY, CZ, DE, DK, EE, EL, ES, FI, FR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK, EU27_2020
+They stay without a match: no value is made up for them.
+
+==============================================================================
+7. COMPARISON WITH THE MERGE OF THE ANALYSIS (2014-2023)
+==============================================================================
+Rows of the full merge in these years (countries): 270; matched: 270; without a match: 0
+this script:                             270 rows, 11 columns, 27 countries, years 2014-2023 (10 years)
+data/analysis/merged_country_year.csv:   270 rows, 11 columns, 27 countries, years 2014-2023 (10 years)
+same columns in the same order: yes
+same country-years in the same order: yes
+cells that differ: 0 of 2970
+same bytes as the file, when written as CSV: yes
+IDENTICAL: yes

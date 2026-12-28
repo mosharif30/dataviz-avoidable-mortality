@@ -39,6 +39,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python src/clean.py | tee logs/clean_output.txt   # clean data/raw -> data/clean (Exercise 4)
 python src/analysis.py | tee logs/analysis_output.txt   # merge data/clean and compute Q1-Q4 -> data/analysis
+python src/merge_log.py                                  # full merge log, compared with the analysis merge -> logs/merge_log_output.txt (Exercise 6)
 python src/charts.py | tee logs/charts_output.txt       # test charts for Q1-Q4 (matplotlib and Altair) -> report/figures (Exercise 7)
 mkdir -p report/figures/final                            # the chosen versions, landscape (Exercise 7 and decision D15)
 cp report/figures/tests/chart1_matplotlib_landscape.png report/figures/final/chart1.png
