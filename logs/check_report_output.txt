@@ -6,10 +6,10 @@ PASS  no Appendix B
 PASS  no DELETE BEFORE UPLOAD
 PASS  no template [brackets] left: 17 open places after a DRAFT label or withheld in the public copy, 0 mentions of the label
 PASS  every unbracketed TO FILL BY STUDENT has a DRAFT label
-      DRAFT labels in the PDF: 24
+      DRAFT labels in the PDF: 25
 PASS  cover fields: all 6
       cover: Student ID and e-mail withheld in this copy: yes (2)
-PASS  one repository link, the same everywhere: 20 link targets on github.com, all under https://github.com/mosharif30/dataviz-avoidable-mortality; 9 mentions in the text
+PASS  one repository link, the same everywhere: 23 link targets on github.com, all under https://github.com/mosharif30/dataviz-avoidable-mortality; 10 mentions in the text
 PASS  the cover gives that link
 PASS  each source: licence, terms of use, written permission: 2 sources
 PASS  each chart: Data/licence/tool line, answer, text, limits, image: 4 charts on 8 slides
@@ -24,5 +24,5 @@ PASS  slides are numbered: Slide 1 to Slide 29
 PASS  no text under 12 pt, Appendix A table not under 10 pt (in project_work_draft.pptx): smallest 12.0 pt; Appendix A table 10.0 pt
 PASS  Appendix A is at most two pages: 1 page
 INFO  pages: 29 in all, 28 without the appendices (Appendix A: 1)
-PASS  every link opens (HTTP 200): 17 links
+PASS  every link opens (HTTP 200): 19 links
 23 of 23 checks passed
