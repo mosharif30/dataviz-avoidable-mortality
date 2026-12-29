@@ -1,6 +1,6 @@
 Appendix A: 8 rows of the short table copied from ai-usage/AI_LOG.md; rows and prompt counts equal to the full table
-Open places: 39 lines
-39 lines in 6 files.
+Open places: 37 lines
+37 lines in 6 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
@@ -43,9 +43,7 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 103 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 156 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 206 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 5
-  - line 13 (TO FILL): | 2 | Setup of the repository, 2026-12-19 to 2026-12-20, 2026-12-28 and 2026-12-29 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`cla…
+- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 3
   - line 18 (TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-6`) from 2026-12-28 (after the Claude Code upd…
   - line 19 (TO FILL): | 8 | Clean, 2026-12-28 | Claude Code, Claude Opus 5.6 (`claude-opus-5-6`). Purpose: finding and summarising Eurostat's quality documents for Exercise 5 (`exerc…
-  - line 28 (TO FILL): | 2 | Setup, 2026-12-19/29 | Claude Code (Opus 5.5, 5.6): repository and documentation | 15 prompts: repository, hooks, AI log, help with Exercise 1. | Hook tes…
   - line 34 (TO FILL): | 8 | Clean, 2026-12-28 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 1 prompt: find, summarise, compare. | TO FILL BY STUDENT (verification, outcome) ·…

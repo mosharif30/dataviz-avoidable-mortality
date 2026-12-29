@@ -6,7 +6,7 @@ PASS  no Appendix B
 PASS  no DELETE BEFORE UPLOAD
 PASS  no template [brackets] left: 17 open places after a DRAFT label or withheld in the public copy, 0 mentions of the label
 PASS  every unbracketed TO FILL BY STUDENT has a DRAFT label
-      DRAFT labels in the PDF: 19
+      DRAFT labels in the PDF: 18
 PASS  cover fields: all 6
       cover: Student ID and e-mail withheld in this copy: yes (2)
 PASS  one repository link, the same everywhere: 24 link targets on github.com, all under https://github.com/mosharif30/dataviz-avoidable-mortality; 10 mentions in the text
