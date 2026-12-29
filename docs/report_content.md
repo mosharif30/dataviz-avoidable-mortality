@@ -10,11 +10,7 @@ Repository (the same link everywhere in the PDF): https://github.com/mosharif30/
 
 **Data Visualization 2026/27 · Project work**
 
-**Title (suggestions; the student chooses one):**
-
-1. Higher out-of-pocket payments, higher treatable mortality: 27 EU countries, 2023
-2. Treatable mortality in the EU is higher where households pay more out of pocket, and lower where health spending per person is higher
-3. Romania's treatable mortality rate is 3.9 times Luxembourg's: health spending and treatable mortality in 27 EU countries
+**Title:** Deaths that medicine could have prevented in the EU, 2011–2023
 
 **Subtitle:** Eurostat data on treatable mortality and health expenditure, 27 EU countries, 2011–2023
 
@@ -26,7 +22,7 @@ Repository (the same link everywhere in the PDF): https://github.com/mosharif30/
 
 Cover image: one of the final charts, for example `report/figures/final/chart2.png`.
 
-<!-- Sources: docs/research_questions.md (questions), docs/analysis_results.md (rho 0.540, ratio 3.86), logs/charts_output.txt (chart 1 title, "3.9 times"), README.md (repository, datasets), data/raw/MANIFEST.csv (years requested 2011-2023 and 2011-2024). Title suggestions say "associated"-type results only (CLAUDE.md: no causal claims). Name, licence and repository link given by the student. -->
+<!-- Sources: docs/research_questions.md (questions), docs/analysis_results.md (rho 0.540, ratio 3.86), logs/charts_output.txt (chart 1 title, "3.9 times"), README.md (repository, datasets), data/raw/MANIFEST.csv (years requested 2011-2023 and 2011-2024). Title chosen by the student (decision D22). Name, licence and repository link given by the student. -->
 
 ---
 
@@ -48,7 +44,7 @@ All results are described as associations, not as causes. Section 7 answers the 
 
 **Context and audience**
 
-[TO WRITE BY STUDENT: two or three lines on why these questions matter and for whom (your audience). Useful facts from the repository: Eurostat describes the mortality dataset as the "rate of deaths from treatable or preventable causes for 100 000 inhabitants" (`docs/feasibility.md`), counted for deaths at ages 0–74; the expenditure dataset "describes how consumption of health care goods and service is funded through, among others, government schemes, voluntary schemes and household out-of-pocket payments"; the two datasets cover the 27 EU countries; in 2023 the EU-27 rate was 86.81 deaths per 100,000 inhabitants under 75.]
+This report is for health policymakers. It shows in which EU countries treatable mortality is higher, and whether these deaths are related to how much is spent on health and who pays for it; this helps them know where to put their focus.
 
 <!-- Sources: docs/research_questions.md (Q1-Q4, word for word; "All results will be described as associations, not as causes"), logs/charts_output.txt (chart titles and order), docs/decisions_detail.md D10 (final chart per question), docs/analysis_results.md (EU27_2020 86.81). -->
 
@@ -151,23 +147,23 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
 ## 5 · Findings
 
 **Finding 1** · In 2023 Romania has the highest treatable mortality rate (199.70 deaths per 100,000 inhabitants under 75) and Luxembourg the lowest (51.71): a gap of 147.99, and Romania's rate is 3.86 times Luxembourg's. The EU-27 rate is 86.81; 10 of the 27 countries are above it. Top 5: RO 199.70, LV 189.45, BG 185.28, HU 172.31, LT 163.31. Bottom 5: NL 59.97, BE 58.83, FR 58.76, SE 58.37, LU 51.71.
-What it may mean: [TO WRITE BY STUDENT: your reading of the gap of 147.99 and the ratio 3.86, and of which countries are at the top and the bottom. No causal claim.]
+What it may mean: The treatable mortality rate in Romania is about 3.9 times that of Luxembourg: in Romania, out of every 100,000 people under 75, about 200 die from a cause that could have been prevented with timely and appropriate treatment; in Luxembourg, about 52. The five countries with the highest rates are all in Eastern Europe, and the five countries with the lowest rates are in Western and Northern Europe. These data do not show the reason for this gap; differences in level of development may be one of the reasons, but we have not measured it.
 Answers: Q2 · From: ranking of the 27 countries, 2023 (`data/analysis/q2_treatable_ranking_2023.csv`, `q2_treatable_gap_2023.csv`) · Chart: 1
 
 **Finding 2** · In 2023, across the 27 countries, the out-of-pocket share and treatable mortality are positively associated: Spearman rho = 0.540 (n = 27); without AT and CY, whose out-of-pocket values Eurostat flags `d` (definition differs), rho = 0.557 (n = 25). The out-of-pocket share ranges from 8.8% (Luxembourg) to 35.5% (Bulgaria). The five countries with the highest treatable mortality have an out-of-pocket share between 23.0% and 35.5%; the five with the lowest, between 8.8% and 22.1%.
-What it may mean: [TO WRITE BY STUDENT: what the association (rho 0.540, n = 27; 0.557 without AT and CY) may mean, as an association between countries, not a cause; and what it does not tell.]
+What it may mean: There is a positive, moderate relationship between the out-of-pocket share and the treatable mortality rate (rho = 0.54): in countries where people pay a larger share of treatment costs themselves, the treatable mortality rate is usually higher. This is only correlation, not causation, and it is at the level of countries, not people. Without Austria and Cyprus (whose expenditure data have a different definition or a break in the series), rho stays about the same (0.557), so the result does not depend on these two countries.
 Answers: Q1 · From: Spearman's rho, `oop_share` and `treatable_rate`, 2023 (`data/analysis/q1_spearman_2023.csv`, `q1_oop_vs_treatable_2023.csv`) · Chart: 2
 
 **Finding 3** · In 2023, across the 27 countries, health expenditure per inhabitant (PPS) and treatable mortality are negatively associated: Spearman rho = −0.791 (n = 27). Expenditure ranges from 1,738 PPS (Romania) to 5,381 PPS (Germany). The five countries with the highest treatable mortality spend between 1,738 and 2,382 PPS per inhabitant; the five with the lowest, between 4,319 and 4,913 PPS.
-What it may mean: [TO WRITE BY STUDENT: what the association (rho −0.791, n = 27) may mean, and how it compares with Finding 2 (0.540); no causal claim.]
+What it may mean: There is a negative, fairly strong relationship between total health expenditure per person and the treatable mortality rate (rho = −0.79): in countries where more money is spent on health per person, the treatable mortality rate is usually lower. This relationship is stronger than the one in question 1; their directions are opposite, but they tell the same story. This too is only correlation: a third factor, such as the country's wealth, may explain both, which we have not measured in this project.
 Answers: Q3 · From: Spearman's rho, `che_pps` and `treatable_rate`, 2023 (`data/analysis/q3_spearman_2023.csv`, `q3_che_vs_treatable_2023.csv`) · Chart: 3
 
 **Finding 4** · The EU-27 treatable mortality rate fell from 103.39 in 2011 to 89.16 in 2019 (−14.23, −13.76%). Its highest value in 2020–2022 was 93.27 in 2021, 4.11 (4.61%) above 2019. In 2023 it was 86.81, 2.35 (2.64%) below 2019. COVID-19 deaths are not counted in this rate.
-What it may mean: [TO WRITE BY STUDENT: your reading of the fall before 2019 (−13.76%), the rise to 2021 (+4.61%) and the level in 2023 (−2.64% against 2019), remembering that COVID-19 deaths are counted as preventable, not treatable.]
+What it may mean: From 2011 to 2019, the treatable mortality rate in the EU fell steadily (13.8%); this may be a sign of improved treatment, but these data do not show the reason. COVID deaths themselves are not in this rate, so the rise of 4.6% up to 2021 was probably because other patients received less care, since the capacity of hospitals and nurses went to COVID; we have not measured this. Then the downward trend returned, and in 2023 the rate was even 2.6% lower than in 2019; these data do not say why, and the return of health services to normal is one possibility.
 Answers: Q4 · From: EU27_2020 series 2011–2023 and its changes (`data/analysis/q4_eu27_treatable_2011_2023.csv`, `q4_eu27_treatable_changes.csv`) · Chart: 4
 
 **Finding 5** · 25 of the 27 countries have a lower treatable mortality rate in 2023 than in 2019; 2 have a higher one: Germany (+1.57) and Latvia (+0.86); 0 are equal.
-What it may mean: [TO WRITE BY STUDENT: what the 25 lower and 2 higher (DE +1.57, LV +0.86) may mean for Q4.]
+What it may mean: This improvement is general: in 25 of the 27 countries, the 2023 rate is lower than in 2019; only Germany and Latvia are exceptions.
 Answers: Q4 · From: each country, 2023 against 2019 (`data/analysis/q4_countries_treatable_2019_vs_2023.csv`, `q4_countries_direction_counts.csv`) · Chart: none (the numbers are in the table)
 
 <!-- Sources: docs/analysis_results.md (all values, findings drafts, flags), logs/analysis_output.txt, logs/alt_texts_output.txt and report/figures/final/alt_texts.md (10 of 27 above EU-27; ranges and the five highest/lowest, read from data/analysis by src/alt_texts.py), data/analysis/q4_countries_direction_counts.csv. -->
@@ -188,7 +184,7 @@ Data: Eurostat, `hlth_cd_apr` (reuse authorised provided the source is acknowled
 
 Answers: Q2 · Romania 199.7 and Luxembourg 51.7 deaths per 100,000 inhabitants under 75 in 2023; EU-27 86.8.
 
-What to see: [TO WRITE BY STUDENT: what the reader should see (the order of the bars, the two coloured bars, the EU-27 line at 86.8 and the 10 countries above it) and how it connects to your question. Numbers: RO 199.7, LU 51.7, ratio 3.9 (3.86), EU-27 86.8.]
+What to see: First the gap between the two ends of the chart, that is, Romania at one end and Luxembourg at the other, and then the position of the EU average (86.8) between them.
 
 Limits: One year (2023) and deaths at ages 0–74 only, age-standardised; the chart does not show the causes of death or how the ranking changed over time.
 
@@ -202,7 +198,7 @@ Data: Eurostat, `hlth_cd_apr` and `hlth_sha11_hf` (reuse authorised provided the
 
 Answers: Q1 · Spearman rho = 0.54, n = 27; without AT and CY (triangles), 0.56, n = 25.
 
-What to see: [TO WRITE BY STUDENT: what the reader should see in the cloud of points (where the five highest and the five lowest countries lie; AT and CY as triangles) and how it connects to chart 1. Numbers: rho 0.54 (0.540), n = 27; 0.56 (0.557), n = 25; out-of-pocket share 8.8% to 35.5%.]
+What to see: Overall, the points go from bottom-left to top-right. The countries at the bottom-left (low out-of-pocket payment and low mortality) are close to each other; the rest are more scattered, and there are exceptions too, for example Croatia has a low out-of-pocket payment but its treatable mortality is high.
 
 Limits: An association between 27 countries in one year, not a cause, and it does not hold for the people inside each country. AT and CY have the flag `d` on the out-of-pocket share; FI and MT have provisional values (`p`).
 
@@ -216,7 +212,7 @@ Data: Eurostat, `hlth_cd_apr` and `hlth_sha11_hf` (reuse authorised provided the
 
 Answers: Q3 · Spearman rho = −0.79, n = 27.
 
-What to see: [TO WRITE BY STUDENT: what the reader should see (the direction of the cloud, the countries with the lowest and highest spending) and how it connects to chart 2. Numbers: rho −0.79 (−0.791), n = 27; spending 1,738 PPS (RO) to 5,381 PPS (DE).]
+What to see: The points roughly form a curve. On the left side (low expenditure) the rates are mostly high and scattered, and the Eastern European countries are there; on the right side (high expenditure) all countries have low rates and the curve flattens, meaning that there, more expenditure goes with a smaller decrease. There are exceptions too: Greece and Cyprus have low rates with low expenditure. Chart 2 shows who pays the cost, and chart 3 shows how much is spent.
 
 Limits: An association between 27 countries in one year, not a cause. Spending is in PPS, which removes differences in price levels; FI and MT have provisional values (`p`).
 
@@ -230,7 +226,7 @@ Data: Eurostat, `hlth_cd_apr` (reuse authorised provided the source is acknowled
 
 Answers: Q4 · 103.4 in 2011, 89.2 in 2019, 93.3 in 2021, 86.8 in 2023.
 
-What to see: [TO WRITE BY STUDENT: what the reader should see (the fall to 2019, the rise in the grey COVID-19 band, 2023 below 2019) and how it connects to the previous charts. Numbers: −13.8% (2011–2019), +4.6% (2019–2021), −2.6% (2019–2023); the y axis starts at 80.]
+What to see: First the overall downward trend, then the rise in the COVID years (the grey band), and then the decline again.
 
 Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not counted in this rate (from 2020 Eurostat counts them as preventable); only two years after 2021. The y axis starts at 80, as the note under the chart says.
 
@@ -243,13 +239,13 @@ Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not coun
 **Answer, question by question**
 
 - **Q1** In EU countries, where households pay a larger share of health expenditure directly, is treatable mortality also higher?
-  [TO WRITE BY STUDENT: the answer in two or three sentences, as an association. Numbers: Spearman rho = 0.540 (n = 27); without AT and CY 0.557 (n = 25); out-of-pocket share 8.8% (LU) to 35.5% (BG); the five countries with the highest treatable mortality have shares between 23.0% and 35.5%, the five with the lowest between 8.8% and 22.1%.]
+  Yes, there is a positive, moderate relationship (rho = 0.54): countries with a larger out-of-pocket share usually have a higher treatable mortality rate. This is correlation, not causation, and it stays about the same without Austria and Cyprus.
 - **Q2** Which countries have the highest and lowest treatable mortality, and how large is the gap between them?
-  [TO WRITE BY STUDENT: the answer. Numbers: highest RO 199.70, lowest LU 51.71 (2023); gap 147.99; ratio 3.86; EU-27 86.81; 10 of 27 countries above the EU-27 rate.]
+  The gap is large: Romania's rate (199.7) is about 3.9 times that of Luxembourg (51.7), and Eastern European countries are at the top of the list.
 - **Q3** Is health expenditure per inhabitant (in PPS) associated with lower treatable mortality?
-  [TO WRITE BY STUDENT: the answer. Numbers: Spearman rho = −0.791 (n = 27); spending 1,738 PPS (RO) to 5,381 PPS (DE); the five highest-mortality countries spend 1,738–2,382 PPS, the five lowest 4,319–4,913 PPS.]
+  Yes, there is a negative, fairly strong relationship (rho = −0.79): countries that spend more on health per person usually have a lower treatable mortality rate. This too is correlation, not causation.
 - **Q4** How did treatable mortality change before COVID, during the COVID years, and after?
-  [TO WRITE BY STUDENT: the answer. Numbers: EU-27 103.39 (2011) → 89.16 (2019), −13.76%; highest of 2020–2022: 93.27 (2021), +4.61% against 2019; 86.81 (2023), −2.64% against 2019; 25 of 27 countries lower in 2023 than in 2019, 2 higher (DE +1.57, LV +0.86).]
+  The EU rate fell steadily from 2011 to 2019, rose in the COVID years up to 2021, and then fell again; in 2023 it was even lower than in 2019, and it had improved in 25 of the 27 countries.
 
 **Limits**
 
@@ -261,7 +257,7 @@ Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not coun
 
 **What next**
 
-[TO WRITE BY STUDENT: other data or other questions someone could take up next (for example other years, other indicators, or preventable mortality, which is in the same dataset).]
+Other causes of death could be examined, and countries outside the European Union could also be compared with Europe.
 
 <!-- Sources: docs/research_questions.md (questions, word for word), docs/analysis_results.md (numbers and Limits), report/figures/final/alt_texts.md (ranges and groups of five), exercises/04-cleaning-report.md (ages, COVID-19, IT check, years), data/analysis/q4_countries_direction_counts.csv. -->
 
@@ -288,7 +284,7 @@ Optional exercises not done (2, 3, 8, 9, 10) have no row.
 
 This work is shared with the following licence:
 
-«[TO FILL BY STUDENT: the title chosen for the cover]» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+«Deaths that medicine could have prevented in the EU, 2011–2023» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
 
 **Why it is compatible with the licence of my data:** both sources are under the Eurostat copyright notice, which authorises reuse "provided the source is acknowledged" and asks that modified data be stated as modified; CC BY 4.0 keeps that acknowledgement, because every chart's source line names Eurostat and the dataset codes, section 3 cites both datasets by DOI and access date, and the README states that `data/clean` is modified by this project and that Eurostat is not responsible for it. No source needed a written permission.
 
@@ -307,7 +303,7 @@ This work is shared with the following licence:
 | 4 | Clean, 2026-12-19/20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | Plan rewritten with the checklist, counts looked at; modified · Allowed, Encouraged; Restricted: rows seen, to write correct code | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 5 | Analyze, 2026-12-20/29 | Claude Code (Opus 5.5, 5.6): analysis, merge log (Ex. 6) | 3 prompts: merge, Q1–Q4; merge log; my checks. | [Recomputed in Calc](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/independent_checks/README.md): equal; accepted · Allowed; Restricted: AI numbers; faster, scripts can be run again | [3 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 6 prompts: charts, fixes, checks, Datawrapper. | Charts looked at; shape and y axis chosen, chart 4 made by me; modified · Allowed; checks: Encouraged | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
-| 7 | Present, 2026-12-20 | Claude Code (Opus 5.5): factual text, slides, PDF | 5 prompts: report text, slides, checks, fixes. | Slides and PDF read; modified · Allowed; I write the interpretations | [efed358c](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_efed358c.md) |
+| 7 | Present, 2026-12-20/29 | Claude Code (Opus 5.5, 5.6): factual text, slides, PDF | 7 prompts: report text, slides, checks, my texts put in. | Slides and PDF read; modified · Allowed; I write the interpretations | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 8 | Clean, 2026-12-28/29 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 2 prompts: compare; English fixes. | One quote per page found, choice by me; accepted · Allowed: check claims against the document | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 <!-- END APPENDIX A -->
 
@@ -322,7 +318,7 @@ Full text: https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/a
 The list is made by `python src/fill_report_content.py`, which searches the repository for the labels TO WRITE BY STUDENT, TO FILL, TO DECIDE BY STUDENT and ADDED ONLY IN THE UPLOADED COPY, and for unticked boxes (`- [ ]`) in the exercises. The session logs in `ai-usage/sessions/` are not searched: they quote the prompts.
 
 <!-- BEGIN OPEN PLACES (made by src/fill_report_content.py) -->
-34 lines in 5 files.
+18 lines in 5 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
@@ -337,25 +333,9 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 221 (TO WRITE BY STUDENT): - **Rejected options:** keeping chart 4 in matplotlib (Python libraries only, one tool). [TO WRITE BY STUDENT: other tools you considered, if any, and why you c…
   - line 233 (TO WRITE BY STUDENT): - **Rejected options:** [TO WRITE BY STUDENT: anything you considered instead.]
   - line 240 (TO WRITE BY STUDENT): - **Rejected options:** the OECD and Eurostat document on the list of causes of death (the task offered it as an alternative to the expenditure page; it was not…
-- [`docs/report_content.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/report_content.md): 18
-  - line 22 (ADDED ONLY IN THE UPLOADED COPY): - Student ID: [ADDED ONLY IN THE UPLOADED COPY]
-  - line 23 (ADDED ONLY IN THE UPLOADED COPY): - E-mail address: [ADDED ONLY IN THE UPLOADED COPY]
-  - line 51 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: two or three lines on why these questions matter and for whom (your audience). Useful facts from the repository: Eurostat describes the mo…
-  - line 154 (TO WRITE BY STUDENT): What it may mean: [TO WRITE BY STUDENT: your reading of the gap of 147.99 and the ratio 3.86, and of which countries are at the top and the bottom. No causal cl…
-  - line 158 (TO WRITE BY STUDENT): What it may mean: [TO WRITE BY STUDENT: what the association (rho 0.540, n = 27; 0.557 without AT and CY) may mean, as an association between countries, not a c…
-  - line 162 (TO WRITE BY STUDENT): What it may mean: [TO WRITE BY STUDENT: what the association (rho −0.791, n = 27) may mean, and how it compares with Finding 2 (0.540); no causal claim.]
-  - line 166 (TO WRITE BY STUDENT): What it may mean: [TO WRITE BY STUDENT: your reading of the fall before 2019 (−13.76%), the rise to 2021 (+4.61%) and the level in 2023 (−2.64% against 2019), r…
-  - line 170 (TO WRITE BY STUDENT): What it may mean: [TO WRITE BY STUDENT: what the 25 lower and 2 higher (DE +1.57, LV +0.86) may mean for Q4.]
-  - line 191 (TO WRITE BY STUDENT): What to see: [TO WRITE BY STUDENT: what the reader should see (the order of the bars, the two coloured bars, the EU-27 line at 86.8 and the 10 countries above i…
-  - line 205 (TO WRITE BY STUDENT): What to see: [TO WRITE BY STUDENT: what the reader should see in the cloud of points (where the five highest and the five lowest countries lie; AT and CY as tri…
-  - line 219 (TO WRITE BY STUDENT): What to see: [TO WRITE BY STUDENT: what the reader should see (the direction of the cloud, the countries with the lowest and highest spending) and how it connec…
-  - line 233 (TO WRITE BY STUDENT): What to see: [TO WRITE BY STUDENT: what the reader should see (the fall to 2019, the rise in the grey COVID-19 band, 2023 below 2019) and how it connects to the…
-  - line 246 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer in two or three sentences, as an association. Numbers: Spearman rho = 0.540 (n = 27); without AT and CY 0.557 (n = 25); out-of-…
-  - line 248 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: highest RO 199.70, lowest LU 51.71 (2023); gap 147.99; ratio 3.86; EU-27 86.81; 10 of 27 countries above the EU-27 ra…
-  - line 250 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: Spearman rho = −0.791 (n = 27); spending 1,738 PPS (RO) to 5,381 PPS (DE); the five highest-mortality countries spend…
-  - line 252 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: EU-27 103.39 (2011) → 89.16 (2019), −13.76%; highest of 2020–2022: 93.27 (2021), +4.61% against 2019; 86.81 (2023), −…
-  - line 264 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: other data or other questions someone could take up next (for example other years, other indicators, or preventable mortality, which is in…
-  - line 291 (TO FILL): «[TO FILL BY STUDENT: the title chosen for the cover]» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+- [`docs/report_content.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/report_content.md): 2
+  - line 18 (ADDED ONLY IN THE UPLOADED COPY): - Student ID: [ADDED ONLY IN THE UPLOADED COPY]
+  - line 19 (ADDED ONLY IN THE UPLOADED COPY): - E-mail address: [ADDED ONLY IN THE UPLOADED COPY]
 - [`exercises/07-log-of-tests.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md): 1
   - line 22 (TO FILL): Before uploading, I read Datawrapper's terms: TO FILL BY STUDENT (where the data go, what the free plan lets me export).
 - [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 4
@@ -364,5 +344,5 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 156 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 206 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
 - [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 1
-  - line 18 (TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-6`) from 2026-12-28 (after the Claude Code upd…
+  - line 18 (TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 and 2026-12-29 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-6`) from 2026-12-28 (after the …
 <!-- END OPEN PLACES -->

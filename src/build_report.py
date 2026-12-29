@@ -690,14 +690,14 @@ def split_box(box, avail, box_w=W0):
 
 def cover(deck, lines, alts, private):
     slide = deck.frame(4, keep={"TextBox 7", "TextBox 8", "TextBox 9", "TextBox 10"})
-    titles = [m.group(1) for m in (re.match(r"^\d+\. (.+)$", l) for l in lines) if m]
+    title = next(re.match(r"^\*\*Title:\*\* (.+)$", l).group(1) for l in lines if l.startswith("**Title:**"))
     subtitle = next(re.match(r"^\*\*Subtitle:\*\* (.+)$", l).group(1) for l in lines if l.startswith("**Subtitle:**"))
     details = [l[2:] for l in lines if l.startswith("- ")]
-    # title: the first suggestion, as large as fits the template's box (34 pt at most)
+    # title: as large as fits the template's box (34 pt at most)
     box = deck.shape(slide, "TextBox 8")
     size = next(s for s in range(34, MIN_PT - 1, -1)
-                if len(wrap(inline(titles[0], True), box.width / EMU_IN, s)) * FONTS.line(s, 1.0) <= box.height / EMU_IN)
-    set_text(box._element, titles[0], size)
+                if len(wrap(inline(title, True), box.width / EMU_IN, s)) * FONTS.line(s, 1.0) <= box.height / EMU_IN)
+    set_text(box._element, title, size)
     set_text(deck.shape(slide, "TextBox 9")._element, subtitle)
     body = deck.shape(slide, "TextBox 10")._element.find("p:txBody", NS)
     for p in body.findall("a:p", NS):
@@ -710,20 +710,11 @@ def cover(deck, lines, alts, private):
             value = private["email"]
         runs = [(label + ":", {"b": True}), (" ", {})] + inline(value)
         body.append(para_el(Para(runs, "p", 14, 5, 1.1), slide))
-    # title suggestions where the pink box was (bottom left); the cover image above them,
-    # in the template's image box, made shorter if the suggestions need the room
+    # the cover image, in the template's image box; it may use the room of the pink box below it
     shapes = deck.protos[4].shapes
     ib = next(s for s in shapes if s.name == "Rectangle 5")
-    pb = next(s for s in shapes if s.name == "Rounded Rectangle 6")
-    sug = Box([("DRAFT: title to be chosen", {"b": True, "color": DRAFT_RED})],
-              [Para([("Title on this draft: suggestion 1. The student chooses one:", {})], "p", MIN_PT, 4)]
-              + [Para([("%d. %s" % (n, t), {})], "num", MIN_PT, 3) for n, t in enumerate(titles, 1)])
-    w = pb.width / EMU_IN
-    h = sug.height(w)
-    box_top = BOTTOM - h
-    deck.add_box(slide, sug, pb.left / EMU_IN, box_top, w, h)
     path = next(FIGURES / m for m in re.findall(r"`report/figures/final/(chart\d\.png)`", "\n".join(lines)))
-    img_h = min(ib.height / EMU_IN, box_top - GAP - ib.top / EMU_IN)
+    img_h = min(ib.height / EMU_IN, BOTTOM - ib.top / EMU_IN)
     deck.add_picture(slide, path, alts[int(path.stem[-1])], ib.left / EMU_IN, ib.top / EMU_IN,
                      ib.width / EMU_IN, img_h)
     return [slide]

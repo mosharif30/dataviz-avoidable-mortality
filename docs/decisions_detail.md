@@ -238,3 +238,10 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Decision:** The two sets of quality criteria are Eurostat's reference metadata pages for causes of death (`hlth_cdeath`, which covers `hlth_cd_apr`) and for health care expenditure (`hlth_sha11`, which covers `hlth_sha11_hf`). `src/build_exercise_pdf.py` builds the PDF from the Markdown file with pandoc and headless Chrome.
 - **Reason:** Each page is about one of the two datasets of this project, and both use the same main criteria, so they can be compared line by line. pandoc and Chrome were already installed, and Chrome repeats the table header on a new page and keeps the links.
 - **Rejected options:** the OECD and Eurostat document on the list of causes of death (the task offered it as an alternative to the expenditure page; it was not used, so that both datasets are covered); LibreOffice (suggested in the task; not tested). [TO WRITE BY STUDENT: anything else you considered.]
+
+## D22: Title of the report
+
+- **Date:** 2026-12-29
+- **Decision:** The title is "Deaths that medicine could have prevented in the EU, 2011–2023". It is on the cover and in the licence sentence of section 9 (`docs/report_content.md`). `src/build_report.py` now reads the chosen title and no longer prints the list of suggestions on the cover.
+- **Reason:** The student chose and wrote the title.
+- **Rejected options:** the three suggestions made by Claude Code: "Higher out-of-pocket payments, higher treatable mortality: 27 EU countries, 2023"; "Treatable mortality in the EU is higher where households pay more out of pocket, and lower where health spending per person is higher"; "Romania's treatable mortality rate is 3.9 times Luxembourg's: health spending and treatable mortality in 27 EU countries".

@@ -4,7 +4,7 @@ row 3: states 2 prompts, lists 2
 row 4: states 3 prompts, lists 3
 row 5: states 3 prompts, lists 3
 row 6: states 6 prompts, lists 6
-row 7: states 5 prompts, lists 5
+row 7: states 7 prompts, lists 7
 row 8: states 2 prompts, lists 2
 
 06c4bd98: 1 prompt headings; assigned in AI_LOG: 1; each exactly once: True
@@ -13,6 +13,6 @@ row 8: states 2 prompts, lists 2
 efed358c: 11 prompt headings; assigned in AI_LOG: 11; each exactly once: True
 862ac692: 7 prompt headings; assigned in AI_LOG: 7; each exactly once: True
 bcd639b5: 2 prompt headings; assigned in AI_LOG: 2; each exactly once: True
-eec2bebc: 6 prompt headings; assigned in AI_LOG: 6; each exactly once: True
+eec2bebc: 8 prompt headings; assigned in AI_LOG: 8; each exactly once: True
 
-total: 37 prompts in 7 sessions; all agree: True
+total: 39 prompts in 7 sessions; all agree: True
