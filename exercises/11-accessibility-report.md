@@ -3,6 +3,7 @@
 The four final charts in `report/figures/final/` are checked with code. Each section follows the order of the exercise: the chart, contrast, colour-blind safety, the alternative text, and what was changed.
 
 - **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: the parts are found in the image at any size; in the box of each part the most common colour is the background and the next one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).
+- **Manual contrast check:** I checked one pair of each chart myself in the WebAIM Contrast Checker (https://webaim.org/resources/contrastchecker/) on 2026-12-29; the results are in part 2 of each chart. The 0.01 difference from the code's numbers (3.87 and 6.90) comes from rounding: WebAIM truncates the number and the code rounds it.
 - **Colour-blind safety:** `python src/colourblind.py` uses colorspacious 1.1.2 (the Machado et al. 2009 model, severity 100) to simulate deuteranopia, protanopia and tritanopia for each final chart. It also lists the hue of every colour used (CIELCh), computes the colour difference (CAM02-UCS ΔE) of each pair of colours that tells two groups apart, and checks in the chart data that every such group also has a cue that is not colour. Results: `exercises/11-accessibility/`, `logs/colourblind_output.txt`.
 - **Alternative texts:** `python src/alt_texts.py` writes `report/figures/final/alt_texts.md`. Every number is read from `data/analysis`.
 
@@ -39,7 +40,7 @@ Tool: `src/contrast.py` (WCAG 2.x formula).
 | EU-27 dashed line over the RO bar | graphic | `#222222` | `#D55E00` | 4.11:1 | 3.0:1 | pass | – |
 | Axis line and ticks | graphic | `#000000` | `#FFFFFF` | 21.00:1 | 3.0:1 | pass | – |
 
-Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
+Manual check, which I did myself in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) on 2026-12-29: `#D55E00` on `#FFFFFF` → 3.86:1, Pass for Graphical Objects (at least 3:1). [Screenshot](11-accessibility/Screenshot%20from%202026-12-29%2022-05-41.png)
 
 ### 3. Colour-blind safety
 
@@ -100,7 +101,7 @@ Tool: `src/contrast.py` (WCAG 2.x formula).
 | Triangle outline on white | graphic | `#595959` | `#FFFFFF` | 7.00:1 | 3.0:1 | pass | – |
 | Triangle outline against its fill | graphic | `#595959` | `#E69F00` | 3.11:1 | 3.0:1 | pass | – |
 
-Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
+Manual check, which I did myself in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) on 2026-12-29: `#595959` on `#E69F00` → 3.11:1, Pass for Graphical Objects (at least 3:1). [Screenshot](11-accessibility/Screenshot%20from%202026-12-29%2022-06-02.png)
 
 ### 3. Colour-blind safety
 
@@ -153,7 +154,7 @@ Tool: `src/contrast.py` (WCAG 2.x formula).
 | Leader lines | graphic | `#595959` | `#FFFFFF` | 7.00:1 | 3.0:1 | pass | – |
 | Axis lines and ticks | graphic | `#888888` | `#FFFFFF` | 3.54:1 | 3.0:1 | pass | – |
 
-Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
+Manual check, which I did myself in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) on 2026-12-29: `#888888` on `#FFFFFF` → 3.54:1, Pass for Graphical Objects (at least 3:1). [Screenshot](11-accessibility/Screenshot%20from%202026-12-29%2022-06-21.png)
 
 ### 3. Colour-blind safety
 
@@ -203,7 +204,7 @@ Tool: `src/contrast.py` (WCAG 2.x formula).
 | COVID-19 band against white | graphic | `#F3F3F3` | `#FFFFFF` | 1.11:1 | 3.0:1 | FAIL | kept: the band is named by the text 'COVID-19 years' on it and by the note (2020-2022) |
 | Horizontal gridlines on white | graphic | `#D8D8D8` | `#FFFFFF` | 1.43:1 | 3.0:1 | FAIL | kept: guide lines only; the four values named in the text are written next to the line |
 
-Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
+Manual check, which I did myself in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) on 2026-12-29: `#5A5A5A` on `#FFFFFF` → 6.89:1, Pass for Normal Text, WCAG AA (at least 4.5:1). [Screenshot](11-accessibility/Screenshot%20from%202026-12-29%2022-06-40.png)
 
 ### 3. Colour-blind safety
 

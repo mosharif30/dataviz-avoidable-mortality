@@ -1,29 +1,9 @@
 Appendix A: 8 rows of the short table copied from ai-usage/AI_LOG.md; rows and prompt counts equal to the full table
-Open places: 18 lines
-18 lines in 5 files.
+Open places: 2 lines
+2 lines in 1 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
-- [`docs/decisions_detail.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/decisions_detail.md): 10
-  - line 170 (TO WRITE BY STUDENT): - **Rejected options:** [TO WRITE BY STUDENT: the other Creative Commons licences you considered, if any, and why you did not choose them.]
-  - line 177 (TO WRITE BY STUDENT): - **Rejected options:** filling the template by hand (the text and the PDF would drift apart); copying the template into the repository (it is the course's file…
-  - line 185 (TO WRITE BY STUDENT): - **Rejected options:** rewriting the git history and force-pushing (the user's instruction: not done); writing the address in the hook's code or in a file of t…
-  - line 192 (TO WRITE BY STUDENT): - **Rejected options:** keeping the earlier charts and only scaling them (they would not fit the slide's height); landscape versions only on the slides (two dif…
-  - line 199 (TO WRITE BY STUDENT): - **Rejected options:** shortening the full table in `AI_LOG.md` (the full text is the record of how AI was used); text under 10 pt. [TO WRITE BY STUDENT: anyth…
-  - line 206 (TO WRITE BY STUDENT): - **Rejected options:** adding the log to `src/analysis.py` (it would mix the exercise with the numbers of Q1–Q4); calling the merge function of `src/analysis.p…
-  - line 213 (TO WRITE BY STUDENT): - **Rejected options:** leaving every slash command out of the count (a skill command asks the AI for work, so its use must be declared); only a list of command…
-  - line 221 (TO WRITE BY STUDENT): - **Rejected options:** keeping chart 4 in matplotlib (Python libraries only, one tool). [TO WRITE BY STUDENT: other tools you considered, if any, and why you c…
-  - line 233 (TO WRITE BY STUDENT): - **Rejected options:** [TO WRITE BY STUDENT: anything you considered instead.]
-  - line 240 (TO WRITE BY STUDENT): - **Rejected options:** the OECD and Eurostat document on the list of causes of death (the task offered it as an alternative to the expenditure page; it was not…
 - [`docs/report_content.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/report_content.md): 2
   - line 18 (ADDED ONLY IN THE UPLOADED COPY): - Student ID: [ADDED ONLY IN THE UPLOADED COPY]
   - line 19 (ADDED ONLY IN THE UPLOADED COPY): - E-mail address: [ADDED ONLY IN THE UPLOADED COPY]
-- [`exercises/07-log-of-tests.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md): 1
-  - line 22 (TO FILL): Before uploading, I read Datawrapper's terms: TO FILL BY STUDENT (where the data go, what the free plan lets me export).
-- [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 4
-  - line 42 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-  - line 103 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-  - line 156 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-  - line 206 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 1
-  - line 18 (TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 and 2026-12-29 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-6`) from 2026-12-28 (after the …

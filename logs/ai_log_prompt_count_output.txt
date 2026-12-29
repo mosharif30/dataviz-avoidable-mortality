@@ -1,5 +1,5 @@
 row 1: no Claude Code prompts (One translation for each Claude Code prompt.)
-row 2: states 16 prompts, lists 16
+row 2: states 18 prompts, lists 18
 row 3: states 2 prompts, lists 2
 row 4: states 3 prompts, lists 3
 row 5: states 3 prompts, lists 3
@@ -13,6 +13,6 @@ row 8: states 2 prompts, lists 2
 efed358c: 11 prompt headings; assigned in AI_LOG: 11; each exactly once: True
 862ac692: 7 prompt headings; assigned in AI_LOG: 7; each exactly once: True
 bcd639b5: 2 prompt headings; assigned in AI_LOG: 2; each exactly once: True
-eec2bebc: 9 prompt headings; assigned in AI_LOG: 9; each exactly once: True
+eec2bebc: 11 prompt headings; assigned in AI_LOG: 11; each exactly once: True
 
-total: 40 prompts in 7 sessions; all agree: True
+total: 42 prompts in 7 sessions; all agree: True

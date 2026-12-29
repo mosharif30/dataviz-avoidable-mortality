@@ -167,14 +167,14 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Date:** 2026-12-20
 - **Decision:** The project work (the PDF, the charts and the text) is licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Student's choice, stated on the cover and in section 9 of the report (`docs/report_content.md`).
 - **Reason:** Both datasets are under the Eurostat copyright notice. It authorises reuse "provided the source is acknowledged", and asks that modified data be stated as modified, with a disclaimer that Eurostat is not responsible (D2). CC BY 4.0 also requires attribution. The acknowledgement is kept in three places: the source line under every chart names Eurostat and the dataset codes, section 3 cites both datasets by DOI and access date, and the README carries the modified-data statement. No source needed a written permission.
-- **Rejected options:** [TO WRITE BY STUDENT: the other Creative Commons licences you considered, if any, and why you did not choose them.]
+- **Rejected options:** I did not consider any other licence.
 
 ## D13: Slides and draft PDF built by a script from the course template
 
 - **Date:** 2026-12-20
 - **Decision:** `src/build_report.py` builds the slides (`report/project_work_draft.pptx`) and the draft PDF (`report/project_work_draft.pdf`) from the course template and `docs/report_content.md`, with python-pptx and LibreOffice (tagged PDF). The instruction slides, the pink boxes and Appendix B are removed. Each section's text fills the full width of the slide, in the template's box style, and continues on more slides of the same section when needed, never under 12 pt. Open places stay, after a red "DRAFT:" label. The public copy has no Student ID and no e-mail; the upload copy is made with `--private` from environment variables into `report/private/`, which git ignores. Inter is not installed on this computer, so DejaVu Sans (the charts' font) is used until it is.
 - **Reason:** One source for the text (`docs/report_content.md`), so the PDF can be rebuilt after each change; the template's checklist can then be checked with code (`src/check_report.py`). The template is the course's file, so it is read from `~/Downloads` and not copied into the repository. The Student ID and e-mail stay out of the public repository.
-- **Rejected options:** filling the template by hand (the text and the PDF would drift apart); copying the template into the repository (it is the course's file); one slide per section with a smaller font (under 12 pt). [TO WRITE BY STUDENT: anything you would add.]
+- **Rejected options:** filling the template by hand (the text and the PDF would drift apart); copying the template into the repository (it is the course's file); one slide per section with a smaller font (under 12 pt).
 - **Note, 2026-12-20:** Inter is now installed (Ubuntu package fonts-inter), so the builder uses it; `src/build_report.py` prints which font it used.
 
 ## D14: The hook hides the part before the @ of my e-mail addresses; git history not rewritten
@@ -182,35 +182,35 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Date:** 2026-12-20
 - **Decision:** The part before the @ of my e-mail address appeared once in an older public session log (`ai-usage/sessions/.../2026-12-20_efed358c.md`); the hook now redacts it. `redact()` in `.claude/hooks/ai_usage_log.py` replaces that part, wherever it stands on its own (also with a backslash before a dot, and its shortened forms of at least 6 characters), with `[email-user]`. The addresses are read at run time, never written in the code: the git `user.email`, and every value of the git config key `ai-usage.redact-email`. The address that leaked is my Claude account's address, which is not my git `user.email`, so I add it myself with `git config --global --add ai-usage.redact-email ADDRESS` (outside the repository). Full addresses were already replaced with `[redacted]`. All session files are rebuilt from their own transcripts by `src/rebuild_session_logs.py`, which prints for each file the number of full addresses, of parts before the @ (on their own and anywhere) and of home paths, all zero, and the prompt count against the transcript (`logs/rebuild_session_logs_output.txt`). Git history was not rewritten, because only that part was exposed and my name is already public in the commits.
 - **Reason:** The session logs are public; an e-mail address, or the part before its @, is personal data that the logs do not need. A key in the git config keeps the address out of the repository while the hook can still find it.
-- **Rejected options:** rewriting the git history and force-pushing (the user's instruction: not done); writing the address in the hook's code or in a file of the repository (it would publish it again); redacting every 6-character piece of the address anywhere (it would also hide the GitHub user name, which is public and needed for the links). Note (checked with git log): the git `user.email` is also stored in the author field of every commit, as in any git repository. [TO WRITE BY STUDENT: anything you would add.]
+- **Rejected options:** rewriting the git history and force-pushing (the user's instruction: not done); writing the address in the hook's code or in a file of the repository (it would publish it again); redacting every 6-character piece of the address anywhere (it would also hide the GitHub user name, which is public and needed for the links). Note (checked with git log): the git `user.email` is also stored in the author field of every commit, as in any git repository.
 
 ## D15: Landscape final charts, at least 60% of the slide width
 
 - **Date:** 2026-12-20
 - **Decision:** The final charts in `report/figures/final/` (and the Exercise 11 checks) are landscape versions, 8.3 × 4.75 in with text at least 10 pt, made by `src/charts.py` next to the earlier versions: chart 1 matplotlib, now as 27 columns with the value above each column; charts 2 and 3 Altair with the notes to the right of the plot; chart 4 matplotlib with the y axis from 80. Same data, colours, labels and notes. On each chart slide the image is 8.3 in wide (62% of the 13.33-in slide), with the Data line and as much of the text as fits next to it; the rest goes on a "continued" slide of the same chart. `src/check_report.py` checks the 60% on the PDF.
 - **Reason:** The earlier charts were portrait or square; at the slide's height they could only be about 40% of the width, and the country labels and values were small at 100% zoom. The chart pages were rendered at 96 dpi and the labels and numbers can be read without zooming.
-- **Rejected options:** keeping the earlier charts and only scaling them (they would not fit the slide's height); landscape versions only on the slides (two different final charts); chart 1 as horizontal bars in landscape (27 bars in 4.75 in would make the labels too small). [TO WRITE BY STUDENT: anything you would add.]
+- **Rejected options:** keeping the earlier charts and only scaling them (they would not fit the slide's height); landscape versions only on the slides (two different final charts); chart 1 as horizontal bars in landscape (27 bars in 4.75 in would make the labels too small).
 
 ## D16: A short Appendix A in the PDF
 
 - **Date:** 2026-12-20
 - **Decision:** `ai-usage/AI_LOG.md` has a second, short table with the same rows ("Short version for the PDF"): in "Prompt and iterations" only the count and a few words, in the link column one short link (a session file, or the folder when a row spans several sessions). `src/fill_report_content.py` copies the short table into `docs/report_content.md` and checks that it has the same rows and prompt counts as the full table; below it, one line links to the full `ai-usage/AI_LOG.md`. `src/build_report.py` uses the largest table text size from 12 to 10 pt with which the appendix fits one slide (10 pt now). `src/check_report.py` checks at most two pages.
 - **Reason:** The template asks for "about one page, up to about eight rows"; the full table took 7 slides.
-- **Rejected options:** shortening the full table in `AI_LOG.md` (the full text is the record of how AI was used); text under 10 pt. [TO WRITE BY STUDENT: anything you would add.]
+- **Rejected options:** shortening the full table in `AI_LOG.md` (the full text is the record of how AI was used); text under 10 pt.
 
 ## D17: A separate script for the merge log of Exercise 6
 
 - **Date:** 2026-12-28
 - **Decision:** `src/merge_log.py` makes the merge log of Exercise 6 (optional). It reads `data/clean`, does a full outer merge with all the years of both files (2011–2024) on copies in memory, applies the correction rule for the keys, counts again, and compares its 2014–2023 part with `data/analysis/merged_country_year.csv`. It writes only `logs/merge_log_output.txt`. The merge is written again, without the functions of `src/analysis.py`. The merge of the analysis does not change (D8).
 - **Reason:** The full merge shows the rows without a match (28, all in 2024), which the analysis merge cannot show because it uses only 2014–2023. A second implementation makes the comparison a check: the two tables are identical (270 rows, 0 of 2,970 cells differ).
-- **Rejected options:** adding the log to `src/analysis.py` (it would mix the exercise with the numbers of Q1–Q4); calling the merge function of `src/analysis.py` (the comparison would check the code against itself); saving the full merge as a new data file (no question uses 2024). [TO WRITE BY STUDENT: anything you would add.]
+- **Rejected options:** adding the log to `src/analysis.py` (it would mix the exercise with the numbers of Q1–Q4); calling the merge function of `src/analysis.py` (the comparison would check the code against itself); saving the full merge as a new data file (no question uses 2024).
 
 ## D18: Commands such as /login are not counted as prompts
 
 - **Date:** 2026-12-28
 - **Decision:** `.claude/hooks/ai_usage_log.py` no longer numbers a command that Claude Code runs itself, or its output, as a prompt. Such a command is recognised by its output, which is the next entry of the transcript; `/clear`, `/login` and `/logout` are also recognised by name. Both stay in the session file, under the headings "Command /login, not a prompt" and "Command output, not a prompt". A skill command such as `/code-review` still counts. The session files are rebuilt, and tests cover the cases.
 - **Reason:** `/login` and its output were numbered as prompts 1 and 2 of session `bcd639b5`, although neither is a request to the AI, so the log did not agree with the prompt count in `ai-usage/AI_LOG.md`.
-- **Rejected options:** leaving every slash command out of the count (a skill command asks the AI for work, so its use must be declared); only a list of command names (a command missing from the list would be counted); removing the commands from the log (the log should stay complete). [TO WRITE BY STUDENT: anything you would add.]
+- **Rejected options:** leaving every slash command out of the count (a skill command asks the AI for work, so its use must be declared); only a list of command names (a command missing from the list would be counted); removing the commands from the log (the log should stay complete).
 
 ## D19: Final chart 4 is made in Datawrapper
 
@@ -218,7 +218,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Decision:** The student rebuilt chart 4 by hand in Datawrapper from `report/figures/data/chart4_data.csv` (public chart: https://datawrapper.dwcdn.net/mp6Kh/). The final charts now use two tools: Python libraries (matplotlib for chart 1, Altair for charts 2 and 3), which count as one tool, and Datawrapper (chart 4). The exported image, the link and two screenshots of Datawrapper's colour-blind check are in `report/figures/datawrapper/`. `src/charts.py` copies the final versions itself (before, they were copied with `cp` commands in the README): charts 1–3 from `report/figures/tests/`, chart 4 from the Datawrapper image. `src/check_report.py` counts all Python libraries as one tool and asks for at least one final chart made with another tool. The matplotlib and Altair versions of chart 4 stay in `report/figures/tests/`.
 - **Reason:** The course rules (section 3) ask for two visualization tools, and the course FAQ counts Python libraries used together as one tool, so matplotlib and Altair were not enough.
 - **Checked on the image:** the title, the four values, the y axis (80 to 110), the band label, the COVID-19 note and the source and tool line agree with `data/analysis`, and the public chart holds the same 13 values as the CSV. Differences from the matplotlib version, none of them in the numbers: the band runs from the 2020 tick to the 2022 tick (before: half a year wider on each side), every year is on the x axis, the label "93.3" has no "(2021)", and there are no dots on the labelled years. In the first export two text pairs were below 4.5:1, the y axis numbers (2.55:1) and the source line (3.54:1). The student exported the chart again on the same day with the layout "Datawrapper (high contrast)" and width 640 px: they are now 6.90:1 and 7.57:1. That image (1320 × 1000 px) was too tall for the slide (47.8% of its width), so the final export is 630 × 350 (1300 × 740 px): 62% of the slide width, smallest text 10.3 pt, within D15.
-- **Rejected options:** keeping chart 4 in matplotlib (Python libraries only, one tool). [TO WRITE BY STUDENT: other tools you considered, if any, and why you chose Datawrapper.]
+- **Rejected options:** keeping chart 4 in matplotlib (Python libraries only, one tool). The other tool I considered was LibreOffice Calc. I chose Datawrapper because it is more modern and works in the browser, and one of my friends had used it before and was satisfied with it.
 
 ## D20: Reading a few rows of the data is a Restricted use of AI
 
@@ -230,14 +230,14 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Exception, 2026-12-28 (session `862ac692`, prompt 4): Claude Code printed the first 300 characters of the two raw JSON files, with 10 values of `hlth_cd_apr` and 11 of `hlth_sha11_hf`, more than the 5 rows allowed by `CLAUDE.md`.
   - Exception, 2026-12-29 (session `eec2bebc`, prompt 1): Claude Code opened the two screenshots of my independent checks in LibreOffice Calc (`docs/independent_checks/check1_max_min_2023.png` and `check2_q1_spearman.png`). They show the 2023 values of most countries (the treatable mortality rate and the HF3 share of expenditure), also more than 5 rows. The data are public country statistics and contain no personal data. This case was found when the images were opened, not by `src/check_rows_shown.py`.
   - Tables computed from the data were shown in full: for example the 2023 ranking of the 27 countries and the EU-27 series 2011–2023 (13 rows). They come from `data/analysis` and `report/figures/data`, and are declared in the Find, Clean and Analyze rows of the AI log.
-- **Rejected options:** [TO WRITE BY STUDENT: anything you considered instead.]
+- **Rejected options:** I considered synthetic data, but I rejected it, because the Learning Agreement also allows giving a few rows of the data, on the condition that the data licence has been checked beforehand, and this had been done.
 
 ## D21: Exercise 5 compares the two Eurostat metadata pages
 
 - **Date:** 2026-12-28
 - **Decision:** The two sets of quality criteria are Eurostat's reference metadata pages for causes of death (`hlth_cdeath`, which covers `hlth_cd_apr`) and for health care expenditure (`hlth_sha11`, which covers `hlth_sha11_hf`). `src/build_exercise_pdf.py` builds the PDF from the Markdown file with pandoc and headless Chrome.
 - **Reason:** Each page is about one of the two datasets of this project, and both use the same main criteria, so they can be compared line by line. pandoc and Chrome were already installed, and Chrome repeats the table header on a new page and keeps the links.
-- **Rejected options:** the OECD and Eurostat document on the list of causes of death (the task offered it as an alternative to the expenditure page; it was not used, so that both datasets are covered); LibreOffice (suggested in the task; not tested). [TO WRITE BY STUDENT: anything else you considered.]
+- **Rejected options:** the OECD and Eurostat document on the list of causes of death (the task offered it as an alternative to the expenditure page; it was not used, so that both datasets are covered); LibreOffice (suggested in the task; not tested).
 
 ## D22: Title of the report
 

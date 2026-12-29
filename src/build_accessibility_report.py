@@ -4,7 +4,9 @@ No number is typed in: the contrast tables come from
 exercises/11-accessibility/contrast_pairs.csv, the colour differences from
 colourblind_pairs.csv, the titles from logs/charts_output.txt, the checks from
 logs/colourblind_output.txt, the alternative texts from report/figures/final/alt_texts.md,
-and the ratios in part 5 are computed with src/contrast.py.
+and the ratios in part 5 are computed with src/contrast.py. The one exception is MANUAL: the
+results that the student read in the WebAIM Contrast Checker (screenshots in
+exercises/11-accessibility/).
 
 Run src/charts.py, src/contrast.py, src/colourblind.py and src/alt_texts.py first.
 
@@ -41,6 +43,15 @@ PT4 = {k: px * SC * 72 for k, px in ct.datawrapper_text_sizes().items()}
 q = {1: "Q2", 2: "Q1", 3: "Q3", 4: "Q4"}
 r = lambda a, b: "%.2f:1" % ct.contrast(a, b)
 g3, g45 = ct.lightest_grey_for(3.0), ct.lightest_grey_for(4.5)
+
+WEBAIM = "https://webaim.org/resources/contrastchecker/"
+# The student's own check, 2026-12-29: foreground, background, ratio shown by WebAIM, result, screenshot time
+MANUAL = {
+ 1: ("#D55E00", "#FFFFFF", "3.86:1", "Pass for Graphical Objects (at least 3:1)", "22-05-41"),
+ 2: ("#595959", "#E69F00", "3.11:1", "Pass for Graphical Objects (at least 3:1)", "22-06-02"),
+ 3: ("#888888", "#FFFFFF", "3.54:1", "Pass for Graphical Objects (at least 3:1)", "22-06-21"),
+ 4: ("#5A5A5A", "#FFFFFF", "6.89:1", "Pass for Normal Text, WCAG AA (at least 4.5:1)", "22-06-40"),
+}
 
 changes = {
  1: ("No colour was changed. Three pairs are below 3:1 and were kept on purpose:\n\n"
@@ -87,6 +98,7 @@ out = ["# Exercise 11 · Accessibility check",
  "The four final charts in `report/figures/final/` are checked with code. Each section follows the order of the exercise: the chart, contrast, colour-blind safety, the alternative text, and what was changed.",
  "",
  "- **Contrast:** `python src/contrast.py` computes the WCAG 2.x contrast ratio of each colour pair. The formula is (L1 + 0.05) / (L2 + 0.05), with L the relative luminance of the sRGB colour. The colours are imported from `src/charts.py`; the Altair axis colour (#888888, the Vega default) was measured in the PNG. The colours of chart 4, made in Datawrapper, are read from the pixels of the image: the parts are found in the image at any size; in the box of each part the most common colour is the background and the next one is the text or line. Thresholds: 4.5:1 for normal text, and 3:1 for large text and for graphical parts needed to understand the chart. Every text pair is held to 4.5:1, the threshold of normal text; the text of charts 1–3 is 10–13 pt, below the size of large text (18 pt, or 14 pt bold). Results: `exercises/11-accessibility/contrast_pairs.csv`, `logs/contrast_output.txt` (after the fix) and `logs/contrast_before_fix.txt` (first run).",
+ f"- **Manual contrast check:** I checked one pair of each chart myself in the WebAIM Contrast Checker ({WEBAIM}) on 2026-12-29; the results are in part 2 of each chart. The 0.01 difference from the code's numbers (3.87 and 6.90) comes from rounding: WebAIM truncates the number and the code rounds it.",
  "- **Colour-blind safety:** `python src/colourblind.py` uses colorspacious 1.1.2 (the Machado et al. 2009 model, severity 100) to simulate deuteranopia, protanopia and tritanopia for each final chart. It also lists the hue of every colour used (CIELCh), computes the colour difference (CAM02-UCS ΔE) of each pair of colours that tells two groups apart, and checks in the chart data that every such group also has a cue that is not colour. Results: `exercises/11-accessibility/`, `logs/colourblind_output.txt`.",
  "- **Alternative texts:** `python src/alt_texts.py` writes `report/figures/final/alt_texts.md`. Every number is read from `data/analysis`.",
  "",
@@ -103,7 +115,12 @@ for n in range(1, 5):
             "|---|---|---|---|---|---|---|---|"]
     for _, x in p.iterrows():
         out.append(f"| {x['element']} | {x['kind']} | `{x['foreground']}` | `{x['background']}` | {x['ratio']:.2f}:1 | {x['threshold']}:1 | {x['result']} | {x['if failed'] or '–'} |")
-    out += ["", "Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT",
+    fg, bg, ratio, result, shot = MANUAL[n]
+    assert ((p["foreground"] == fg) & (p["background"] == bg)).any(), "manual pair of chart %d is not in the table" % n
+    shot = f"Screenshot from 2026-12-29 {shot}.png"
+    assert (ROOT / "exercises/11-accessibility" / shot).exists(), shot
+    out += ["", f"Manual check, which I did myself in the [WebAIM Contrast Checker]({WEBAIM}) on 2026-12-29: `{fg}` on `{bg}` → {ratio}, {result}. "
+            f"[Screenshot](11-accessibility/{shot.replace(' ', '%20')})",
             "", "### 3. Colour-blind safety", ""]
     hues = [(name, hx) + cb.hue_class(hx) for name, hx in cb.USED[n].items()]
     out.append("Colours in this chart: " + "; ".join(f"{name} `{hx}` ({cls}{'' if cls.startswith('neutral') else ', hue %.0f°' % h})" for name, hx, L, Ch, h, cls in hues) + ".")
