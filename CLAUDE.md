@@ -17,4 +17,5 @@ Main Eurostat datasets: `hlth_cd_apr` and `hlth_sha11_hf`.
 - Every commit must also include the files in `ai-usage/sessions`.
 - Every new decision gets a full entry in `docs/decisions_detail.md` (date, decision, reason, rejected options) and one line in `docs/decisions.md`. `docs/decisions.md` should stay about one page.
 - Claude Code must always be run from the repo root.
+- Folders outside the repo (such as `~/Downloads`) must not be listed. Only the file that is needed may be read, by its exact name.
 - Files in the `.claude` folder must not be changed without asking the user.

@@ -1,6 +1,6 @@
-# Research questions (draft)
+# Research questions
 
-These are the project's current questions. They are drafts and may change after the first charts.
+These are the final questions of the project. They were written before the charts and did not change.
 
 - **Q1 (main):** In EU countries, where households pay a larger share of health expenditure directly, is treatable mortality also higher?
 - **Q2:** Which countries have the highest and lowest treatable mortality, and how large is the gap between them?

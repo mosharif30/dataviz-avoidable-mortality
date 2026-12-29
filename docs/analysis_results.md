@@ -1,10 +1,10 @@
-# Analysis results (draft)
+# Analysis results
 
 All numbers below come from one run of `python src/analysis.py | tee logs/analysis_output.txt` on 2026-12-20. The script reads only `data/clean` and writes only `data/analysis`. Printed values are rounded to 2 decimals (Spearman rho to 3); the CSV files keep more digits.
 
 Units: `treatable_rate` and `preventable_rate` are age-standardised deaths per 100 000 inhabitants, ages 0–74. `oop_share` is household out-of-pocket payments (HF3) as % of current health expenditure. `che_pps` is current health expenditure (TOT_HF) per inhabitant, in PPS.
 
-The findings are drafts. They describe numbers only; the interpretation is written by the student.
+The findings describe numbers only; the interpretation is written by the student, in section 5 of the report (`docs/report_content.md`).
 
 ## Merged table
 
@@ -35,7 +35,7 @@ Files: `data/analysis/merged_country_year.csv` (270 rows), `data/analysis/eu27_2
 
 Top 5 by rank: RO 199.70, LV 189.45, BG 185.28, HU 172.31, LT 163.31. Bottom 5: NL 59.97, BE 58.83, FR 58.76, SE 58.37, LU 51.71. The full ranking with each country's difference from EU27_2020 is in the file.
 
-**Findings (draft)**
+**Findings**
 
 - In 2023 Romania has the highest treatable mortality rate (199.70) and Luxembourg the lowest (51.71).
 - The gap between them is 147.99 deaths per 100 000; Romania's rate is 3.86 times Luxembourg's.
@@ -52,7 +52,7 @@ Answers: Q2 · From: `data/analysis/q2_treatable_ranking_2023.csv`, `data/analys
 
 AT and CY have the flag `d` (definition differs) on `oop_share` in 2023; FI and MT have the flag `p` (provisional).
 
-**Findings (draft)**
+**Findings**
 
 - In 2023, across the 27 countries, `oop_share` and `treatable_rate` are positively associated (Spearman rho = 0.540, n = 27).
 - Without AT and CY, the association is 0.557 (n = 25).
@@ -67,7 +67,7 @@ Answers: Q1 · From: `data/analysis/q1_spearman_2023.csv`, `data/analysis/q1_oop
 
 FI and MT have the flag `p` (provisional) on `che_pps` in 2023.
 
-**Findings (draft)**
+**Findings**
 
 - In 2023, across the 27 countries, `che_pps` and `treatable_rate` are negatively associated (Spearman rho = −0.791, n = 27).
 
@@ -89,7 +89,7 @@ EU27_2020 `treatable_rate` by year:
 
 Countries, 2023 compared with 2019: 25 lower, 2 higher (DE +1.57, LV +0.86), 0 equal, 0 missing.
 
-**Findings (draft)**
+**Findings**
 
 - The EU27_2020 rate is 103.39 in 2011 and 89.16 in 2019, a change of −14.23 (−13.76%).
 - The highest value in 2020–2022 is 93.27 in 2021, which is 4.11 (4.61%) above 2019.

@@ -10,7 +10,7 @@ Repository (the same link everywhere in the PDF): https://github.com/mosharif30/
 
 **Data Visualization 2026/27 · Project work**
 
-**Title:** Deaths that medicine could have prevented in the EU, 2011–2023
+**Title:** Deaths that timely treatment could have avoided in the EU, 2011–2023
 
 **Subtitle:** Eurostat data on treatable mortality and health expenditure, 27 EU countries, 2011–2023
 
@@ -108,7 +108,7 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
 - Datawrapper (chart 4): https://datawrapper.dwcdn.net/mp6Kh/ · Terms of use: https://www.datawrapper.de/terms · Font: Roboto (SIL OFL 1.1)
 - Font: DejaVu Sans, in charts 1–3. Licence: Bitstream Vera fonts copyright, DejaVu changes in the public domain (the licence file `LICENSE_DEJAVU` shipped with matplotlib).
 - Font of the slides and the PDF: Inter (the course template's font), from the Ubuntu package fonts-inter. Licence: "OFL-1.1 and Apache-2.0" for the upstream files, as the package's copyright file (/usr/share/doc/fonts-inter/copyright) states; the fonts are not shipped in the repository, only embedded in the PDF.
-- Software (all code in the repository; the parts written with AI are in Appendix A): Python 3.13.9; pandas 3.1.2 (BSD-3-Clause); matplotlib 3.11.2 (Python Software Foundation License, "License agreement for matplotlib versions 1.3.0 and later"); Altair 6.4.0 (BSD-3-Clause); vl-convert-python 1.9.0.post1 (BSD-3-Clause), with which Altair saves the charts as PNG (`src/charts.py`); colorspacious 1.1.2 (MIT), for the colour-blind simulations; numpy 2.5.5 (BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) and Pillow 13.0.0 (MIT-CMU), for the simulations; requests 2.34.2 (Apache-2.0), for the download; pytest 9.2.0 (MIT), for the tests.
+- Software (all code in the repository; the parts written with AI are in Appendix A): Python 3.13.9; pandas 3.1.2 (BSD-3-Clause); matplotlib 3.11.2 (Python Software Foundation License, "License agreement for matplotlib versions 1.3.0 and later"); Altair 6.4.0 (BSD-3-Clause); vl-convert-python 1.9.0.post1 (BSD-3-Clause), with which Altair saves the charts as PNG (`src/charts.py`); python-pptx 1.0.2 (MIT) and lxml 6.2.1 (BSD-3-Clause), for the slides; pypdf 7.4.2 (BSD-3-Clause), for the checks of the PDF; colorspacious 1.1.2 (MIT), for the colour-blind simulations; numpy 2.5.5 (BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) and Pillow 13.0.0 (MIT-CMU), for the simulations; requests 2.34.2 (Apache-2.0), for the download; pytest 9.2.0 (MIT), for the tests. Programs: LibreOffice 24.2 (MPL-2.0), for the PDF; pandoc 3.8 (GPL-2.0-or-later) and Google Chrome (Google's terms of service), for the PDF of Exercise 5.
 - Images, icons, maps: none. The paper sketches of Exercise 7 are the student's own.
 
 <!-- Sources: README.md (DOIs, access date, modified-data statement), data/raw/MANIFEST.csv (licence text and link per file), docs/feasibility.md section 4 (verbatim quote, terms checked on 2026-12-19, modification and disclaimer), docs/decisions_detail.md D2 (CC BY 4.0 only for editorial content), logs/third_party_licences.txt (versions and licences from the package metadata; font family and licence file), exercises/07-log-of-tests.md (paper sketches), report/figures/datawrapper/link.txt (the public chart; its page names the font Roboto), the licence file ofl/roboto/OFL.txt of the google/fonts repository. -->
@@ -125,9 +125,9 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
   3. Q2: ranking of the 27 countries in 2023 (rank 1 = highest), difference from EU27_2020, difference and ratio between the highest and the lowest.
   4. Q1 and Q3: Spearman's rho between `oop_share` and `treatable_rate`, and between `che_pps` and `treatable_rate`, in 2023 (Q1 also without AT and CY).
   5. Q4: EU27_2020 treatable rate 2011–2023 from the clean file; changes 2011→2019, 2019→highest of 2020–2022, 2019→2023 (difference and %); each country 2023 against 2019 (lower, higher, equal).
-  6. Charts (`src/charts.py`): reads only `data/analysis`; writes the data of each chart to `report/figures/data/` and the images to `report/figures/tests/`; the chosen versions are copied to `report/figures/final/`. Chart 4 was made manually in Datawrapper from the same CSV (`chart4_data.csv`).
+  6. Charts (`src/charts.py`): reads only `data/analysis`; writes the data of each chart to `report/figures/data/` and the images to `report/figures/tests/`; the chosen versions are copied to `report/figures/final/`. Values with one decimal are rounded half up (189.45 → 189.5; decision D24). Chart 4 was made manually in Datawrapper from the same CSV (`chart4_data.csv`).
 - **Analytical techniques:** descriptive statistics only: ranking, difference and ratio, Spearman's rank correlation with n (computed with pandas as the Pearson correlation of average ranks, no p-values; decision D9), change over time as a difference and a percentage, counts of countries.
-- **Reproducibility, in the repository:** raw data `data/raw/` (with `MANIFEST.csv`); cleaning `src/clean.py` and `data/clean/`; analysis `src/analysis.py` and `data/analysis/`; data of each chart `report/figures/data/`; charts `report/figures/final/` (tests in `report/figures/tests/`); run logs `logs/`; tests `tests/` (46 pass); the commands, in order, in `README.md`: https://github.com/mosharif30/dataviz-avoidable-mortality
+- **Reproducibility, in the repository:** raw data `data/raw/` (with `MANIFEST.csv`); cleaning `src/clean.py` and `data/clean/`; analysis `src/analysis.py` and `data/analysis/`; data of each chart `report/figures/data/`; charts `report/figures/final/` (tests in `report/figures/tests/`); run logs `logs/`; tests `tests/` (48 pass); the commands, in order, in `README.md`: https://github.com/mosharif30/dataviz-avoidable-mortality
 
 **One number, followed back: Romania, 199.7 (chart 1, first bar)**
 
@@ -147,7 +147,7 @@ In the repository, `README.md` cites both datasets by DOI and access date, and s
 ## 5 · Findings
 
 **Finding 1** · In 2023 Romania has the highest treatable mortality rate (199.70 deaths per 100,000 inhabitants under 75) and Luxembourg the lowest (51.71): a gap of 147.99, and Romania's rate is 3.86 times Luxembourg's. The EU-27 rate is 86.81; 10 of the 27 countries are above it. Top 5: RO 199.70, LV 189.45, BG 185.28, HU 172.31, LT 163.31. Bottom 5: NL 59.97, BE 58.83, FR 58.76, SE 58.37, LU 51.71.
-What it may mean: The treatable mortality rate in Romania is about 3.9 times that of Luxembourg: in Romania, out of every 100,000 people under 75, about 200 die per year from a cause that could have been prevented with timely and appropriate treatment; in Luxembourg, about 52. The five countries with the highest rates are all in Eastern Europe, and the five countries with the lowest rates are in Western and Northern Europe. These data do not show the reason for this gap; differences in level of development may be one of the reasons, but we have not measured it.
+What it may mean: The treatable mortality rate in Romania is about 3.9 times that of Luxembourg: in Romania, the age-standardised rate is about 200 deaths per 100,000 people under 75 per year that could have been avoided with timely and appropriate treatment; in Luxembourg, about 52. The five countries with the highest rates are all in Eastern Europe (here: the EU countries of Central and Eastern Europe, with the Baltic states), and the five countries with the lowest rates are in Western and Northern Europe. These data do not show the reason for this gap; differences in level of development may be one of the reasons, but I have not measured it.
 Answers: Q2 · From: ranking of the 27 countries, 2023 (`data/analysis/q2_treatable_ranking_2023.csv`, `q2_treatable_gap_2023.csv`) · Chart: 1
 
 **Finding 2** · In 2023, across the 27 countries, the out-of-pocket share and treatable mortality are positively associated: Spearman rho = 0.540 (n = 27); without AT and CY, whose out-of-pocket values Eurostat flags `d` (definition differs), rho = 0.557 (n = 25). The out-of-pocket share ranges from 8.8% (Luxembourg) to 35.5% (Bulgaria). The five countries with the highest treatable mortality have an out-of-pocket share between 23.0% and 35.5%; the five with the lowest, between 8.8% and 22.1%.
@@ -155,15 +155,15 @@ What it may mean: There is a positive, moderate relationship between the out-of-
 Answers: Q1 · From: Spearman's rho, `oop_share` and `treatable_rate`, 2023 (`data/analysis/q1_spearman_2023.csv`, `q1_oop_vs_treatable_2023.csv`) · Chart: 2
 
 **Finding 3** · In 2023, across the 27 countries, health expenditure per inhabitant (PPS) and treatable mortality are negatively associated: Spearman rho = −0.791 (n = 27). Expenditure ranges from 1,738 PPS (Romania) to 5,381 PPS (Germany). The five countries with the highest treatable mortality spend between 1,738 and 2,382 PPS per inhabitant; the five with the lowest, between 4,319 and 4,913 PPS.
-What it may mean: There is a negative, fairly strong relationship between total health expenditure per person and the treatable mortality rate (rho = −0.79): in countries where more money is spent on health per person, the treatable mortality rate is usually lower. This relationship is stronger than the one in question 1; their directions are opposite, but they tell the same story. This too is only correlation: a third factor, such as the country's wealth, may explain both, which we have not measured in this project.
+What it may mean: There is a negative, fairly strong relationship between total health expenditure per person and the treatable mortality rate (rho = −0.79): in countries where more money is spent on health per person, the treatable mortality rate is usually lower. This relationship is stronger than the one in question 1; their directions are opposite, but they tell the same story. This too is only correlation: a third factor, such as the country's wealth, may explain both, which I have not measured in this project.
 Answers: Q3 · From: Spearman's rho, `che_pps` and `treatable_rate`, 2023 (`data/analysis/q3_spearman_2023.csv`, `q3_che_vs_treatable_2023.csv`) · Chart: 3
 
 **Finding 4** · The EU-27 treatable mortality rate fell from 103.39 in 2011 to 89.16 in 2019 (−14.23, −13.76%). Its highest value in 2020–2022 was 93.27 in 2021, 4.11 (4.61%) above 2019. In 2023 it was 86.81, 2.35 (2.64%) below 2019. COVID-19 deaths are not counted in this rate.
-What it may mean: From 2011 to 2019, the treatable mortality rate in the EU fell overall (13.8%); this may be a sign of improved treatment, but these data do not show the reason. COVID deaths themselves are not in this rate, so one possible explanation for the rise of 4.6% up to 2021 is that other patients received less care, since the capacity of hospitals and nurses went to COVID; we have not measured this. Then the downward trend returned, and in 2023 the rate was even 2.6% lower than in 2019; these data do not say why, and the return of health services to normal is one possibility.
+What it may mean: From 2011 to 2019, the treatable mortality rate in the EU fell overall (13.8%); this may be a sign of improved treatment, but these data do not show the reason. COVID deaths themselves are not in this rate, so one possible explanation for the rise of 4.6% up to 2021 is that other patients received less care, since the capacity of hospitals and nurses went to COVID; I have not measured this. Then the downward trend returned, and in 2023 the rate was even 2.6% lower than in 2019; these data do not say why, and the return of health services to normal is one possibility.
 Answers: Q4 · From: EU27_2020 series 2011–2023 and its changes (`data/analysis/q4_eu27_treatable_2011_2023.csv`, `q4_eu27_treatable_changes.csv`) · Chart: 4
 
 **Finding 5** · 25 of the 27 countries have a lower treatable mortality rate in 2023 than in 2019; 2 have a higher one: Germany (+1.57) and Latvia (+0.86); 0 are equal.
-What it may mean: This improvement is general: in 25 of the 27 countries, the 2023 rate is lower than in 2019; only Germany and Latvia are exceptions.
+What it may mean: This improvement is general in its direction, but not in its size: in 25 of the 27 countries, the 2023 rate is lower than in 2019, and only Germany and Latvia are exceptions; in four of the 25 the fall is 1 per 100,000 or less (Denmark −0.05, Finland −0.91, Hungary −0.92, Poland −1.00).
 Answers: Q4 · From: each country, 2023 against 2019 (`data/analysis/q4_countries_treatable_2019_vs_2023.csv`, `q4_countries_direction_counts.csv`) · Chart: none (the numbers are in the table)
 
 <!-- Sources: docs/analysis_results.md (all values, findings drafts, flags), logs/analysis_output.txt, logs/alt_texts_output.txt and report/figures/final/alt_texts.md (10 of 27 above EU-27; ranges and the five highest/lowest, read from data/analysis by src/alt_texts.py), data/analysis/q4_countries_direction_counts.csv. -->
@@ -198,7 +198,7 @@ Data: Eurostat, `hlth_cd_apr` and `hlth_sha11_hf` (reuse authorised provided the
 
 Answers: Q1 · Spearman rho = 0.54, n = 27; without AT and CY (triangles), 0.56, n = 25.
 
-What to see: Overall, the points go from bottom-left to top-right. The countries at the bottom-left (low out-of-pocket payment and low mortality) are close to each other; the rest are more scattered, and there are exceptions too, for example Croatia has a low out-of-pocket payment but its treatable mortality is high.
+What to see: Overall, the points go from bottom-left to top-right. The countries at the bottom-left (low out-of-pocket payment and low mortality) are close to each other; the rest are more scattered, and there are exceptions too, for example Croatia has a low out-of-pocket payment but its treatable mortality is high, while Greece, Portugal and Malta have a high out-of-pocket payment but a rate below that of the EU.
 
 Limits: An association between 27 countries in one year, not a cause, and it does not hold for the people inside each country. AT and CY have the flag `d` on the out-of-pocket share; FI and MT have provisional values (`p`).
 
@@ -228,7 +228,7 @@ Answers: Q4 · 103.4 in 2011, 89.2 in 2019, 93.3 in 2021, 86.8 in 2023.
 
 What to see: First the overall downward trend, then the rise in the COVID years (the grey band), and then the decline again.
 
-Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not counted in this rate (from 2020 Eurostat counts them as preventable); only two years after 2021. The y axis starts at 80, as the note under the chart says.
+Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not counted in this rate (from 2020 Eurostat counts them as preventable); only one year (2023) after the COVID years. The y axis starts at 80, as the note under the chart says.
 
 <!-- Sources: logs/charts_output.txt (titles, notes, numbers), src/charts.py source line ("Data: Eurostat (...), free re-use with acknowledgement. Chart made with ..."), logs/third_party_licences.txt (versions), docs/decisions_detail.md D10 (final versions), docs/analysis_results.md (values, flags, limits), report/figures/final/alt_texts.md (ranges, 10 of 27), exercises/04-cleaning-report.md (COVID-19, ages 0-74), exercises/11-accessibility-report.md. -->
 
@@ -245,7 +245,7 @@ Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not coun
 - **Q3** Is health expenditure per inhabitant (in PPS) associated with lower treatable mortality?
   Yes, there is a negative, fairly strong relationship (rho = −0.79): countries that spend more on health per person usually have a lower treatable mortality rate. This too is correlation, not causation.
 - **Q4** How did treatable mortality change before COVID, during the COVID years, and after?
-  The EU rate fell overall from 2011 to 2019, rose in the COVID years up to 2021, and then fell again; in 2023 it was even lower than in 2019, and it had improved in 25 of the 27 countries.
+  The EU rate fell overall from 2011 to 2019 (from 103.4 to 89.2, −13.8%), rose in the COVID years up to 2021 (to 93.3, 4.6% above 2019), and then fell again; in 2023 (86.8) it was even lower than in 2019 (−2.6%), and it had improved in 25 of the 27 countries.
 
 **Limits**
 
@@ -253,11 +253,11 @@ Limits: The EU-27 aggregate only, not each country; COVID-19 deaths are not coun
 - n = 27 countries (25 without AT and CY) is small, and a Spearman rho describes an association, not a cause.
 - Q1–Q3 use one year (2023). Some 2023 expenditure values are flagged: `d` for AT and CY on the out-of-pocket share, `p` for FI and MT on both expenditure values.
 - The rates count only deaths at ages 0–74. From 2020, COVID-19 deaths are counted as preventable, not treatable; that they appear from 2020 was checked for one country (IT).
-- Q4 has only two years after the COVID years (2022–2023 in the data; 2023 is the last year).
+- Q4 has only one year after the COVID years (2020–2022, decision D7): 2023, the last year in the data.
 
 **What next**
 
-Other causes of death could be examined, and countries outside the European Union could also be compared with Europe.
+Other causes of death could be examined, and countries outside the European Union could also be compared with the EU countries.
 
 <!-- Sources: docs/research_questions.md (questions, word for word), docs/analysis_results.md (numbers and Limits), report/figures/final/alt_texts.md (ranges and groups of five), exercises/04-cleaning-report.md (ages, COVID-19, IT check, years), data/analysis/q4_countries_direction_counts.csv. -->
 
@@ -284,9 +284,9 @@ Optional exercises not done (2, 3, 8, 9, 10) have no row.
 
 This work is shared with the following licence:
 
-«Deaths that medicine could have prevented in the EU, 2011–2023» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+«Deaths that timely treatment could have avoided in the EU, 2011–2023» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
 
-**Why it is compatible with the licence of my data:** both sources are under the Eurostat copyright notice, which authorises reuse "provided the source is acknowledged" and asks that modified data be stated as modified; CC BY 4.0 keeps that acknowledgement, because every chart's source line names Eurostat and the dataset codes, section 3 cites both datasets by DOI and access date, and the README states that `data/clean` is modified by this project and that Eurostat is not responsible for it. No source needed a written permission.
+**Why it is compatible with the licence of my data:** Both sources are under the Eurostat copyright notice, which authorises reuse "provided the source is acknowledged" and asks that modified data be stated as modified; CC BY 4.0 keeps that acknowledgement, because every chart's source line names Eurostat and the dataset codes, section 3 cites both datasets by DOI and access date, and the README states that `data/clean` is modified by this project and that Eurostat is not responsible for it. No source needed a written permission.
 
 <!-- Sources: data/raw/MANIFEST.csv and docs/feasibility.md section 4 (Eurostat notice and its conditions), README.md (modified-data statement and disclaimer), src/charts.py and logs/charts_output.txt (source line under every chart), section 3 above. Licence CC BY 4.0 chosen by the student (decision D12). -->
 
@@ -303,7 +303,7 @@ This work is shared with the following licence:
 | 4 | Clean, 2026-12-19/20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | Plan rewritten with the checklist, counts looked at; modified · Allowed, Encouraged; Restricted: rows seen, to write correct code | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 5 | Analyze, 2026-12-20/29 | Claude Code (Opus 5.5, 5.6): analysis, merge log (Ex. 6) | 3 prompts: merge, Q1–Q4; merge log; my checks. | [Recomputed in Calc](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/independent_checks/README.md): equal; accepted · Allowed; Restricted: AI numbers; faster, scripts can be run again | [3 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 6 prompts: charts, fixes, checks, Datawrapper. | Charts looked at; shape and y axis chosen, chart 4 made by me; modified · Allowed; checks: Encouraged | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
-| 7 | Present, 2026-12-20/29 | Claude Code (Opus 5.5, 5.6): factual text, slides, PDF | 8 prompts: report text, slides, checks, my texts put in. | Slides and PDF read; modified · Allowed; I write the interpretations | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
+| 7 | Present, 2026-12-20/29 | Claude Code (Opus 5.5, 5.6): factual text, slides, PDF | 10 prompts: report text, slides, checks, my texts put in, review. | Slides and PDF read, corrections chosen by me; modified · Allowed; I write the interpretations | [3 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 8 | Clean, 2026-12-28/29 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 2 prompts: compare; English fixes. | One quote per page found, choice by me; accepted · Allowed: check claims against the document | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 <!-- END APPENDIX A -->
 

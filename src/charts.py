@@ -30,6 +30,7 @@ Usage:
 
 import argparse
 import shutil
+import sys
 import textwrap
 from contextlib import contextmanager
 from importlib.metadata import version
@@ -45,6 +46,9 @@ from matplotlib.markers import MarkerStyle  # noqa: E402
 from matplotlib.font_manager import FontProperties  # noqa: E402
 from matplotlib.textpath import TextPath  # noqa: E402
 import pandas as pd  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rounding import one_decimal  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "data" / "analysis"
@@ -222,7 +226,7 @@ def chart1():
     ratio, eu = gap.loc["ratio_highest_to_lowest", "value"], gap.loc["eu27_2020", "value"]
     df = rank[["rank", "geo", "geo_name", "treatable_rate"]].copy()
     df["highlight"] = df["geo"].map({hi["geo"]: "highest", lo["geo"]: "lowest"}).fillna("other")
-    df["value_label"] = df["treatable_rate"].map("{:.1f}".format)
+    df["value_label"] = df["treatable_rate"].map(one_decimal)
     df["eu27_2020"] = eu
     spec = {
         "title": "%s's treatable mortality rate is %.1f times %s's"
@@ -716,8 +720,8 @@ def chart4():
     df = df.copy()
     df["labelled"] = df["year"].isin(labels)
     df["value_label"] = df.apply(
-        lambda r: ("%.1f (%d)" % (r["treatable_rate"], r["year"]) if r["year"] == peak
-                   else "%.1f" % r["treatable_rate"]) if r["labelled"] else "", axis=1)
+        lambda r: ("%s (%d)" % (one_decimal(r["treatable_rate"]), r["year"]) if r["year"] == peak
+                   else one_decimal(r["treatable_rate"])) if r["labelled"] else "", axis=1)
     above = {**ABOVE, peak: ABOVE[2021]}
     df["label_offset"] = [above.get(yr, 0) for yr in df["year"]]
     df["label_y"] = df["treatable_rate"] + df["label_offset"] * ymax

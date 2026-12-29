@@ -56,7 +56,7 @@ What it checks, and how:
 
 ## 4. Your choice
 
-**Which set fits my data and my question better, and why:** I choose the mortality page, because it performed better in terms of data quality and it examines precisely the quality of its own data. Most of my questions are also about these data.
+**Which set fits my data and my question better, and why:** I choose the mortality page, because it shows better results for data quality (for example, an overall accuracy of "good") and it examines precisely the quality of its own data. Most of my questions are also about these data.
 
 ### Limits stated in the documents that are not in the Limits section of Exercise 4
 

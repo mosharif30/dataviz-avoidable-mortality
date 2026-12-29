@@ -155,6 +155,13 @@ def main():
     withheld = cover.count("[ADDED ONLY IN THE UPLOADED COPY]")
     print("      cover: Student ID and e-mail withheld in this copy: %s" % ("yes (%d)" % withheld if withheld else "no"))
 
+    title = next(m.group(1) for m in [re.search(r"^\*\*Title:\*\* (.+)$", (ROOT / "docs" / "report_content.md").read_text(), re.M)])
+    info = reader.metadata or {}
+    check("PDF properties: the report's title and the student as author",
+          info.get("/Title") == title and (info.get("/Author") or "x") in cover, "%s / %s" % (info.get("/Title"), info.get("/Author")))
+    check("the title is on the cover and in section 9",
+          title in cover and title in flat(" ".join(p for p, h in zip(pages, heads) if h.startswith("9 ·"))))
+
     # 4. one repository link
     nospace = re.sub(r"\s+", "", " ".join(pages))
     text_repos = set(re.findall(r"github\.com/([^/\s]+/[^/\s]{0,60})", nospace))
@@ -266,11 +273,15 @@ def main():
     if args.links:
         import requests
         bad = []
-        for u in sorted(set(uris)):
+        # claude.ai answers 200 also for a share link that does not exist, so this code cannot check it
+        by_hand = sorted(u for u in set(uris) if u.startswith("https://claude.ai/"))
+        for u in by_hand:
+            print("INFO  open this link by hand, code cannot check it: %s" % u)
+        for u in sorted(set(uris) - set(by_hand)):
             r = requests.get(u, timeout=30, allow_redirects=True, headers={"User-Agent": "link-check"})
             if r.status_code != 200:
                 bad.append("%s %s" % (r.status_code, u))
-        check("every link opens (HTTP 200)", not bad, "%d links%s" % (len(set(uris)), ("; " + "; ".join(bad)) if bad else ""))
+        check("every link opens (HTTP 200)", not bad, "%d links%s" % (len(set(uris)) - len(by_hand), ("; " + "; ".join(bad)) if bad else ""))
 
     print("%d of %d checks passed" % (sum(results), len(results)))
     sys.exit(0 if all(results) else 1)

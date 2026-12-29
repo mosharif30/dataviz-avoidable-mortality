@@ -25,5 +25,11 @@ efed358c prompt 8: 11 rows, 0 raw cells (output shortened)
 862ac692 prompt 4: 20 rows, 0 raw cells (output shortened)
     call:  **Tool: Bash** - command: ```bash cat > /tmp/claude-1000/s/832599067812/scratchpad/d.py <<'E' import sys,re; sys.path.insert(0,"src") import check_rows_shown as c g,y,raw=c.load(); names=re.compile(r"(?<!\w)(%s)(?!\w)"%"|".join(sorted(map(re.escape,g),key=len,reverse=True))) def rows(lines): r=[] for b in lines: n={float(x) for 
     first: PRVT/RT: min 89.7 (CY 2023), max 459.97 (BG 2021)
+8f61d5cd prompt 1: 10 rows, 0 raw cells (output shortened)
+    call:  **Tool: Bash** - command: ```bash cd ~/projects/dataviz-avoidable-mortality; cat docs/analysis_results.md report/figures/final/alt_texts.md docs/research_questions.md docs/independent_checks/README.md; for f in q1_spearman_2023 q2_treatable_gap_2023 q3_spearman_2023 q4_countries_direction_counts q4_eu27_treatable_2011_2023 q4_eu
+    first: | Highest | RO Romania | 199.70 |
+eec2bebc prompt 2: 7 rows, 1 raw cells (output shortened)
+    call:  **Tool: Bash** - command: ```bash git diff --stat ai-usage/sessions | cat; git diff ai-usage/sessions/*/2026-12-28_862ac692.md | cut -c1-400 | head -40 echo ======; sed -n 1,95p src/check_rows_shown.py echo ======; f=$(ls ai-usage/sessions/*/2026-12-28_862ac692.md); n=$(grep -n '832599067812/scratchpad/d.py' $f | head -1 | cut -
+    first: {'freq': 'A', 'unit': 'PPS_HAB', 'icha11_hf': 'HF3', 'geo': 'SI', 'time': '2022', 'value': 368.55, 'flag': ''}
 
-613 tool outputs searched, 140 of them shortened in the log; 9 with 6 or more data rows or cells
+738 tool outputs searched, 193 of them shortened in the log; 11 with 6 or more data rows or cells

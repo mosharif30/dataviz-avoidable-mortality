@@ -7,10 +7,17 @@ Libraries (requirements.txt; installed version; licence from the package metadat
   pytest             9.2.0          MIT
   altair             6.4.0          BSD-3-Clause
   vl-convert-python  1.9.0.post1    BSD-3-Clause
-  colorspacious      1.1.2          MIT
-  Imported directly by src/colourblind.py, installed as dependencies (not pinned):
   numpy              2.5.5          BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
   pillow             13.0.0         MIT-CMU
+  colorspacious      1.1.2          MIT
+  python-pptx        1.0.2          MIT
+  pypdf              7.4.2          BSD-3-Clause
+  lxml               6.2.1          BSD-3-Clause
+
+Programs (not Python packages; first line of --version; licences are stated in the report)
+  soffice            LibreOffice 24.2.7.2 420(Build:2)
+  pandoc             pandoc 3.8
+  google-chrome      Google Chrome 159.0.8154.112
 
 Font
   Family set in src/charts.py: DejaVu Sans

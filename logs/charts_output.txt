@@ -6,9 +6,9 @@ Chart 1
   note:     Highlighted: the highest (RO, Romania) and the lowest (LU, Luxembourg) rate. Dashed line: EU-27 rate.
   note:     Country codes: Eurostat (EL = Greece).
   numbers from data/analysis: {'highest': ('RO', np.float64(199.7)), 'lowest': ('LU', np.float64(51.71)), 'ratio': np.float64(3.8619), 'eu27_2020': np.float64(86.81), 'landscape text check': {'texts': 67, 'overlapping pairs': [], 'outside the figure': []}}
-  -> wrote report/figures/tests/chart1_matplotlib.png (169847 bytes)
-  -> wrote report/figures/tests/chart1_altair.png (419234 bytes)
-  -> wrote report/figures/tests/chart1_matplotlib_landscape.png (167555 bytes)
+  -> wrote report/figures/tests/chart1_matplotlib.png (169939 bytes)
+  -> wrote report/figures/tests/chart1_altair.png (419071 bytes)
+  -> wrote report/figures/tests/chart1_matplotlib_landscape.png (167570 bytes)
   -> wrote report/figures/data/chart1_data.csv (1078 bytes)
   -> final: report/figures/final/chart1.png, copied from report/figures/tests/chart1_matplotlib_landscape.png
 

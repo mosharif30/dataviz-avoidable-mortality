@@ -55,6 +55,11 @@ def A(tag):
 # Colours and sizes of the template
 TEXT, HEAD, LINK, DRAFT_RED, TINT = "121C2A", "0F3D6E", "0F3D6E", "B3261E", "E7ECF2"
 MIN_PT = 12
+# From the template's text style to a more compact one, never under MIN_PT: (size, line
+# spacing, space after). A section uses the first one that gives the fewest slides.
+STYLES = [(13, 1.1, 6), (13, 1.05, 4), (12.5, 1.05, 4), (12, 1.05, 4), (12, 1.0, 3), (12, 0.98, 2)]
+CHART_TITLE_PT = 22
+CHART_BOTTOM = 7.25                 # chart slides: the Data line may end here (inches)
 TABLE_MIN_PT = 10                   # Appendix A table: smaller text only if it then fits one slide
 CHART_W = 8.3                       # chart width on a slide (inches): 62% of the 13.33-in slide
 BODY_PT, HEAD_PT, CELL_PT = 13, 12, 12
@@ -544,15 +549,69 @@ def para_el(para, slide):
 
 # ---------- flowing a section over slides ----------
 
+class DryDeck:
+    """Stands in for a Deck when only the number of slides is needed."""
+    def __init__(self, deck):
+        self.protos, self.shape = deck.protos, deck.shape
+
+    def add_box(self, *args):
+        pass
+
+    add_text = add_table = add_box
+
+
+def restyled(items, style):
+    """A copy of the boxes with another text size and spacing (body text only)."""
+    size, spacing, after = style
+    items = copy.deepcopy(items)
+    for item in items:
+        for p in (item.paras if isinstance(item, Box) else []):
+            if p.size == BODY_PT:
+                p.size, p.spacing, p.after = size, spacing, min(p.after, after)
+    return items
+
+
+def fill(flow, items, new_before=None):
+    """Put the items on slides; new_before: the item that starts a new slide in any case."""
+    for i, item in enumerate(items):
+        if i == new_before:
+            flow.new()
+        flow.add(item)
+    return flow
+
+
+def fewest_slides(deck, proto_i, items):
+    """The first style with the fewest slides, and the item (or None) before which a new slide
+    leaves the emptiest slide of the section as full as possible, with the same number of slides."""
+    counts = [len(fill(Flow(deck, proto_i, dry=True), restyled(items, s)).slides) for s in STYLES]
+    items = restyled(items, STYLES[counts.index(min(counts))])
+    best, best_low = None, None
+    for k in [None] + list(range(1, len(items))):
+        flow = fill(Flow(deck, proto_i, dry=True), items, k)
+        low = min(flow.ends + [flow.y])
+        if len(flow.slides) == min(counts) and (best_low is None or low > best_low + 0.2):
+            best, best_low = k, low
+    return items, best
+
+
 class Flow:
-    def __init__(self, deck, proto_i):
-        self.deck, self.proto_i = deck, proto_i
+    def __init__(self, deck, proto_i, dry=False):
+        """dry: only count the slides, draw nothing."""
+        self.dry, self.proto_i = dry, proto_i
+        self.deck = DryDeck(deck) if dry else deck
         proto = deck.protos[proto_i]
         self.label = deck.shape(proto, "TextBox 5").text_frame.text
-        self.slides, self.y = [], TOP
+        self.slides, self.y, self.ends = [], TOP, []
         self.new()
 
     def new(self):
+        if self.slides:
+            self.ends.append(self.y)
+        if self.dry:
+            self.slide = None
+            self.slides.append(None)
+            self.y = TOP
+            return
         label = self.label + (" · continued" if self.slides else "")
         self.slide = self.deck.frame(self.proto_i, label)
         self.slides.append(self.slide)
@@ -721,8 +780,8 @@ def cover(deck, lines, alts, private):
 
 
 def charts(deck, lines, alts):
-    """One slide per chart: the title, the chart CHART_W wide on the left, and next to it the
-    Data/licence/tool line and the text; text that does not fit goes to a continuation slide."""
+    """One slide per chart: the title, the chart CHART_W wide on the left, the
+    Data/licence/tool line under it, and the whole text next to it."""
     text = "\n".join(lines)
     intro, *parts = re.split(r"^### Chart \d+\s*$", text, flags=re.M)
     intro = [l for l in intro.splitlines() if l.strip()]
@@ -734,41 +793,31 @@ def charts(deck, lines, alts):
         get = lambda lead: next(l for l in ls if l.startswith(lead + ":"))  # noqa: E731
         slide = deck.frame(10, "Section 6 · Chart %d" % n)
         tbox = deck.shape(slide, "TextBox 6")
-        size = 26
+        size = CHART_TITLE_PT
         while len(wrap(inline(title, True), tbox.width / EMU_IN, size)) > 2:
             size -= 1
-        nlines = len(wrap(inline(title, True), tbox.width / EMU_IN, size))
+        title_h = len(wrap(inline(title, True), tbox.width / EMU_IN, size)) * FONTS.line(size, 1.0)
         set_text(tbox._element, title, size)
-        title_h = nlines * FONTS.line(size, 1.0)
         tbox.height = emu(title_h)
-        top = tbox.top / EMU_IN + title_h + 0.12
-        w, h = deck.add_picture(slide, image, alts[n], X0, top, CHART_W, BOTTOM - top, center=False)
+        top = tbox.top / EMU_IN + title_h + 0.08
+        data = Para(para_runs(get("Data")), "p", MIN_PT, 0, 1.0)
+        data_h = data.height(CHART_W)
+        w, h = deck.add_picture(slide, image, alts[n], X0, top, CHART_W, CHART_BOTTOM - top - data_h - 0.05,
+                                center=False)
         assert w >= 0.6 * deck.prs.slide_width / EMU_IN, "chart %d narrower than 60%% of the slide" % n
+        deck.add_text(slide, [data], X0, top + h + 0.05, CHART_W, data_h)
         right_x = X0 + w + 0.2
         bw = X0 + W0 - right_x
-        paras = [Para(para_runs(get("Data")), "p", MIN_PT, 6, 1.1)] + \
-                ([Para(para_runs(l)) for l in intro] if n == 1 else []) + \
+        paras = ([Para(para_runs(l)) for l in intro] if n == 1 else []) + \
                 [Para(para_runs(get(k))) for k in ("Answers", "What to see", "Limits")]
-        box = Box(None, paras)
-        if top + box.height(bw) <= BOTTOM:
-            deck.add_box(slide, box, right_x, top, bw, box.height(bw))
-            slides.append(slide)
-            continue
-        # whole paragraphs stay together: those that fit next to the chart, the rest after it
-        k = 1
-        while k < len(paras) and top + Box(None, paras[:k + 1]).height(bw) <= BOTTOM:
-            k += 1
-        first, rest = Box(None, paras[:k]), Box(None, paras[k:])
-        assert top + first.height(bw) <= BOTTOM, "chart %d: the Data line does not fit" % n
-        deck.add_box(slide, first, right_x, top, bw, first.height(bw))
+        for style in STYLES:
+            box = restyled([Box(None, paras)], style)[0]
+            if top + box.height(bw) <= CHART_BOTTOM:
+                break
+        else:
+            raise RuntimeError("chart %d: the text does not fit next to the chart" % n)
+        deck.add_box(slide, box, right_x, top, bw, box.height(bw))
         slides.append(slide)
-        cont = deck.frame(10, "Section 6 · Chart %d · continued" % n)
-        set_text(deck.shape(cont, "TextBox 6")._element, title, size)
-        deck.shape(cont, "TextBox 6").height = emu(title_h)
-        ctop = top
-        assert ctop + rest.height(W0) <= BOTTOM, "chart %d text does not fit on two slides" % n
-        deck.add_box(cont, rest, X0, ctop, W0, rest.height(W0))
-        slides.append(cont)
     return slides
 
 
@@ -798,12 +847,15 @@ def build(template, out_dir, name, private=None):
                     p.size = 14
             if sec.startswith("A "):
                 fit_one_slide(items)
-            flow = Flow(deck, proto_i)
-            for item in items:
-                flow.add(item)
+            items, new_before = fewest_slides(deck, proto_i, items)
+            flow = fill(Flow(deck, proto_i), items, new_before)
             slides = flow.slides
         pages.append((sec, len(slides)))
     deck.finish(family)
+    title = next(m.group(1) for l in md["Cover"] for m in [re.match(r"^\*\*Title:\*\* (.+)$", l)] if m)
+    author = next(l.split(": ", 1)[1] for l in md["Cover"] if l.startswith("- Student name: "))
+    props = deck.prs.core_properties  # LibreOffice copies these into the PDF
+    props.title, props.author, props.last_modified_by = title, author, author
     out_dir.mkdir(parents=True, exist_ok=True)
     pptx = out_dir / (name + ".pptx")
     deck.prs.save(str(pptx))

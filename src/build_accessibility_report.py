@@ -141,13 +141,13 @@ for n in range(1, 5):
         out[-1] = out[-1].replace("- Simulations:", "- Simulations of the new image with colorspacious:")
         out.append("- Datawrapper's own check, in the editor with the \"Colorblind check\" on and the high-contrast layout. "
                    "The screenshots show which icon is selected but not its name, so the type is inferred from the colour of the line, "
-                   "compared with our colorspacious simulations of the same blue:")
+                   "compared with my colorspacious simulations of the same blue:")
         out.append("  - [Screenshot 1](11-accessibility/chart4_datawrapper_colourblind.png), first icon after \"None\": "
-                   "line #3C6DB2, closest to deuteranopia (our simulation: #3B67B1).")
+                   "line #3C6DB2, closest to deuteranopia (my simulation: #3B67B1).")
         out.append("  - [Screenshot 2](11-accessibility/chart4_datawrapper_colourblind_2.png), second icon after \"None\": "
-                   "line #536AAB, closest to protanopia (our simulation: #5375B5).")
+                   "line #536AAB, closest to protanopia (my simulation: #5375B5).")
         out.append("  - In both, the line, the grey band, its label and the four values can still be seen and told apart. "
-                   "The editor preview is 600 × 494 px, so its shape differs from the 630 × 350 export; tritanopia is covered only by our simulation.")
+                   "The editor preview is 600 × 494 px, so its shape differs from the 630 × 350 export; tritanopia is covered only by my simulation.")
     body = alts[n].strip().split("\n\n")
     text_parts = [b for b in body if b.startswith("**")]
     out += ["", "### 4. Alternative text" + (" and long description" if n in (2, 3) else ""), "", *sum(([t, ""] for t in text_parts), [])][:-1]

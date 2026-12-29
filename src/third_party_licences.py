@@ -12,6 +12,8 @@ Usage:
 
 import os
 import platform
+import shutil
+import subprocess
 from importlib.metadata import metadata, version
 from pathlib import Path
 
@@ -42,10 +44,11 @@ def main():
         meta = metadata(name)
         print("  %-18s %-14s %s" % (meta["Name"], version(name), licence(meta)))
 
-    print("  Imported directly by src/colourblind.py, installed as dependencies (not pinned):")
-    for name in ("numpy", "pillow"):
-        meta = metadata(name)
-        print("  %-18s %-14s %s" % (meta["Name"], version(name), licence(meta)))
+    print("\nPrograms (not Python packages; first line of --version; licences are stated in the report)")
+    for command in ("soffice", "pandoc", "google-chrome"):
+        path = shutil.which(command)
+        out = subprocess.run([path, "--version"], capture_output=True, text=True).stdout if path else ""
+        print("  %-18s %s" % (command, out.strip().splitlines()[0] if out.strip() else "not found"))
 
     charts = (ROOT / "src" / "charts.py").read_text()
     family = charts.split('FONT = "')[1].split('"')[0]

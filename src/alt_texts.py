@@ -9,9 +9,13 @@ Usage:
     python src/alt_texts.py
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rounding import one_decimal  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "data" / "analysis"
@@ -53,18 +57,19 @@ def scatter_long(df, x, axis, noun, article, fmt, sp, axis_note="", end_note="")
     y = df["treatable_rate"]
     return (
         "Each point is one EU country in 2023 (n = %d). The horizontal axis shows %s, from %s (%s) "
-        "to %s (%s). %sThe vertical axis shows treatable mortality (%s), from %.1f (%s) to %.1f (%s). "
+        "to %s (%s). %sThe vertical axis shows treatable mortality (%s), from %s (%s) to %s (%s). "
         "The five countries with the highest treatable mortality, %s, have %s%s between %s and %s. "
         "The five with the lowest, %s, have %s%s between %s and %s. "
-        "The five countries with the highest %s, %s, have treatable mortality between %.1f and %.1f. "
+        "The five countries with the highest %s, %s, have treatable mortality between %s and %s. "
         "Spearman's rho between the two variables is %s (n = %d). %sEvery point is labelled with its "
         "country code; the data of the chart are in `report/figures/data/`."
         % (len(df), axis, fmt(df[x].min()), df.loc[df[x].idxmin(), "geo_name"],
            fmt(df[x].max()), df.loc[df[x].idxmax(), "geo_name"], axis_note,
-           RATE, y.min(), df.loc[y.idxmin(), "geo_name"], y.max(), df.loc[y.idxmax(), "geo_name"],
+           RATE, one_decimal(y.min()), df.loc[y.idxmin(), "geo_name"], one_decimal(y.max()), df.loc[y.idxmax(), "geo_name"],
            names(top), article, noun, fmt(top[x].min()), fmt(top[x].max()),
            names(low), article, noun, fmt(low[x].min()), fmt(low[x].max()),
-           noun, names(xtop), xtop["treatable_rate"].min(), xtop["treatable_rate"].max(),
+           noun, names(xtop), one_decimal(xtop["treatable_rate"].min()),
+           one_decimal(xtop["treatable_rate"].max()),
            rho(sp["spearman_rho"]), int(sp["n"]), end_note))
 
 
@@ -83,12 +88,12 @@ def chart2():
     end = ("%s are drawn as triangles, because Eurostat flags their out-of-pocket values '%s' "
            "(definition differs): %s. Without them, Spearman's rho is %s (n = %d). "
            % (" and ".join(tri["geo_name"]), "', '".join(sorted(set(tri["oop_share_flag"]))),
-              "; ".join("%s %.1f%% and %.1f" % (r["geo_name"], r["oop_share"], r["treatable_rate"])
+              "; ".join("%s %s%% and %s" % (r["geo_name"], one_decimal(r["oop_share"]), one_decimal(r["treatable_rate"]))
                         for _, r in tri.iterrows()),
               rho(s_wo["spearman_rho"]), int(s_wo["n"])))
     long = scatter_long(df, "oop_share",
                         "household out-of-pocket payments as a share of current health expenditure",
-                        "out-of-pocket share", "an ", "{:.1f}%".format, s_all, end_note=end)
+                        "out-of-pocket share", "an ", lambda v: one_decimal(v) + "%", s_all, end_note=end)
     return alt, long
 
 

@@ -161,6 +161,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - A darker grey for the bars or the band: numbers above.
   - Vermillion instead of orange for the triangles: 3.87:1 on white, but only 1.34:1 against the blue circles, and vermillion already means "highest" in chart 1.
   - Checking contrast by eye only: the student adds a manual check with a contrast checker in the report.
+- **Update 2026-12-29 (state of the final charts):** the entry above describes the first check, of 2026-12-20. Since chart 4 was made in Datawrapper (D19), 48 pairs are checked: three failing pairs were fixed (one in chart 2; the y axis numbers and the source line of chart 4) and seven are kept (three in chart 1, two in chart 2, two in chart 4: the COVID-19 band, now 1.11:1, and the gridlines, 1.43:1). Details: `exercises/11-accessibility-report.md`.
 
 ## D12: Licence of this work: CC BY 4.0
 
@@ -183,6 +184,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Decision:** The part before the @ of my e-mail address appeared once in an older public session log (`ai-usage/sessions/.../2026-12-20_efed358c.md`); the hook now redacts it. `redact()` in `.claude/hooks/ai_usage_log.py` replaces that part, wherever it stands on its own (also with a backslash before a dot, and its shortened forms of at least 6 characters), with `[email-user]`. The addresses are read at run time, never written in the code: the git `user.email`, and every value of the git config key `ai-usage.redact-email`. The address that leaked is my Claude account's address, which is not my git `user.email`, so I add it myself with `git config --global --add ai-usage.redact-email ADDRESS` (outside the repository). Full addresses were already replaced with `[redacted]`. All session files are rebuilt from their own transcripts by `src/rebuild_session_logs.py`, which prints for each file the number of full addresses, of parts before the @ (on their own and anywhere) and of home paths, all zero, and the prompt count against the transcript (`logs/rebuild_session_logs_output.txt`). Git history was not rewritten, because only that part was exposed and my name is already public in the commits.
 - **Reason:** The session logs are public; an e-mail address, or the part before its @, is personal data that the logs do not need. A key in the git config keeps the address out of the repository while the hook can still find it.
 - **Rejected options:** rewriting the git history and force-pushing (the user's instruction: not done); writing the address in the hook's code or in a file of the repository (it would publish it again); redacting every 6-character piece of the address anywhere (it would also hide the GitHub user name, which is public and needed for the links). Note (checked with git log): the git `user.email` is also stored in the author field of every commit, as in any git repository.
+- **Update 2026-12-29:** I accept that the addresses stay visible in the git history and in the commits (D23).
 
 ## D15: Landscape final charts, at least 60% of the slide width
 
@@ -190,6 +192,7 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 - **Decision:** The final charts in `report/figures/final/` (and the Exercise 11 checks) are landscape versions, 8.3 × 4.75 in with text at least 10 pt, made by `src/charts.py` next to the earlier versions: chart 1 matplotlib, now as 27 columns with the value above each column; charts 2 and 3 Altair with the notes to the right of the plot; chart 4 matplotlib with the y axis from 80. Same data, colours, labels and notes. On each chart slide the image is 8.3 in wide (62% of the 13.33-in slide), with the Data line and as much of the text as fits next to it; the rest goes on a "continued" slide of the same chart. `src/check_report.py` checks the 60% on the PDF.
 - **Reason:** The earlier charts were portrait or square; at the slide's height they could only be about 40% of the width, and the country labels and values were small at 100% zoom. The chart pages were rendered at 96 dpi and the labels and numbers can be read without zooming.
 - **Rejected options:** keeping the earlier charts and only scaling them (they would not fit the slide's height); landscape versions only on the slides (two different final charts); chart 1 as horizontal bars in landscape (27 bars in 4.75 in would make the labels too small).
+- **Update 2026-12-29:** the Data line (source, licence, tool) is now under each chart, as the template asks, and the whole text of a chart is next to it, on one slide; there are no "continued" chart slides any more. `src/build_report.py` also chooses, for each section, the text size (12 to 13 pt) and spacing that give the fewest slides, so that no slide is almost empty: 21 slides instead of 29. No text or number was removed for this.
 
 ## D16: A short Appendix A in the PDF
 
@@ -229,6 +232,8 @@ Each entry has a date, the decision, the reason, and the options that were rejec
   - Before 2026-12-28, no output was found that shows more than 5 rows of one file of `data/raw` or `data/clean`. Different rows were shown at different times, so the total is more than 5, and `src/inspect_raw.py` also printed the minimum and maximum of each series.
   - Exception, 2026-12-28 (session `862ac692`, prompt 4): Claude Code printed the first 300 characters of the two raw JSON files, with 10 values of `hlth_cd_apr` and 11 of `hlth_sha11_hf`, more than the 5 rows allowed by `CLAUDE.md`.
   - Exception, 2026-12-29 (session `eec2bebc`, prompt 1): Claude Code opened the two screenshots of my independent checks in LibreOffice Calc (`docs/independent_checks/check1_max_min_2023.png` and `check2_q1_spearman.png`). They show the 2023 values of most countries (the treatable mortality rate and the HF3 share of expenditure), also more than 5 rows. The data are public country statistics and contain no personal data. This case was found when the images were opened, not by `src/check_rows_shown.py`.
+  - Exception, 2026-12-29 (session `eec2bebc`, prompt 2): while it looked for such cases in the logs, Claude Code printed 7 rows of `hlth_sha11_hf` in one output.
+  - Exception, 2026-12-29 (session `8f61d5cd`, prompt 1): during the review of the repository, Claude Code opened the same two Calc screenshots again (the 2023 values of most countries). It also computed the numbers of the report again from `data/clean` and `data/analysis`; that output shows counts and results, and the 2023 values of 12 countries. The data are the same public country statistics, without personal data.
   - Tables computed from the data were shown in full: for example the 2023 ranking of the 27 countries and the EU-27 series 2011–2023 (13 rows). They come from `data/analysis` and `report/figures/data`, and are declared in the Find, Clean and Analyze rows of the AI log.
 - **Rejected options:** I considered synthetic data, but I rejected it, because the Learning Agreement also allows giving a few rows of the data, on the condition that the data licence has been checked beforehand, and this had been done.
 
@@ -241,7 +246,21 @@ Each entry has a date, the decision, the reason, and the options that were rejec
 
 ## D22: Title of the report
 
+- **Date:** 2026-12-29 (changed on the same day)
+- **Decision:** The title is "Deaths that timely treatment could have avoided in the EU, 2011–2023". It is on the cover and in the licence sentence of section 9 (`docs/report_content.md`). `src/build_report.py` now reads the chosen title and no longer prints the list of suggestions on the cover.
+- **Reason:** The student chose the title. The first title said "could have prevented"; in Eurostat's data "preventable" is a different category from "treatable", and this report is about treatable deaths.
+- **Rejected options:** the first title, "Deaths that medicine could have prevented in the EU, 2011–2023"; the three suggestions made by Claude Code: "Higher out-of-pocket payments, higher treatable mortality: 27 EU countries, 2023"; "Treatable mortality in the EU is higher where households pay more out of pocket, and lower where health spending per person is higher"; "Romania's treatable mortality rate is 3.9 times Luxembourg's: health spending and treatable mortality in 27 EU countries".
+
+## D23: File names and e-mail addresses stay visible; no folder outside the repository is listed
+
 - **Date:** 2026-12-29
-- **Decision:** The title is "Deaths that medicine could have prevented in the EU, 2011–2023". It is on the cover and in the licence sentence of section 9 (`docs/report_content.md`). `src/build_report.py` now reads the chosen title and no longer prints the list of suggestions on the cover.
-- **Reason:** The student chose and wrote the title.
-- **Rejected options:** the three suggestions made by Claude Code: "Higher out-of-pocket payments, higher treatable mortality: 27 EU countries, 2023"; "Treatable mortality in the EU is higher where households pay more out of pocket, and lower where health spending per person is higher"; "Romania's treatable mortality rate is 3.9 times Luxembourg's: health spending and treatable mortality in 27 EU countries".
+- **Decision:** I accept that the names of 20 files of my `~/Downloads` folder (in the session logs of 2026-12-28 and 2026-12-29) and my e-mail addresses (in the git history and in the author field of the commits) are visible in the public repository. The git history is not rewritten, and nothing is deleted from the session logs. From now on, `CLAUDE.md` forbids listing folders outside the repository: only the file that is needed may be read, by its exact name.
+- **Reason:** The student's choice: it is fine that these names and addresses are visible. The session logs stay complete, because the declaration of AI use relies on them.
+- **Rejected options:** hiding the file names in the logs; rewriting the git history and force-pushing.
+
+## D24: One-decimal values are rounded half up
+
+- **Date:** 2026-12-29
+- **Decision:** The labels of the charts and the alternative texts round to one decimal with one rule, `one_decimal()` in `src/rounding.py`: a half goes up. Latvia's rate of 2023, 189.45, is now 189.5 in chart 1 and in the long description of chart 2 (before: 189.4). No other label of the final charts changed. `tests/test_rounding.py` checks the rule and the labels of chart 1.
+- **Reason:** Python's `%.1f` rounds the binary value of a number, so 189.45 became 189.4 while 61.85 (Italy) became 61.9.
+- **Rejected options:** two decimals on the charts (longer labels on 27 columns); keeping the difference and explaining it in a note.
