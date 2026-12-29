@@ -302,13 +302,13 @@ This work is shared with the following licence:
 | # | Phase and date | Tool, model and purpose | Prompt and iterations | Verification, outcome and reason | Link to the full conversation |
 |---|----------------|-------------------------|-----------------------|----------------------------------|-------------------------------|
 | 1 | All phases, from 2026-12-19 | Claude Opus 5.5 (claude.ai): translating my prompts | One translation per Claude Code prompt. | Each translation read and compared; accepted · Allowed (default) | [claude.ai share](https://claude.ai/share/90d092cf-9ef3-4153-8e14-8f423f325d19) |
-| 2 | Setup, 2026-12-19/29 | Claude Code (Opus 5.5, 5.6): repository and documentation | 16 prompts: repository, hooks, AI log, help with Exercise 1. | Tests run, logs read; AI reported 3 problems, I decided the fixes; modified · Allowed | [6 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
+| 2 | Setup, 2026-12-19/29 | Claude Code (Opus 5.5, 5.6): repository and documentation | 16 prompts: repository, hooks, AI log, help with Exercise 1. | AI ran the tests, reported 3 problems; I read the logs, decided the fixes; modified · Allowed | [6 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 3 | Find, 2026-12-19 | Claude Code (Opus 5.5): feasibility and download | 2 prompts: API checks, download script, manifest. | Dataset and licence pages opened; accepted · Encouraged; Restricted: a few rows, to write code | [6a093a24](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-19_6a093a24.md) |
 | 4 | Clean, 2026-12-19/20 | Claude Code (Opus 5.5): cleaning (Exercise 4) | 3 prompts: raw-data checks, cleaning plan, script. | Plan rewritten with the checklist, counts looked at; modified · Allowed, Encouraged; Restricted: rows seen, to write correct code | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 5 | Analyze, 2026-12-20/29 | Claude Code (Opus 5.5, 5.6): analysis, merge log (Ex. 6) | 3 prompts: merge, Q1–Q4; merge log; my checks. | [Recomputed in Calc](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/docs/independent_checks/README.md): equal; accepted · Allowed; Restricted: AI numbers; faster, scripts can be run again | [3 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 6 | Visualize, 2026-12-20/28 | Claude Code (Opus 5.5, 5.6): charts, accessibility (Ex. 7, 11) | 6 prompts: charts, fixes, checks, Datawrapper. | Charts looked at; shape and y axis chosen, chart 4 made by me; modified · Allowed; checks: Encouraged | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 | 7 | Present, 2026-12-20 | Claude Code (Opus 5.5): factual text, slides, PDF | 5 prompts: report text, slides, checks, fixes. | Slides and PDF read; modified · Allowed; I write the interpretations | [efed358c](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-20_efed358c.md) |
-| 8 | Clean, 2026-12-28 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 1 prompt: find, summarise, compare. | TO FILL BY STUDENT (verification, outcome) · Allowed: check claims against the document | [862ac692](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/sessions/Mohammadreza_Sharifkhani/2026-12-28_862ac692.md) |
+| 8 | Clean, 2026-12-28/29 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 2 prompts: compare; English fixes. | One quote per page found, choice by me; accepted · Allowed: check claims against the document | [2 session files](https://github.com/mosharif30/dataviz-avoidable-mortality/tree/main/ai-usage/sessions) |
 <!-- END APPENDIX A -->
 
 Full text: https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md
@@ -322,7 +322,7 @@ Full text: https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/a
 The list is made by `python src/fill_report_content.py`, which searches the repository for the labels TO WRITE BY STUDENT, TO FILL, TO DECIDE BY STUDENT and ADDED ONLY IN THE UPLOADED COPY, and for unticked boxes (`- [ ]`) in the exercises. The session logs in `ai-usage/sessions/` are not searched: they quote the prompts.
 
 <!-- BEGIN OPEN PLACES (made by src/fill_report_content.py) -->
-37 lines in 6 files.
+34 lines in 5 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
@@ -356,8 +356,6 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 252 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: EU-27 103.39 (2011) → 89.16 (2019), −13.76%; highest of 2020–2022: 93.27 (2021), +4.61% against 2019; 86.81 (2023), −…
   - line 264 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: other data or other questions someone could take up next (for example other years, other indicators, or preventable mortality, which is in…
   - line 291 (TO FILL): «[TO FILL BY STUDENT: the title chosen for the cover]» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
-- [`exercises/05-quality-comparison.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/05-quality-comparison.md): 1
-  - line 59 (TO WRITE BY STUDENT): **Which set fits my data and my question better, and why:** [TO WRITE BY STUDENT]
 - [`exercises/07-log-of-tests.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md): 1
   - line 22 (TO FILL): Before uploading, I read Datawrapper's terms: TO FILL BY STUDENT (where the data go, what the free plan lets me export).
 - [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 4
@@ -365,8 +363,6 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 103 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 156 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 206 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 3
+- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 1
   - line 18 (TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-6`) from 2026-12-28 (after the Claude Code upd…
-  - line 19 (TO FILL): | 8 | Clean, 2026-12-28 | Claude Code, Claude Opus 5.6 (`claude-opus-5-6`). Purpose: finding and summarising Eurostat's quality documents for Exercise 5 (`exerc…
-  - line 34 (TO FILL): | 8 | Clean, 2026-12-28 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 1 prompt: find, summarise, compare. | TO FILL BY STUDENT (verification, outcome) ·…
 <!-- END OPEN PLACES -->

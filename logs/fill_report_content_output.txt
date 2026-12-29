@@ -1,6 +1,6 @@
 Appendix A: 8 rows of the short table copied from ai-usage/AI_LOG.md; rows and prompt counts equal to the full table
-Open places: 37 lines
-37 lines in 6 files.
+Open places: 34 lines
+34 lines in 5 files.
 
 Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LOG.md`: fill the places in `AI_LOG.md` and run `python src/fill_report_content.py` again.
 
@@ -34,8 +34,6 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 252 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: the answer. Numbers: EU-27 103.39 (2011) → 89.16 (2019), −13.76%; highest of 2020–2022: 93.27 (2021), +4.61% against 2019; 86.81 (2023), −…
   - line 264 (TO WRITE BY STUDENT): [TO WRITE BY STUDENT: other data or other questions someone could take up next (for example other years, other indicators, or preventable mortality, which is in…
   - line 291 (TO FILL): «[TO FILL BY STUDENT: the title chosen for the cover]» by Mohammadreza Sharifkhani is licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
-- [`exercises/05-quality-comparison.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/05-quality-comparison.md): 1
-  - line 59 (TO WRITE BY STUDENT): **Which set fits my data and my question better, and why:** [TO WRITE BY STUDENT]
 - [`exercises/07-log-of-tests.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/07-log-of-tests.md): 1
   - line 22 (TO FILL): Before uploading, I read Datawrapper's terms: TO FILL BY STUDENT (where the data go, what the free plan lets me export).
 - [`exercises/11-accessibility-report.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/exercises/11-accessibility-report.md): 4
@@ -43,7 +41,5 @@ Appendix A of `docs/report_content.md` is a copy of the table in `ai-usage/AI_LO
   - line 103 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 156 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
   - line 206 (TO FILL): Manual check with a contrast checker (tool, pairs checked, result): TO FILL BY STUDENT
-- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 3
+- [`ai-usage/AI_LOG.md`](https://github.com/mosharif30/dataviz-avoidable-mortality/blob/main/ai-usage/AI_LOG.md): 1
   - line 18 (TO WRITE BY STUDENT): | 7 | Present, 2026-12-20 | Claude Code, Claude Opus 5.5 (`claude-opus-5-5`), and Claude Opus 5.6 (`claude-opus-5-6`) from 2026-12-28 (after the Claude Code upd…
-  - line 19 (TO FILL): | 8 | Clean, 2026-12-28 | Claude Code, Claude Opus 5.6 (`claude-opus-5-6`). Purpose: finding and summarising Eurostat's quality documents for Exercise 5 (`exerc…
-  - line 34 (TO FILL): | 8 | Clean, 2026-12-28 | Claude Code (Opus 5.6): quality documents (Ex. 5) | 1 prompt: find, summarise, compare. | TO FILL BY STUDENT (verification, outcome) ·…
