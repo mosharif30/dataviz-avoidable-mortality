@@ -75,11 +75,11 @@ The counts are the same as in section 2.
 
 ## Independent check
 
-My own count of the rows and the matches, without the script:
+My own count of the rows and the matches, without the script (check 3 in [`docs/independent_checks/README.md`](../docs/independent_checks/README.md)):
 
-- Tool and method used: TO FILL BY STUDENT
-- Rows in `hlth_cd_apr_clean.csv` and in `hlth_sha11_hf_clean.csv`: TO FILL BY STUDENT
-- Matched rows, and rows without a match, in the full merge: TO FILL BY STUDENT
-- Rows in `merged_country_year.csv`: TO FILL BY STUDENT
-- Same as the numbers above (yes or no, and any difference): TO FILL BY STUDENT
-- Date: TO FILL BY STUDENT
+- Tool and method used: LibreOffice Calc, on the two files of `data/clean`. I read the last row, the years and the number of geo codes of each file, and worked out the matches from them.
+- Rows in `hlth_cd_apr_clean.csv` and in `hlth_sha11_hf_clean.csv`: the last row is 1093 and 1569 (row 1 is the header). Years 2011 to 2023 and 2011 to 2024; 28 geo codes in each file.
+- Matched rows, and rows without a match, in the full merge: 28 × 13 = 364 matched country-years; 28 only in expenditure (year 2024); 0 only in mortality.
+- Rows in `merged_country_year.csv`: not part of this check, which used only `data/clean`.
+- Same as the numbers above (yes or no, and any difference): yes, no difference (1,092 and 1,568 rows without the header; 364, 28 and 0).
+- Date: 2026-12-29

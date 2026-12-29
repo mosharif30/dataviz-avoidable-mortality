@@ -11,7 +11,7 @@
 |-------------------------------|-------|------|---------------------------------|
 | Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Find | Querying the Eurostat API, checking the structure and the licence of the datasets | Encouraged. Row: Searching for data with AI tools connected to data portals. Its condition (the source exists, it opens, what its licence is) was done in `docs/feasibility.md`. |
 | Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Clean | Writing and running the cleaning scripts and the cleaning report | Allowed for the code. Row: Asking AI to suggest cleaning steps, formulas or code. Encouraged for the report. Row: Documenting your transformations with AI. |
-| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Analyze | Writing the code that merges the datasets and computes the numbers | Allowed. Row: Asking AI to write the code of your analysis. I will recompute the numbers myself in LibreOffice Calc. |
+| Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Analyze | Writing the code that merges the datasets and computes the numbers | Allowed. Row: Asking AI to write the code of your analysis. I recomputed the highest and the lowest rate of 2023 and the rho of question 1 myself in LibreOffice Calc: [`docs/independent_checks/README.md`](../docs/independent_checks/README.md). |
 | Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Analyze | Running the analysis code and reporting the numbers | Restricted. Row: Using numbers computed by AI. |
 | Claude Code (Claude Opus 5.5, and Claude Opus 5.6 from 2026-12-28 (after the Claude Code update)) | Visualize | Writing the code of the charts | Allowed. Row: Asking AI to write chart code or to help with the layout. |
 | Claude Opus 5.5 on claude.ai | All phases | Translating my prompts from Persian into English | Allowed |
@@ -23,7 +23,7 @@ The condition of the Restricted use "Giving a dataset, or part of it, to an exte
 
 Exception: on 2026-12-28, while preparing a search script, Claude Code printed the first 300 characters of both raw JSON files (10 values of `hlth_cd_apr` and 11 of `hlth_sha11_hf`). Tables of results computed from the data (the 27-country ranking, the 13-year EU series) were also shown in full. All of them are public aggregate statistics with no personal data. This is declared in `ai-usage/AI_LOG.md` and in decision D20 (`docs/decisions_detail.md`).
 
-The condition of the Restricted use "Using numbers computed by AI": every number in the report comes from a script in the repository, and I recompute the main ones myself in LibreOffice Calc.
+The condition of the Restricted use "Using numbers computed by AI": every number in the report comes from a script in the repository, and I recomputed the highest and the lowest treatable mortality rate of 2023 and the rho of question 1 myself in LibreOffice Calc; they were equal ([`docs/independent_checks/README.md`](../docs/independent_checks/README.md)).
 
 Level of the translation: the Learning Agreement has no row for translation. "Correcting the grammar and making clearer a text that you wrote" is about my own text, so I use the default level (AI is allowed in every phase).
 

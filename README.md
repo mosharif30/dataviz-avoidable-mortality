@@ -21,7 +21,7 @@ Two Eurostat datasets, downloaded with `src/download_eurostat.py` on 2026-12-19 
 | `data/analysis/` | Merged country-year table and the tables for Q1–Q4, produced by `src/analysis.py` (results in `docs/analysis_results.md`) |
 | `src/` | Python scripts for downloading, cleaning and plotting |
 | `notebooks/` | Jupyter notebooks for exploration |
-| `docs/` | Project documentation, the decision log (`decisions.md`, `decisions_detail.md`) and the text of the report (`report_content.md`) |
+| `docs/` | Project documentation, the decision log (`decisions.md`, `decisions_detail.md`), the text of the report (`report_content.md`) and my own checks in LibreOffice Calc (`independent_checks/`) |
 | `report/` | Final report and figures (`report/figures/tests/`: test charts; `report/figures/final/`: the chosen chart for each question, copied from `tests/` (charts 1–3) and `datawrapper/` (chart 4), and their alternative texts in `alt_texts.md`; `report/figures/data/`: the data of each chart) |
 | `exercises/` | Course exercises (e.g. Exercise 1, the personal statement) |
 | `tests/` | Automated tests (pytest) |
